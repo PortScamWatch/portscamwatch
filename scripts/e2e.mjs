@@ -67,8 +67,19 @@ function startDistServer(serveDir, securityHeaders) {
       const reqPath = (req.url || '/').split('?')[0];
       const relPath = reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, '');
       let filePath = path.join(serveDir, relPath);
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        const dirIndex = path.join(filePath, 'index.html');
+        if (fs.existsSync(dirIndex)) {
+          filePath = dirIndex;
+        }
+      }
       if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(serveDir, 'index.html');
+        res.writeHead(404, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          ...securityHeaders,
+        });
+        res.end('Not Found');
+        return;
       }
 
       const ext = path.extname(filePath).toLowerCase();
@@ -146,15 +157,26 @@ async function runDesktopChecks(browser, baseUrl) {
   try {
     // 1. Homepage & Recommended Protection Stack
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    const expectedTools = 3 + (process.env.VITE_BITDEFENDER_URL ? 1 : 0);
     const homeLinks = page.locator(
       '[data-testid="defense-tools-full-homepage"] a[rel="noopener noreferrer sponsored"]',
     );
     const homeLinkCount = await homeLinks.count();
-    assert.equal(homeLinkCount, 3, 'Expected 3 configured protection links (NordPass, NordVPN, Coveron) on homepage');
+    assert.equal(
+      homeLinkCount,
+      expectedTools,
+      `Expected ${expectedTools} configured protection links on homepage`,
+    );
     for (let i = 0; i < homeLinkCount; i += 1) {
-      const href = await homeLinks.nth(i).getAttribute('href');
-      assert.ok(href?.includes('aff_id=162042'), 'Expected aff_id=162042');
-      assert.ok(href?.includes('aff_sub=psw_homepage'), 'Expected aff_sub=psw_homepage');
+      const link = homeLinks.nth(i);
+      const href = await link.getAttribute('href');
+      const key = await link.getAttribute('data-tool-key');
+      if (key === 'nordpass' || key === 'nordvpn' || key === 'coveron') {
+        assert.ok(href?.includes('aff_id=162042'), 'Expected aff_id=162042');
+        assert.ok(href?.includes('aff_sub=psw_homepage'), 'Expected aff_sub=psw_homepage');
+      } else {
+        assert.ok(href?.startsWith('https://'), `Expected https:// URL on ${key}`);
+      }
     }
 
     // 2. Confirmed Threat lookup (GTA6Cloud.exe)
@@ -167,7 +189,7 @@ async function runDesktopChecks(browser, baseUrl) {
     const verdictLinks = page.locator(
       '[data-testid="defense-tools-compact-verdict"] a[rel="noopener noreferrer sponsored"]',
     );
-    assert.equal(await verdictLinks.count(), 3);
+    assert.equal(await verdictLinks.count(), expectedTools);
     assert.ok((await verdictLinks.first().getAttribute('href'))?.includes('aff_sub=psw_verdict'));
     const coveronVerdictHref = await page
       .locator('[data-testid="defense-tools-compact-verdict"] a[data-tool-key="coveron"]')
@@ -246,9 +268,73 @@ async function runDesktopChecks(browser, baseUrl) {
     const triageLink = page.locator('[data-testid="defense-tools-full-triage"] a').first();
     assert.ok((await triageLink.getAttribute('href'))?.includes('aff_sub=psw_triage'));
 
-    // 10. Methodology section
+    // 10. Methodology section & homepage footer static hub discovery
     await page.getByRole('button', { name: 'Methodology', exact: true }).click();
     await page.getByText('Static & Zero-Logging Lookup').waitFor();
+    const footerGuidesHref = await page
+      .getByRole('link', { name: 'Browse Static Threat Guides' })
+      .getAttribute('href');
+    assert.equal(footerGuidesHref, '/threats/');
+
+    // 11. Advisories tab links directly to matching /threat/<slug>/ pages
+    await page
+      .locator('nav[aria-label="Primary navigation"]')
+      .getByRole('button', { name: /Advisories/i })
+      .click();
+    await page.locator('a[href="/threat/gta6cloud-exe/"]:visible').waitFor({ timeout: 5000 });
+    await page.locator('a[href="/threat/nkrnl-cfd/"]:visible').waitFor({ timeout: 5000 });
+
+    // 12. Static SEO hub (/threats/) & individual /threat/<slug>/ pages (CSP clean + aff_sub=psw_seo)
+    const threatsHubRes = await page.goto(`${baseUrl}/threats/`, { waitUntil: 'networkidle' });
+    assert.equal(threatsHubRes?.status(), 200, 'Expected HTTP 200 for /threats/');
+    const hubTitle = await page.title();
+    assert.ok(hubTitle.includes('Verified GTA 6 Malware'), `Unexpected hub title: ${hubTitle}`);
+    const hubCanonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    assert.equal(hubCanonical, 'https://portscamwatch.com/threats/');
+    await page.locator('a[href="/threat/gta6cloud-exe/"]').first().waitFor();
+    await page.locator('a[href="/threat/nkrnl-cfd/"]').first().waitFor();
+
+    const seoPages = [
+      {
+        path: '/threat/gta6cloud-exe/',
+        expectedTitle: 'GTA6Cloud.exe Malware Removal & IOC Guide | PortScamWatch',
+        expectedCanonical: 'https://portscamwatch.com/threat/gta6cloud-exe/',
+        expectedVendor: 'Bitdefender Labs',
+      },
+      {
+        path: '/threat/nkrnl-cfd/',
+        expectedTitle: 'nkrnl.cfd Malware Removal & IOC Guide | PortScamWatch',
+        expectedCanonical: 'https://portscamwatch.com/threat/nkrnl-cfd/',
+        expectedVendor: 'Bitdefender',
+      },
+    ];
+
+    for (const target of seoPages) {
+      const res = await page.goto(`${baseUrl}${target.path}`, { waitUntil: 'networkidle' });
+      assert.equal(res?.status(), 200, `Expected HTTP 200 for ${target.path}`);
+      assert.equal(await page.title(), target.expectedTitle);
+      assert.equal(
+        await page.locator('link[rel="canonical"]').getAttribute('href'),
+        target.expectedCanonical,
+      );
+      await page.getByText(/Confirmed Malicious Campaign/i).waitFor();
+      await page.getByText(/4-Step Containment & Removal Checklist/i).waitFor();
+      await page.getByText(target.expectedVendor, { exact: false }).first().waitFor();
+
+      const seoLinks = page.locator(
+        '[data-testid="defense-tools-seo"] a[rel="noopener noreferrer sponsored"]',
+      );
+      const seoLinkCount = await seoLinks.count();
+      assert.ok(seoLinkCount >= 3, `Expected >= 3 sponsored SEO tool links on ${target.path}`);
+      for (let i = 0; i < seoLinkCount; i += 1) {
+        const href = (await seoLinks.nth(i).getAttribute('href')) || '';
+        const toolKey = await seoLinks.nth(i).getAttribute('data-tool-key');
+        if (toolKey === 'nordvpn' || toolKey === 'nordpass' || toolKey === 'coveron') {
+          assert.ok(href.includes('aff_id=162042'), `Expected aff_id=162042 on ${toolKey}`);
+          assert.ok(href.includes('aff_sub=psw_seo'), `Expected aff_sub=psw_seo on ${toolKey}`);
+        }
+      }
+    }
 
     assert.deepEqual(telemetry.consoleErrors, [], `Console errors: ${telemetry.consoleErrors.join('; ')}`);
     assert.deepEqual(telemetry.pageErrors, [], `Page errors: ${telemetry.pageErrors.join('; ')}`);
@@ -269,15 +355,26 @@ async function runMobileChecks(browser, baseUrl) {
   await setupRdapMocks(page);
 
   try {
-    for (const hash of ['', '#triage', '#advisories', '#exports']) {
-      await page.goto(`${baseUrl}/${hash}`, { waitUntil: 'networkidle' });
+    for (const route of [
+      '',
+      '#triage',
+      '#advisories',
+      '#exports',
+      'threats/',
+      'threat/gta6cloud-exe/',
+      'threat/nkrnl-cfd/',
+    ]) {
+      const res = await page.goto(`${baseUrl}/${route}`, { waitUntil: 'networkidle' });
+      if (!route.startsWith('#')) {
+        assert.equal(res?.status(), 200, `Expected HTTP 200 on mobile for "/${route}"`);
+      }
       const overflow = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
       }));
       assert.ok(
         overflow.scrollWidth <= overflow.innerWidth,
-        `Mobile horizontal overflow on "${hash || '/'}": ${overflow.scrollWidth} > ${overflow.innerWidth}`,
+        `Mobile horizontal overflow on "${route || '/'}": ${overflow.scrollWidth} > ${overflow.innerWidth}`,
       );
     }
 
@@ -306,8 +403,28 @@ async function main() {
       stdio: 'pipe',
       env: process.env,
     });
+    execSync(`node scripts/generate-seo-pages.mjs --outDir "${E2E_DIST_DIR}"`, {
+      cwd: ROOT_DIR,
+      stdio: 'pipe',
+      env: process.env,
+    });
     serveDir = E2E_DIST_DIR;
     builtTempDir = true;
+  }
+
+  const sitemapPath = path.join(serveDir, 'sitemap.xml');
+  assert.ok(fs.existsSync(sitemapPath), 'sitemap.xml must exist in built output directory');
+  const sitemapRaw = fs.readFileSync(sitemapPath, 'utf-8');
+  const locs = [...sitemapRaw.matchAll(/<loc>https:\/\/portscamwatch\.com(\/[^<]*)<\/loc>/g)].map(
+    (m) => m[1],
+  );
+  assert.ok(locs.includes('/') && locs.includes('/threats/') && locs.length >= 13);
+  for (const locPath of locs) {
+    const targetFile =
+      locPath === '/'
+        ? path.join(serveDir, 'index.html')
+        : path.join(serveDir, locPath.replace(/^\/+/, ''), 'index.html');
+    assert.ok(fs.existsSync(targetFile), `Missing static file for sitemap <loc>: ${locPath}`);
   }
 
   const { server, baseUrl } = await startDistServer(serveDir, securityHeaders);

@@ -117,6 +117,11 @@ describe('React UI & Component Tests', () => {
     );
     expect(screen.getByTestId('defense-tools-compact-verdict')).toBeTruthy();
 
+    // Footer exposes static threat hub link on homepage
+    expect(
+      screen.getByRole('link', { name: 'Browse Static Threat Guides' }).getAttribute('href'),
+    ).toBe('/threats/');
+
     // "/" focuses input and "Escape" resets & blurs
     const searchInput = screen.getByLabelText(
       /Suspicious URL, domain, filename, Windows path, or SHA-256 hash/i,

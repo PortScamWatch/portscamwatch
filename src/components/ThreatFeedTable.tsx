@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { truncateIndicator } from '../lib/formatters';
 import type { ThreatEntry } from '../types/data';
+import { buildThreatSlugMap } from '../utils/threatSlug.mjs';
 
 interface ThreatFeedTableProps {
   threats: ThreatEntry[];
@@ -30,6 +31,8 @@ export function ThreatFeedTable({
     const unique = Array.from(new Set(threats.map((t) => t.vendorName)));
     return ['ALL', ...unique];
   }, [threats]);
+
+  const slugMap = useMemo(() => buildThreatSlugMap(threats), [threats]);
 
   const filtered = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -71,7 +74,13 @@ export function ThreatFeedTable({
           </h1>
           <p className="mt-1 text-xs text-slate-400 sm:text-sm">
             Showing {filtered.length} of {threats.length} published advisories. Expand any row for
-            full SHA-256 hashes, host artifacts, and vendor writeups.
+            full SHA-256 hashes, host artifacts, and vendor writeups.{' '}
+            <a
+              href="/threats/"
+              className="font-mono text-sky-400 underline hover:text-sky-300"
+            >
+              Browse Static Threat Guides →
+            </a>
             {onOpenExports && (
               <>
                 {' '}
@@ -176,21 +185,31 @@ export function ThreatFeedTable({
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => toggleExpand(entry.id)}
-                  className="inline-flex items-center gap-1 font-mono text-xs text-slate-300 hover:text-white cursor-pointer"
-                >
-                  {isExpanded ? (
-                    <>
-                      Hide details <ChevronUp className="h-3.5 w-3.5" />
-                    </>
-                  ) : (
-                    <>
-                      View full IOCs &amp; summary <ChevronDown className="h-3.5 w-3.5" />
-                    </>
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(entry.id)}
+                    className="inline-flex items-center gap-1 font-mono text-xs text-slate-300 hover:text-white cursor-pointer"
+                  >
+                    {isExpanded ? (
+                      <>
+                        Hide details <ChevronUp className="h-3.5 w-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        View full IOCs &amp; summary <ChevronDown className="h-3.5 w-3.5" />
+                      </>
+                    )}
+                  </button>
+                  {slugMap.get(entry.id) && (
+                    <a
+                      href={`/threat/${slugMap.get(entry.id)}/`}
+                      className="font-mono text-xs text-sky-400 underline hover:text-sky-300"
+                    >
+                      IOC &amp; Removal Guide →
+                    </a>
                   )}
-                </button>
+                </div>
 
                 {isExpanded && (
                   <ExpandedAdvisoryPanel
@@ -261,26 +280,36 @@ export function ThreatFeedTable({
                             </code>
                           ))}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => toggleExpand(entry.id)}
-                          className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-sky-400 hover:text-sky-300 cursor-pointer"
-                        >
-                          {isExpanded ? (
-                            <>
-                              Hide details <ChevronUp className="h-3 w-3" />
-                            </>
-                          ) : remainingCount > 0 ? (
-                            <>
-                              +{remainingCount} more IOCs &amp; details{' '}
-                              <ChevronDown className="h-3 w-3" />
-                            </>
-                          ) : (
-                            <>
-                              View artifacts &amp; summary <ChevronDown className="h-3 w-3" />
-                            </>
+                        <div className="mt-2 flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(entry.id)}
+                            className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-400 hover:text-sky-300 cursor-pointer"
+                          >
+                            {isExpanded ? (
+                              <>
+                                Hide details <ChevronUp className="h-3 w-3" />
+                              </>
+                            ) : remainingCount > 0 ? (
+                              <>
+                                +{remainingCount} more IOCs &amp; details{' '}
+                                <ChevronDown className="h-3 w-3" />
+                              </>
+                            ) : (
+                              <>
+                                View artifacts &amp; summary <ChevronDown className="h-3 w-3" />
+                              </>
+                            )}
+                          </button>
+                          {slugMap.get(entry.id) && (
+                            <a
+                              href={`/threat/${slugMap.get(entry.id)}/`}
+                              className="font-mono text-[11px] text-slate-300 underline hover:text-sky-300"
+                            >
+                              Removal Guide →
+                            </a>
                           )}
-                        </button>
+                        </div>
                       </td>
 
                       <td className="px-4 py-3.5 text-right">

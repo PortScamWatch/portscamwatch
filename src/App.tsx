@@ -270,6 +270,12 @@ export function App() {
                   : `${data.disclaimers.siteName} (${siteDomain})`}
               </p>
               <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                <a
+                  href="/threats/"
+                  className="text-slate-300 underline hover:text-white"
+                >
+                  Browse Static Threat Guides
+                </a>
                 <button
                   type="button"
                   onClick={() => navigate('exports')}
