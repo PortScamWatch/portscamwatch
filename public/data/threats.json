@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteDomain": "portscamwatch.com",
-    "lastVerifiedUtc": "2026-11-28T01:00:30Z",
+    "lastVerifiedUtc": "2026-11-29T22:52:00Z",
     "officialPcReleaseStatus": "UNRELEASED_CONSOLE_ONLY",
     "officialPlatforms": [
       "PlayStation 5",
@@ -464,6 +464,93 @@
       "vendorName": "Bitdefender",
       "advisoryDate": "2026-11-26",
       "advisoryUrl": "https://www.bitdefender.com/en-us/blog/hotforsecurity/gta-vi-pc-port-hype-is-a-gift-to-clickfix-attackers"
+    },
+    {
+      "id": "huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09",
+      "title": "Grand Theft Auto VI Hype Leads to Malware (Zero-Padded 100GB ISO, DCRAT & ACH Wiper)",
+      "severity": "CRITICAL",
+      "malwareFamily": "DCRAT / ACH Wiper",
+      "lureType": "Fake PC Demo",
+      "displayIndicators": [
+        "rockstargames.exe",
+        "UserOOBEBroker.exe",
+        "P3usMXh1h4.bat",
+        "find.vbs"
+      ],
+      "indicators": [
+        "rockstargames.exe",
+        "useroobebroker.exe",
+        "p3usmxh1h4.bat",
+        "find.vbs"
+      ],
+      "targetedData": [
+        "Browser & system credentials (DCRAT remote access)",
+        "Victim files over 200 MB overwritten with random data (ACH destructive wiper)"
+      ],
+      "hostArtifacts": [
+        "%TEMP%\\P3usMXh1h4.bat",
+        "C:\\Users\\Default\\Local Settings\\UserOOBEBroker.exe",
+        "Zero-padded >100 GB fake GTA 6 ISO image containing rockstargames.exe",
+        "Fake 'license not found' error prompt via find.vbs"
+      ],
+      "summary": "Huntress analyzed attackers distributing zero-padded >100 GB fake GTA 6 optical disk images (ISOs) containing rockstargames.exe, which drops %TEMP%\\P3usMXh1h4.bat, installs DCRAT as UserOOBEBroker.exe, displays a fake 'license not found' error via find.vbs, and executes ach ransomware to overwrite files over 200 MB with random data as a destructive wiper.",
+      "vendorName": "Huntress",
+      "advisoryDate": "2026-09-09",
+      "advisoryUrl": "https://www.huntress.com/blog/fake-gta6-download-malware-analysis"
+    },
+    {
+      "id": "knowbe4-gta6-consumer-enterprise-phishing-2026-11-16",
+      "title": "Hijacked by Hype: 1,300% Surge in GTA 6 Consumer & Enterprise Phishing Lures",
+      "severity": "HIGH",
+      "malwareFamily": "Email & QR-Code Phishing Campaign",
+      "lureType": "Email & QR Phishing",
+      "displayIndicators": [
+        "GTA 6 consumer bonus phishing lure",
+        "GTA 6 corporate pre-order QR phishing lure"
+      ],
+      "indicators": [
+        "gta 6 consumer bonus phishing lure",
+        "gta 6 corporate pre-order qr phishing lure"
+      ],
+      "targetedData": [
+        "Workplace & enterprise credentials (targeted QR-code credential harvesting)",
+        "Consumer personal details & logins ($4,000 bonus phishing scams)"
+      ],
+      "hostArtifacts": [
+        "Mass-market $4,000 GTA 6 bonus phishing email campaign",
+        "Targeted corporate pre-order & QR-code phishing lures (9.6% weekly volume spike)"
+      ],
+      "summary": "KnowBe4 Threat Lab tracked a 1,300% surge in GTA 6-themed phishing emails (reaching 9.6% of monitored phishing volume in a single week), splitting into mass-market $4,000 bonus scams and targeted corporate pre-order / QR-code credential-harvesting lures aimed at workplace accounts.",
+      "vendorName": "KnowBe4",
+      "advisoryDate": "2026-11-16",
+      "advisoryUrl": "https://blog.knowbe4.com/gta-6-phishing-hype-weaponization"
+    },
+    {
+      "id": "kaspersky-gta6-fake-leaks-beta-telemetry-2026-10-06",
+      "title": "Grand Scam Auto: 27,400+ Fake GTA VI Leak & Beta Malware Attacks",
+      "severity": "HIGH",
+      "malwareFamily": "Infostealers & Unwanted Software (PUA)",
+      "lureType": "Fake PC Demo",
+      "displayIndicators": [
+        "GTA VI fake leak & beta malware lure",
+        "GTA VI early-access key & crypto-only scam storefront"
+      ],
+      "indicators": [
+        "gta vi fake leak & beta malware lure",
+        "gta vi early-access key & crypto-only scam storefront"
+      ],
+      "targetedData": [
+        "Browser credentials & personal data (infostealer delivery)",
+        "Cryptocurrency payments via fake GTA VI early-access storefronts"
+      ],
+      "hostArtifacts": [
+        "Fake GTA VI leaked copies & beta installers (27,416 telemetry attacks Jun–Nov 2026)",
+        "Fraudulent early-access keys & cryptocurrency-only storefronts"
+      ],
+      "summary": "Kaspersky telemetry recorded 27,416 attacks between June and November 2026 using fake GTA VI leaked copies, beta installers, early-access keys, and cryptocurrency-only storefronts to deliver infostealers and unwanted software.",
+      "vendorName": "Kaspersky",
+      "advisoryDate": "2026-10-06",
+      "advisoryUrl": "https://www.kaspersky.com/blog/gta-6-fake-leaks-malware-and-scams/56496/"
     }
   ]
 }

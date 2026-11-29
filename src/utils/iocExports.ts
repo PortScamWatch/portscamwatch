@@ -16,6 +16,7 @@ const VENDOR_SAFE_DOMAINS = new Set([
   'bleepingcomputer.com',
   'kaspersky.com',
   'securelist.com',
+  'knowbe4.com',
   'portscamwatch.com',
 ]);
 

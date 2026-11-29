@@ -6,7 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { DefenseToolsPanel } from './DefenseToolsPanel';
 import { MethodologySection } from './MethodologySection';
+import { ThreatFeedTable } from './ThreatFeedTable';
 import { TriageWizard } from './TriageWizard';
+import { countTrackedIocs } from '../lib/threatLookup';
 import type { DisclaimersData, ThreatsData, TriageTreeData } from '../types/data';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -183,5 +185,21 @@ describe('React UI & Component Tests', () => {
     expect(screen.getByText(/Bitdefender, NordVPN, NordPass, and Coveron/i)).toBeTruthy();
     expect(screen.getByText(/never influence threat verdicts/i)).toBeTruthy();
     expect(screen.getByText(/hidden on benign or established domain checks/i)).toBeTruthy();
+  });
+
+  it('ThreatFeedTable surfaces total published advisories, deduplicated tracked IOC count, and static guide links', () => {
+    const expectedIocs = countTrackedIocs(threatsData.threats);
+    expect(threatsData.threats).toHaveLength(14);
+    expect(expectedIocs).toBeGreaterThanOrEqual(120);
+
+    render(<ThreatFeedTable threats={threatsData.threats} />);
+    expect(
+      screen.getByText(
+        new RegExp(`${threatsData.threats.length} published advisories · ${expectedIocs} tracked IOCs`),
+      ),
+    ).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /Removal Guide/i }).length).toBeGreaterThanOrEqual(
+      threatsData.threats.length,
+    );
   });
 });

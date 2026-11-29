@@ -12,6 +12,7 @@ export const ALLOWED_VENDOR_DOMAINS = [
   'bleepingcomputer.com',
   'kaspersky.com',
   'securelist.com',
+  'knowbe4.com',
 ];
 
 export const PROTECTED_DOMAIN_BLOCKLIST = [

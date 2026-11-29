@@ -418,7 +418,12 @@ async function main() {
   const locs = [...sitemapRaw.matchAll(/<loc>https:\/\/portscamwatch\.com(\/[^<]*)<\/loc>/g)].map(
     (m) => m[1],
   );
-  assert.ok(locs.includes('/') && locs.includes('/threats/') && locs.length >= 13);
+  assert.ok(
+    locs.includes('/') &&
+      locs.includes('/threats/') &&
+      locs.includes('/threat/rockstargames-exe/') &&
+      locs.length >= 16,
+  );
   for (const locPath of locs) {
     const targetFile =
       locPath === '/'

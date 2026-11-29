@@ -7,6 +7,7 @@ import {
   Search,
 } from 'lucide-react';
 import { truncateIndicator } from '../lib/formatters';
+import { countTrackedIocs } from '../lib/threatLookup';
 import type { ThreatEntry } from '../types/data';
 import { buildThreatSlugMap } from '../utils/threatSlug.mjs';
 
@@ -33,6 +34,7 @@ export function ThreatFeedTable({
   }, [threats]);
 
   const slugMap = useMemo(() => buildThreatSlugMap(threats), [threats]);
+  const totalTrackedIocs = useMemo(() => countTrackedIocs(threats), [threats]);
 
   const filtered = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -73,8 +75,9 @@ export function ThreatFeedTable({
             Tracked Vendor Advisories &amp; IOC Feed
           </h1>
           <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-            Showing {filtered.length} of {threats.length} published advisories. Expand any row for
-            full SHA-256 hashes, host artifacts, and vendor writeups.{' '}
+            Showing {filtered.length} of {threats.length} published advisories ·{' '}
+            {totalTrackedIocs} tracked IOCs. Expand any row for full SHA-256 hashes, host
+            artifacts, and vendor writeups.{' '}
             <a
               href="/threats/"
               className="font-mono text-sky-400 underline hover:text-sky-300"

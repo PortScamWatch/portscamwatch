@@ -128,6 +128,14 @@ describe('PortScamWatch unit & integration suite', () => {
       const nkrnlRes = lookupThreat('nkrnl[.]cfd', threatsData.threats);
       expect(nkrnlRes.tier).toBe('CONFIRMED_THREAT');
       expect(nkrnlRes.matches[0]?.vendorName).toBe('Bitdefender');
+
+      const huntressExe = lookupThreat('rockstargames.exe', threatsData.threats);
+      expect(huntressExe.tier).toBe('CONFIRMED_THREAT');
+      expect(huntressExe.matches[0]?.vendorName).toBe('Huntress');
+
+      const huntressBat = lookupThreat('%TEMP%\\P3usMXh1h4.bat', threatsData.threats);
+      expect(huntressBat.tier).toBe('CONFIRMED_THREAT');
+      expect(huntressBat.matches[0]?.vendorName).toBe('Huntress');
     });
 
     it('resolves established/benign domains without false positives on lookalikes', () => {
