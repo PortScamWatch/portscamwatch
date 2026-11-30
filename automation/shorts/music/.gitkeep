@@ -1,0 +1,2 @@
+# Drop royalty-free .mp3 background tracks in this folder for Shorts audio mixing.
+# When empty, render-short.py automatically synthesizes a subtle ambient audio bed via ffmpeg lavfi.
