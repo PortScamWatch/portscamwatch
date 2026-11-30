@@ -26,19 +26,22 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update-threats.mjs
 
+      - name: Run live telemetry scout
+        run: node scripts/update-telemetry.mjs
+
       - name: Validate data contracts
         run: npm run validate:data
 
-      - name: Commit and push updated threats.json
+      - name: Commit and push updated data
         run: |
-          if git diff --quiet public/data/threats.json; then
-            echo "No changes to public/data/threats.json."
+          if git diff --quiet public/data/threats.json public/data/telemetry.json; then
+            echo "No changes to public/data/threats.json or public/data/telemetry.json."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/threats.json
+          git add public/data/threats.json public/data/telemetry.json
           TIMESTAMP="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-          git commit -m "chore(scout): update verified vendor threats [${TIMESTAMP}]"
+          git commit -m "chore(scout): update verified threats and live telemetry [${TIMESTAMP}]"
           git pull --rebase origin main
           git push origin main

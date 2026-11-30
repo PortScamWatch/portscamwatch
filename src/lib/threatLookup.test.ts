@@ -13,9 +13,16 @@ import { extractDomainParts } from './rdap';
 import {
   computeTriageOutcomeKey,
   countTrackedIocs,
+  countTrackedMaliciousIndicators,
   lookupThreat,
 } from './threatLookup';
-import type { DisclaimersData, RdapDomainInfo, ThreatsData, TriageTreeData } from '../types/data';
+import type {
+  DisclaimersData,
+  RdapDomainInfo,
+  TelemetryData,
+  ThreatsData,
+  TriageTreeData,
+} from '../types/data';
 import {
   buildNativeHashCommands,
   computeBufferSha256,
@@ -56,6 +63,7 @@ describe('PortScamWatch unit & integration suite', () => {
   const threatsData = loadJson<ThreatsData>('public/data/threats.json');
   const triageTree = loadJson<TriageTreeData>('public/data/triage-tree.json');
   const disclaimers = loadJson<DisclaimersData>('public/data/disclaimers.json');
+  const telemetryData = loadJson<TelemetryData>('public/data/telemetry.json');
 
   describe('normalizeInput & defanged IOC parsing', () => {
     it('normalizes defanged protocols, dots, www., ports, and trailing slashes', () => {
@@ -179,6 +187,29 @@ describe('PortScamWatch unit & integration suite', () => {
       const freshRes = lookupThreat('brand-new-lure.xyz', threatsData.threats, freshRdap);
       expect(freshRes.tier).toBe('NOT_LISTED');
       expect(freshRes.isNewlyRegisteredDomain).toBe(true);
+
+      // Telemetry match -> UNVERIFIED_LOOKALIKE (never overrides confirmed advisories or benign domains)
+      const firstTelemetryHost = telemetryData.recentSightings[0]?.indicator;
+      expect(firstTelemetryHost).toBeTruthy();
+      const lookalikeHit = lookupThreat(
+        `sub.${firstTelemetryHost}`,
+        threatsData.threats,
+        null,
+        telemetryData,
+      );
+      expect(lookalikeHit.tier).toBe('UNVERIFIED_LOOKALIKE');
+      expect(lookalikeHit.verdictLabel).toBe('NEWLY MINTED LOOKALIKE / UNVERIFIED SIGHTING');
+      expect(lookalikeHit.telemetrySighting?.indicator).toBe(firstTelemetryHost);
+
+      expect(
+        lookupThreat('rockstargames.com', threatsData.threats, null, telemetryData).tier,
+      ).toBe('ESTABLISHED_DOMAIN');
+      expect(
+        lookupThreat('velmontriq.net', threatsData.threats, null, telemetryData).tier,
+      ).toBe('CONFIRMED_THREAT');
+      expect(countTrackedMaliciousIndicators(threatsData.threats, telemetryData)).toBeGreaterThanOrEqual(
+        countTrackedIocs(threatsData.threats),
+      );
     });
   });
 

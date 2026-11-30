@@ -8,11 +8,12 @@ import { StatusAndVerifier, type AppPage } from './components/StatusAndVerifier'
 import { ThreatFeedTable } from './components/ThreatFeedTable';
 import { TriageWizard } from './components/TriageWizard';
 import { getSiteDomain } from './lib/env';
-import { countTrackedIocs, lookupThreat } from './lib/threatLookup';
+import { countTrackedMaliciousIndicators, lookupThreat } from './lib/threatLookup';
 import type {
   DisclaimersData,
   LookupResult,
   RdapDomainInfo,
+  TelemetryData,
   ThreatsData,
   TriageTreeData,
 } from './types/data';
@@ -21,6 +22,7 @@ interface LoadedAppData {
   threatsData: ThreatsData;
   triageTree: TriageTreeData;
   disclaimers: DisclaimersData;
+  telemetryData: TelemetryData | null;
 }
 
 const VALID_PAGES: AppPage[] = ['lookup', 'triage', 'advisories', 'exports', 'export'];
@@ -61,10 +63,11 @@ export function App() {
       fetchJson<ThreatsData>('/data/threats.json'),
       fetchJson<TriageTreeData>('/data/triage-tree.json'),
       fetchJson<DisclaimersData>('/data/disclaimers.json'),
+      fetchJson<TelemetryData>('/data/telemetry.json').catch(() => null),
     ])
-      .then(([threatsData, triageTree, disclaimers]) => {
+      .then(([threatsData, triageTree, disclaimers, telemetryData]) => {
         if (!cancelled) {
-          setData({ threatsData, triageTree, disclaimers });
+          setData({ threatsData, triageTree, disclaimers, telemetryData });
         }
       })
       .catch((err: unknown) => {
@@ -103,13 +106,21 @@ export function App() {
   const siteDomain = getSiteDomain(data?.threatsData.meta.siteDomain);
 
   const totalIocs = useMemo(
-    () => (data ? countTrackedIocs(data.threatsData.threats) : 0),
+    () =>
+      data
+        ? countTrackedMaliciousIndicators(data.threatsData.threats, data.telemetryData)
+        : 0,
     [data],
   );
 
   const handleCompleteLookup = (rawQuery: string, rdap: RdapDomainInfo | null) => {
     if (!data) return;
-    const result = lookupThreat(rawQuery, data.threatsData.threats, rdap);
+    const result = lookupThreat(
+      rawQuery,
+      data.threatsData.threats,
+      rdap,
+      data.telemetryData,
+    );
     setLookupResult(result);
   };
 
@@ -210,6 +221,7 @@ export function App() {
           <StatusAndVerifier
             meta={data.threatsData.meta}
             threats={data.threatsData.threats}
+            telemetry={data.telemetryData}
             totalAdvisories={data.threatsData.threats.length}
             totalIocs={totalIocs}
             lookupResult={lookupResult}
@@ -231,6 +243,7 @@ export function App() {
         {data && activePage === 'advisories' && (
           <ThreatFeedTable
             threats={data.threatsData.threats}
+            telemetry={data.telemetryData}
             onInspectIndicator={handleInspectFromFeed}
             onOpenExports={() => navigate('exports')}
           />

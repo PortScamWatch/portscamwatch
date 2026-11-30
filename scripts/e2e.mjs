@@ -155,8 +155,15 @@ async function runDesktopChecks(browser, baseUrl) {
   await setupRdapMocks(page);
 
   try {
-    // 1. Homepage & Recommended Protection Stack
+    // 1. Homepage, Scam Pulse 4-card scoreboard & Recommended Protection Stack
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    const scoreboard = page.getByTestId('scam-pulse-scoreboard');
+    await scoreboard.waitFor({ timeout: 5000 });
+    const scoreboardText = (await scoreboard.textContent()) || '';
+    assert.ok(scoreboardText.includes('0% — NONE'), 'Expected Official PC Build 0% card');
+    assert.ok(/\+\d+ in 7d/.test(scoreboardText), 'Expected +N in 7d lookalike badge');
+    assert.ok(!scoreboardText.includes('Lookalike Domains (30d)—'), 'Expected live numeric 30d count');
+
     const expectedTools = 3 + (process.env.VITE_BITDEFENDER_URL ? 1 : 0);
     const homeLinks = page.locator(
       '[data-testid="defense-tools-full-homepage"] a[rel="noopener noreferrer sponsored"]',
@@ -208,6 +215,18 @@ async function runDesktopChecks(browser, baseUrl) {
     await submitBtn.click();
     await page.getByText('ESTABLISHED DOMAIN — NOT IN THREAT LISTS').waitFor({ timeout: 5000 });
     assert.equal(await page.locator('[data-testid="defense-tools-compact-verdict"]').count(), 0);
+
+    // 4b. Unverified lookalike telemetry lookup (live entry from /data/telemetry.json)
+    const liveTelemetry = await page.evaluate(async () => {
+      const r = await fetch('/data/telemetry.json');
+      return r.json();
+    });
+    assert.ok(liveTelemetry.lookalikeDomains30d > 0, 'Expected live 30d lookalike count > 0');
+    const sampleLookalike = liveTelemetry.recentSightings[0]?.indicator;
+    assert.ok(sampleLookalike, 'Expected live lookalike sighting indicator');
+    await input.fill(sampleLookalike);
+    await submitBtn.click();
+    await page.getByText('NEWLY MINTED LOOKALIKE / UNVERIFIED SIGHTING').waitFor({ timeout: 5000 });
 
     // 5. Deep link hydration (/?q=GTA6Cloud.exe)
     await page.goto(`${baseUrl}/?q=GTA6Cloud.exe`, { waitUntil: 'networkidle' });
@@ -283,13 +302,17 @@ async function runDesktopChecks(browser, baseUrl) {
       '/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
     );
 
-    // 11. Advisories tab links directly to matching /threat/<slug>/ pages
+    // 11. Advisories tab links directly to matching /threat/<slug>/ pages & shows Lookalike Radar
     await page
       .locator('nav[aria-label="Primary navigation"]')
       .getByRole('button', { name: /Advisories/i })
       .click();
     await page.locator('a[href="/threat/gta6cloud-exe/"]:visible').waitFor({ timeout: 5000 });
     await page.locator('a[href="/threat/nkrnl-cfd/"]:visible').waitFor({ timeout: 5000 });
+    const radarDrawer = page.getByTestId('lookalike-radar-drawer');
+    await radarDrawer.waitFor({ timeout: 5000 });
+    await radarDrawer.locator('summary').click();
+    await radarDrawer.getByRole('button', { name: 'Inspect in Verifier' }).first().waitFor();
 
     // 12. Static SEO hub (/threats/), /threat/<slug>/ pages & /guides/<slug>/ guides
     const threatsHubRes = await page.goto(`${baseUrl}/threats/`, { waitUntil: 'networkidle' });

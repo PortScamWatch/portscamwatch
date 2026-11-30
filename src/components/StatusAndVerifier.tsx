@@ -22,7 +22,13 @@ import {
 } from 'lucide-react';
 import { formatDomainAge, formatUtcTimestamp } from '../lib/formatters';
 import { extractDomainParts, fetchRdapDomainInfo } from '../lib/rdap';
-import type { LookupResult, RdapDomainInfo, ThreatEntry, ThreatsMeta } from '../types/data';
+import type {
+  LookupResult,
+  RdapDomainInfo,
+  TelemetryData,
+  ThreatEntry,
+  ThreatsMeta,
+} from '../types/data';
 import {
   buildNativeHashCommands,
   computeFileSha256,
@@ -37,6 +43,7 @@ export type AppPage = 'lookup' | 'triage' | 'advisories' | 'exports' | 'export';
 interface StatusAndVerifierProps {
   meta: ThreatsMeta;
   threats: ThreatEntry[];
+  telemetry?: TelemetryData | null;
   totalAdvisories: number;
   totalIocs: number;
   lookupResult: LookupResult | null;
@@ -65,6 +72,7 @@ function syncQueryParam(rawQuery: string | null) {
 export function StatusAndVerifier({
   meta,
   threats,
+  telemetry = null,
   totalAdvisories,
   totalIocs,
   lookupResult,
@@ -86,6 +94,11 @@ export function StatusAndVerifier({
   const activeRunId = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const vendorCount = useMemo(
+    () => new Set(threats.map((t) => t.vendorName)).size,
+    [threats],
+  );
 
   const sampleChips = useMemo(() => {
     const allDisplay = threats.flatMap((t) => t.displayIndicators);
@@ -234,6 +247,62 @@ export function StatusAndVerifier({
 
   return (
     <section aria-label="Threat Lookup" className="space-y-5">
+      {/* Live "GTA 6 Scam Pulse" 4-Card Telemetry Scoreboard */}
+      <div
+        data-testid="scam-pulse-scoreboard"
+        aria-label="GTA 6 Scam Pulse Scoreboard"
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Official PC Build
+          </p>
+          <p className="mt-1.5 font-mono text-xl font-bold text-red-400">0% — NONE</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Console-only: PS5 &amp; Xbox Series X|S
+          </p>
+        </div>
+
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Confirmed Campaigns
+          </p>
+          <p className="mt-1.5 font-mono text-xl font-bold text-slate-50">{totalAdvisories}</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Across {vendorCount} security vendors
+          </p>
+        </div>
+
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Tracked Malicious IOCs
+          </p>
+          <p className="mt-1.5 font-mono text-xl font-bold text-sky-400">{totalIocs}</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Vendor IOCs &amp; flagged lure sightings
+          </p>
+        </div>
+
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Lookalike Domains (30d)
+            </p>
+            {telemetry && (
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+                +{telemetry.lookalikeDomains7d} in 7d
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 font-mono text-xl font-bold text-amber-300">
+            {telemetry ? telemetry.lookalikeDomains30d : '—'}
+          </p>
+          <p className="mt-1 text-[11px] leading-snug text-slate-400">
+            Auto-updated every 6h via CT logs &amp; urlscan
+          </p>
+        </div>
+      </div>
+
       {/* Main Centered Checker Panel */}
       <div className="rounded-xl border border-slate-800 bg-[#111827] p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 font-mono text-xs text-slate-400">
@@ -693,6 +762,116 @@ export function StatusAndVerifier({
           </div>
         )}
 
+        {/* VERDICT B2 — UNVERIFIED LOOKALIKE TELEMETRY SIGHTING */}
+        {!isInspecting &&
+          lookupResult?.tier === 'UNVERIFIED_LOOKALIKE' &&
+          lookupResult.telemetrySighting && (
+            <div
+              role="status"
+              className="mt-6 rounded-xl border border-amber-500/60 bg-amber-950/20 p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded border border-amber-500/50 bg-amber-500/20 px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-amber-200">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  {lookupResult.verdictLabel}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs text-slate-300">
+                    Observed: {lookupResult.telemetrySighting.display}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyPermalink(lookupResult.query)}
+                    className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#0b0f17] px-2 py-1 font-mono text-[11px] text-slate-200 transition hover:border-slate-500 cursor-pointer"
+                  >
+                    {copiedId === 'permalink' ? (
+                      <>
+                        <Check className="h-3 w-3 text-sky-400" /> Copied link
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-3 w-3" /> Copy verdict link
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {normalizationInfo?.wasTransformed && (
+                <p className="mt-2 font-mono text-[11px] text-slate-300">
+                  Normalized input →{' '}
+                  <code className="rounded bg-[#0b0f17] px-1.5 py-0.5 text-sky-300">
+                    {normalizationInfo.normalized}
+                  </code>
+                </p>
+              )}
+
+              <div className="mt-4 space-y-3 rounded-lg border border-slate-800 bg-[#0b0f17] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                    {lookupResult.telemetrySighting.riskTag}
+                  </span>
+                  <span className="font-mono text-xs text-slate-400">
+                    Source: {lookupResult.telemetrySighting.source} · First seen{' '}
+                    {formatUtcTimestamp(lookupResult.telemetrySighting.firstSeen)}
+                  </span>
+                </div>
+
+                <p className="text-sm leading-relaxed text-slate-200">
+                  This domain appeared in automated CT-log / scan telemetry before a full security
+                  vendor blog advisory was published. Unverified lookalike sightings are treated as
+                  elevated risk—official GTA 6 releases exist solely on{' '}
+                  <span className="font-mono text-slate-100">rockstargames.com</span> (PS5 &amp;
+                  Xbox Series X|S only).
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  {lookupResult.telemetrySighting.referenceUrl && (
+                    <a
+                      href={lookupResult.telemetrySighting.referenceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-[#111827] px-2.5 py-1 text-sky-300 hover:border-sky-500/60"
+                    >
+                      View telemetry scan ({lookupResult.telemetrySighting.source})
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {lookupResult.rdap?.status === 'ok' &&
+                    lookupResult.rdap.registeredYear !== null &&
+                    lookupResult.rdap.ageDays !== null && (
+                      <span className="inline-flex items-center gap-1.5 rounded border border-amber-500/30 bg-[#111827] px-2.5 py-1 text-slate-300">
+                        <Globe className="h-3.5 w-3.5 text-amber-400" />
+                        RDAP Registered: {lookupResult.rdap.registeredYear} (
+                        {formatDomainAge(lookupResult.rdap.ageDays)})
+                      </span>
+                    )}
+                </div>
+              </div>
+
+              <DefenseToolsPanel
+                variant="compact"
+                placement="verdict"
+                heading="Stay Protected Against Newly Minted Lookalikes"
+                className="mt-4"
+              />
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+                <span className="text-xs text-slate-400">
+                  Already visited or downloaded from this lookalike domain?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('triage')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-600/20 px-3.5 py-2 text-xs font-medium text-amber-100 transition hover:bg-amber-600/30 cursor-pointer"
+                >
+                  Run 60-second self-check
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+
         {/* VERDICT C — NOT LISTED IN VENDOR ADVISORIES */}
         {!isInspecting && lookupResult?.tier === 'NOT_LISTED' && (
           <div
@@ -746,7 +925,7 @@ export function StatusAndVerifier({
             <div className="mt-4 space-y-3">
               <p className="text-sm leading-relaxed text-slate-200">
                 This indicator does not currently appear in our tracked cybersecurity vendor
-                advisories (Bitdefender, Malwarebytes, Netcraft, Darktrace, NordVPN, ESET, Cynet).
+                advisories or recent lookalike telemetry feeds.
               </p>
 
               {lookupResult.isNewlyRegisteredDomain &&

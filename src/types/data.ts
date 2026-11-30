@@ -83,9 +83,37 @@ export interface RdapDomainInfo {
   ageDays: number | null;
 }
 
+export interface TelemetrySighting {
+  display: string;
+  indicator: string;
+  source: string;
+  firstSeen: string;
+  riskTag: string;
+  isSuspicious?: boolean;
+  referenceUrl?: string;
+}
+
+export interface TelemetrySourceHealth {
+  status: 'ok' | 'cached';
+  count?: number;
+  fetchedAt: string;
+  error?: string;
+}
+
+export interface TelemetryData {
+  updatedAt: string;
+  lookalikeDomains7d: number;
+  lookalikeDomains30d: number;
+  urlscanSuspicious30d: number;
+  activePhishingMatches: number;
+  recentSightings: TelemetrySighting[];
+  sourceStatus: Record<string, TelemetrySourceHealth>;
+}
+
 export type LookupVerdictTier =
   | 'CONFIRMED_THREAT'
   | 'ESTABLISHED_DOMAIN'
+  | 'UNVERIFIED_LOOKALIKE'
   | 'NOT_LISTED';
 
 export interface LookupResult {
@@ -93,10 +121,12 @@ export interface LookupResult {
   verdictLabel:
     | 'MATCHED IN VENDOR ADVISORIES'
     | 'ESTABLISHED DOMAIN — NOT IN THREAT LISTS'
+    | 'NEWLY MINTED LOOKALIKE / UNVERIFIED SIGHTING'
     | 'NOT FOUND IN VENDOR ADVISORIES';
   query: string;
   normalizedQuery: string;
   matches: ThreatEntry[];
+  telemetrySighting?: TelemetrySighting | null;
   rdap: RdapDomainInfo | null;
   isKnownEstablishedDomain: boolean;
   isNewlyRegisteredDomain: boolean;

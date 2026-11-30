@@ -9,7 +9,12 @@ import { MethodologySection } from './MethodologySection';
 import { ThreatFeedTable } from './ThreatFeedTable';
 import { TriageWizard } from './TriageWizard';
 import { countTrackedIocs } from '../lib/threatLookup';
-import type { DisclaimersData, ThreatsData, TriageTreeData } from '../types/data';
+import type {
+  DisclaimersData,
+  TelemetryData,
+  ThreatsData,
+  TriageTreeData,
+} from '../types/data';
 
 const ROOT = path.resolve(__dirname, '../..');
 const threatsData = JSON.parse(
@@ -21,6 +26,9 @@ const triageTree = JSON.parse(
 const disclaimers = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'public/data/disclaimers.json'), 'utf-8'),
 ) as DisclaimersData;
+const telemetryData = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'public/data/telemetry.json'), 'utf-8'),
+) as TelemetryData;
 
 describe('React UI & Component Tests', () => {
   beforeEach(() => {
@@ -105,6 +113,9 @@ describe('React UI & Component Tests', () => {
       if (url.endsWith('/data/disclaimers.json')) {
         return new Response(JSON.stringify(disclaimers), { status: 200 });
       }
+      if (url.endsWith('/data/telemetry.json')) {
+        return new Response(JSON.stringify(telemetryData), { status: 200 });
+      }
       return new Response('{}', { status: 404 });
     });
 
@@ -118,6 +129,9 @@ describe('React UI & Component Tests', () => {
       { timeout: 4000 },
     );
     expect(screen.getByTestId('defense-tools-compact-verdict')).toBeTruthy();
+    const pulse = screen.getByTestId('scam-pulse-scoreboard');
+    expect(pulse.textContent).toContain('0% — NONE');
+    expect(pulse.textContent).toContain(`+${telemetryData.lookalikeDomains7d} in 7d`);
 
     // Footer exposes static threat hub and safety guide links on homepage
     expect(
@@ -195,12 +209,23 @@ describe('React UI & Component Tests', () => {
     expect(threatsData.threats).toHaveLength(14);
     expect(expectedIocs).toBeGreaterThanOrEqual(120);
 
-    render(<ThreatFeedTable threats={threatsData.threats} />);
+    const inspectSpy = vi.fn();
+    render(
+      <ThreatFeedTable
+        threats={threatsData.threats}
+        telemetry={telemetryData}
+        onInspectIndicator={inspectSpy}
+      />,
+    );
     expect(
       screen.getByText(
         new RegExp(`${threatsData.threats.length} published advisories · ${expectedIocs} tracked IOCs`),
       ),
     ).toBeTruthy();
+    expect(screen.getByTestId('lookalike-radar-drawer')).toBeTruthy();
+    expect(screen.getByText(telemetryData.recentSightings[0].display)).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Inspect in Verifier' })[0]);
+    expect(inspectSpy).toHaveBeenCalledWith(telemetryData.recentSightings[0].indicator);
     expect(screen.getAllByRole('link', { name: /Removal Guide/i }).length).toBeGreaterThanOrEqual(
       threatsData.threats.length,
     );

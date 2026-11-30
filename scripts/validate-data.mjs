@@ -240,15 +240,67 @@ function validateDisclaimers(data, errors) {
   assertNonEmptyString(data.nonAffiliationNotice, 'disclaimers.json nonAffiliationNotice', errors);
 }
 
+function validateTelemetry(data, errors) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    errors.push('telemetry.json: root must be an object');
+    return;
+  }
+  assertNonEmptyString(data.updatedAt, 'telemetry.json.updatedAt', errors);
+  for (const numField of [
+    'lookalikeDomains7d',
+    'lookalikeDomains30d',
+    'urlscanSuspicious30d',
+    'activePhishingMatches',
+  ]) {
+    if (
+      typeof data[numField] !== 'number' ||
+      !Number.isInteger(data[numField]) ||
+      data[numField] < 0
+    ) {
+      errors.push(`telemetry.json.${numField} must be a non-negative integer`);
+    }
+  }
+  if (!Array.isArray(data.recentSightings)) {
+    errors.push('telemetry.json.recentSightings must be an array');
+    return;
+  }
+  for (let i = 0; i < data.recentSightings.length; i += 1) {
+    const s = data.recentSightings[i];
+    const prefix = `telemetry.json.recentSightings[${i}]`;
+    assertNonEmptyString(s?.display, `${prefix}.display`, errors);
+    assertNonEmptyString(s?.indicator, `${prefix}.indicator`, errors);
+    assertNonEmptyString(s?.source, `${prefix}.source`, errors);
+    assertNonEmptyString(s?.firstSeen, `${prefix}.firstSeen`, errors);
+    assertNonEmptyString(s?.riskTag, `${prefix}.riskTag`, errors);
+    if (typeof s?.indicator === 'string' && isProtectedDomain(s.indicator)) {
+      errors.push(`${prefix}.indicator "${s.indicator}" matches protected domain blocklist`);
+    }
+    if (s?.referenceUrl) {
+      try {
+        if (new URL(s.referenceUrl).protocol !== 'https:') {
+          errors.push(`${prefix}.referenceUrl must use https://`);
+        }
+      } catch {
+        errors.push(`${prefix}.referenceUrl is invalid URL`);
+      }
+    }
+  }
+}
+
 export function runValidation() {
   const errors = [];
   const threats = readAndParseJson('threats.json', errors);
   const triageTree = readAndParseJson('triage-tree.json', errors);
   const disclaimers = readAndParseJson('disclaimers.json', errors);
+  const telemetryPath = path.join(DATA_DIR, 'telemetry.json');
+  const telemetry = fs.existsSync(telemetryPath)
+    ? readAndParseJson('telemetry.json', errors)
+    : null;
 
   if (threats) validateThreats(threats, errors);
   if (triageTree) validateTriageTree(triageTree, errors);
   if (disclaimers) validateDisclaimers(disclaimers, errors);
+  if (telemetry) validateTelemetry(telemetry, errors);
 
   if (errors.length > 0) {
     console.error('❌ Data validation failed:');

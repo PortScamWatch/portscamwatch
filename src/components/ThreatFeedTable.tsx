@@ -1,18 +1,20 @@
 import { Fragment, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   Filter,
   Search,
 } from 'lucide-react';
-import { truncateIndicator } from '../lib/formatters';
+import { formatUtcTimestamp, truncateIndicator } from '../lib/formatters';
 import { countTrackedIocs } from '../lib/threatLookup';
-import type { ThreatEntry } from '../types/data';
+import type { TelemetryData, ThreatEntry } from '../types/data';
 import { buildThreatSlugMap } from '../utils/threatSlug.mjs';
 
 interface ThreatFeedTableProps {
   threats: ThreatEntry[];
+  telemetry?: TelemetryData | null;
   onInspectIndicator?: (indicator: string) => void;
   onOpenExports?: () => void;
 }
@@ -21,6 +23,7 @@ const PREVIEW_IOC_LIMIT = 3;
 
 export function ThreatFeedTable({
   threats,
+  telemetry = null,
   onInspectIndicator,
   onOpenExports,
 }: ThreatFeedTableProps) {
@@ -129,6 +132,101 @@ export function ThreatFeedTable({
           </div>
         </div>
       </div>
+
+      {/* Collapsible Live Lookalike Domain Radar (Unverified Telemetry) */}
+      {telemetry && (
+        <details
+          data-testid="lookalike-radar-drawer"
+          className="mt-4 rounded-lg border border-amber-500/35 bg-[#0b0f17]"
+        >
+          <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 text-left select-none hover:bg-slate-800/30">
+            <div className="flex flex-wrap items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+              <span className="font-mono text-xs font-semibold text-slate-100 sm:text-sm">
+                Live Lookalike Domain Radar (Unverified)
+              </span>
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+                {telemetry.lookalikeDomains30d} in 30d (+{telemetry.lookalikeDomains7d} in 7d)
+              </span>
+            </div>
+            <span className="font-mono text-[11px] text-slate-400">
+              {telemetry.recentSightings.length} recent sightings · Click to expand
+            </span>
+          </summary>
+
+          <div className="space-y-3 border-t border-slate-800 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2 rounded-md border border-amber-500/30 bg-amber-950/15 p-3 text-xs leading-relaxed text-amber-100">
+              <p className="max-w-3xl">
+                <strong>Unverified Automated Telemetry:</strong> Hosts listed below are newly observed
+                SSL/TLS certificates, urlscan.io public scans, and open phishing feeds matching GTA 6 /
+                GTA VI keywords. Newly minted lookalikes are elevated-risk lures,{' '}
+                <strong>not automatically confirmed malware advisories</strong>.
+              </p>
+              <span className="font-mono text-[11px] text-amber-200/80">
+                Updated: {formatUtcTimestamp(telemetry.updatedAt)}
+              </span>
+            </div>
+
+            {telemetry.recentSightings.length === 0 ? (
+              <p className="font-mono text-xs text-slate-400">
+                No recent unverified sightings captured in the current telemetry snapshot.
+              </p>
+            ) : (
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {telemetry.recentSightings.map((sighting) => (
+                  <div
+                    key={`${sighting.source}-${sighting.indicator}`}
+                    className="flex min-w-0 flex-col justify-between gap-2 rounded-md border border-slate-800 bg-[#111827] p-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[10px]">
+                        <span
+                          className={`rounded border px-1.5 py-0.5 font-semibold ${
+                            sighting.isSuspicious
+                              ? 'border-red-500/40 bg-red-500/15 text-red-300'
+                              : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                          }`}
+                        >
+                          {sighting.riskTag}
+                        </span>
+                        <span className="text-slate-400">
+                          {sighting.source} · {sighting.firstSeen.slice(0, 10)}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 break-all font-mono text-xs font-semibold text-slate-100">
+                        {sighting.display}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                      {onInspectIndicator && (
+                        <button
+                          type="button"
+                          onClick={() => onInspectIndicator(sighting.indicator)}
+                          className="rounded border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 font-semibold text-sky-300 transition hover:bg-sky-500/20 cursor-pointer"
+                        >
+                          Inspect in Verifier
+                        </button>
+                      )}
+                      {sighting.referenceUrl && (
+                        <a
+                          href={sighting.referenceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#0b0f17] px-2.5 py-1 text-slate-300 hover:border-slate-500 hover:text-white"
+                        >
+                          Source
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </details>
+      )}
 
       {/* Mobile Cards (< md) */}
       <div className="mt-4 space-y-3 md:hidden">

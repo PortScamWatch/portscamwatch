@@ -3,6 +3,8 @@ import { normalizeIndicator } from '../utils/normalizeInput';
 import type {
   LookupResult,
   RdapDomainInfo,
+  TelemetryData,
+  TelemetrySighting,
   ThreatEntry,
   TriageOutcomeKey,
   TriageQuestion,
@@ -74,14 +76,73 @@ export function countTrackedIocs(threats: ThreatEntry[]): number {
 }
 
 /**
+ * Counts deduplicated vendor IOCs plus active phishing / high-risk telemetry sightings.
+ */
+export function countTrackedMaliciousIndicators(
+  threats: ThreatEntry[],
+  telemetry?: TelemetryData | null,
+): number {
+  const unique = new Set<string>();
+  for (const entry of threats) {
+    for (const ind of entry.indicators) {
+      unique.add(normalizeIndicator(ind));
+    }
+    for (const art of entry.hostArtifacts) {
+      unique.add(normalizeIndicator(art));
+    }
+  }
+  if (telemetry?.recentSightings) {
+    for (const sighting of telemetry.recentSightings) {
+      if (
+        sighting.isSuspicious ||
+        sighting.source === 'openphish' ||
+        sighting.source === 'phishing-db'
+      ) {
+        unique.add(normalizeIndicator(sighting.indicator));
+      }
+    }
+  }
+  return unique.size;
+}
+
+export function findTelemetryMatch(
+  query: string,
+  telemetry?: TelemetryData | null,
+): TelemetrySighting | null {
+  if (!telemetry?.recentSightings?.length) return null;
+  const domainParts = extractDomainParts(query);
+  const normalizedQuery = normalizeIndicator(query);
+  const queryHost = domainParts?.hostname || '';
+  const queryApex = domainParts?.registrableDomain || '';
+
+  for (const sighting of telemetry.recentSightings) {
+    const target = normalizeIndicator(sighting.indicator);
+    if (!target) continue;
+    if (queryHost) {
+      if (
+        queryHost === target ||
+        queryHost.endsWith(`.${target}`) ||
+        queryApex === target
+      ) {
+        return sighting;
+      }
+    } else if (normalizedQuery === target) {
+      return sighting;
+    }
+  }
+  return null;
+}
+
+/**
  * Evaluates a user-supplied URL, domain, filename, Windows path, or SHA-256 hash
- * against vendor advisories and optional live RDAP registration info.
- * Returns one of three clinical verdicts: CONFIRMED_THREAT, ESTABLISHED_DOMAIN, or NOT_LISTED.
+ * against vendor advisories, optional live RDAP registration info, and live
+ * unverified lookalike telemetry.
  */
 export function lookupThreat(
   query: string,
   threats: ThreatEntry[],
   rdap: RdapDomainInfo | null = null,
+  telemetry: TelemetryData | null = null,
 ): LookupResult {
   const normalizedQuery = normalizeIndicator(query);
   const domainParts = extractDomainParts(query);
@@ -96,6 +157,7 @@ export function lookupThreat(
       query,
       normalizedQuery,
       matches: [],
+      telemetrySighting: null,
       rdap,
       isKnownEstablishedDomain: false,
       isNewlyRegisteredDomain: false,
@@ -116,23 +178,54 @@ export function lookupThreat(
       query,
       normalizedQuery,
       matches,
+      telemetrySighting: null,
       rdap,
       isKnownEstablishedDomain: knownEstablished,
       isNewlyRegisteredDomain,
     };
   }
 
-  const isAgedEstablishedViaRdap = rdapAgeDays !== null && rdapAgeDays > 365;
-
-  if (knownEstablished || isAgedEstablishedViaRdap) {
+  if (knownEstablished) {
     return {
       tier: 'ESTABLISHED_DOMAIN',
       verdictLabel: 'ESTABLISHED DOMAIN — NOT IN THREAT LISTS',
       query,
       normalizedQuery,
       matches: [],
+      telemetrySighting: null,
       rdap,
-      isKnownEstablishedDomain: knownEstablished,
+      isKnownEstablishedDomain: true,
+      isNewlyRegisteredDomain: false,
+    };
+  }
+
+  const telemetrySighting = findTelemetryMatch(query, telemetry);
+  if (telemetrySighting) {
+    return {
+      tier: 'UNVERIFIED_LOOKALIKE',
+      verdictLabel: 'NEWLY MINTED LOOKALIKE / UNVERIFIED SIGHTING',
+      query,
+      normalizedQuery,
+      matches: [],
+      telemetrySighting,
+      rdap,
+      isKnownEstablishedDomain: false,
+      isNewlyRegisteredDomain,
+    };
+  }
+
+  const isAgedEstablishedViaRdap = rdapAgeDays !== null && rdapAgeDays > 365;
+
+  if (isAgedEstablishedViaRdap) {
+    return {
+      tier: 'ESTABLISHED_DOMAIN',
+      verdictLabel: 'ESTABLISHED DOMAIN — NOT IN THREAT LISTS',
+      query,
+      normalizedQuery,
+      matches: [],
+      telemetrySighting: null,
+      rdap,
+      isKnownEstablishedDomain: false,
       isNewlyRegisteredDomain: false,
     };
   }
@@ -143,6 +236,7 @@ export function lookupThreat(
     query,
     normalizedQuery,
     matches: [],
+    telemetrySighting: null,
     rdap,
     isKnownEstablishedDomain: false,
     isNewlyRegisteredDomain,
