@@ -1,10 +1,37 @@
 {
-  "updatedAt": "2026-11-30T13:07:08Z",
+  "updatedAt": "2026-11-30T18:59:49Z",
   "lookalikeDomains7d": 28,
-  "lookalikeDomains30d": 42,
+  "lookalikeDomains30d": 44,
   "urlscanSuspicious30d": 3,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6pc[.]bond",
+      "indicator": "gta6pc.bond",
+      "source": "urlscan.io",
+      "firstSeen": "2026-11-30T16:24:02.042Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a22d45-2589-716f-a251-01280b8ddda2/"
+    },
+    {
+      "display": "gta6fg[.]com",
+      "indicator": "gta6fg.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-11-30T14:43:07.036Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a22ce8-ad90-71e3-b0b4-c07e8db25c66/"
+    },
+    {
+      "display": "gta6mobile[.]lol",
+      "indicator": "gta6mobile.lol",
+      "source": "urlscan.io",
+      "firstSeen": "2026-11-30T13:36:52.280Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a22cab-b6d9-715d-b305-82e59ff3976b/"
+    },
     {
       "display": "gtavihdrsettings[.]xyz",
       "indicator": "gtavihdrsettings.xyz",
@@ -87,33 +114,6 @@
       "referenceUrl": "https://urlscan.io/result/01a22934-24fc-7439-86ee-217e75263d88/"
     },
     {
-      "display": "gta6pc[.]app",
-      "indicator": "gta6pc.app",
-      "source": "urlscan.io",
-      "firstSeen": "2026-11-29T20:24:56.356Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a228fb-4b7a-755f-a6da-d139d15cb55b/"
-    },
-    {
-      "display": "gta6-guia-mapa-trucos[.]netlify[.]app",
-      "indicator": "gta6-guia-mapa-trucos.netlify.app",
-      "source": "urlscan.io",
-      "firstSeen": "2026-11-29T19:55:15.154Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a228e0-11c5-709d-9d67-38853180892b/"
-    },
-    {
-      "display": "gtavipcport[.]com",
-      "indicator": "gtavipcport.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-11-29T10:10:19.042Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a226c8-a07e-773e-b418-b4149230fa80/"
-    },
-    {
       "display": "gta6recomp[.]com",
       "indicator": "gta6recomp.com",
       "source": "urlscan.io",
@@ -145,17 +145,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T13:07:08Z"
+      "fetchedAt": "2026-11-30T18:59:49Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2026-11-30T13:07:08Z"
+      "count": 44,
+      "fetchedAt": "2026-11-30T18:59:49Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-11-30T13:07:08Z"
+      "fetchedAt": "2026-11-30T18:59:49Z"
     }
   }
 }
