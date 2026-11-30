@@ -268,13 +268,20 @@ async function runDesktopChecks(browser, baseUrl) {
     const triageLink = page.locator('[data-testid="defense-tools-full-triage"] a').first();
     assert.ok((await triageLink.getAttribute('href'))?.includes('aff_sub=psw_triage'));
 
-    // 10. Methodology section & homepage footer static hub discovery
+    // 10. Methodology section & homepage footer static hub + guide discovery
     await page.getByRole('button', { name: 'Methodology', exact: true }).click();
     await page.getByText('Static & Zero-Logging Lookup').waitFor();
     const footerGuidesHref = await page
       .getByRole('link', { name: 'Browse Static Threat Guides' })
       .getAttribute('href');
     assert.equal(footerGuidesHref, '/threats/');
+    const footerMirrorGuideHref = await page
+      .getByRole('link', { name: 'Fake Mirror Safety Guide' })
+      .getAttribute('href');
+    assert.equal(
+      footerMirrorGuideHref,
+      '/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
+    );
 
     // 11. Advisories tab links directly to matching /threat/<slug>/ pages
     await page
@@ -284,7 +291,7 @@ async function runDesktopChecks(browser, baseUrl) {
     await page.locator('a[href="/threat/gta6cloud-exe/"]:visible').waitFor({ timeout: 5000 });
     await page.locator('a[href="/threat/nkrnl-cfd/"]:visible').waitFor({ timeout: 5000 });
 
-    // 12. Static SEO hub (/threats/) & individual /threat/<slug>/ pages (CSP clean + aff_sub=psw_seo)
+    // 12. Static SEO hub (/threats/), /threat/<slug>/ pages & /guides/<slug>/ guides
     const threatsHubRes = await page.goto(`${baseUrl}/threats/`, { waitUntil: 'networkidle' });
     assert.equal(threatsHubRes?.status(), 200, 'Expected HTTP 200 for /threats/');
     const hubTitle = await page.title();
@@ -293,8 +300,20 @@ async function runDesktopChecks(browser, baseUrl) {
     assert.equal(hubCanonical, 'https://portscamwatch.com/threats/');
     await page.locator('a[href="/threat/gta6cloud-exe/"]').first().waitFor();
     await page.locator('a[href="/threat/nkrnl-cfd/"]').first().waitFor();
+    await page
+      .locator('a[href="/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/"]')
+      .first()
+      .waitFor();
+    await page
+      .locator('a[href="/guides/how-to-check-large-gta-6-iso-without-virustotal/"]')
+      .first()
+      .waitFor();
+    await page
+      .locator('a[href="/guides/gta-6-powershell-clickfix-recovery/"]')
+      .first()
+      .waitFor();
 
-    const seoPages = [
+    const seoThreatPages = [
       {
         path: '/threat/gta6cloud-exe/',
         expectedTitle: 'GTA6Cloud.exe Malware Removal & IOC Guide | PortScamWatch',
@@ -309,7 +328,7 @@ async function runDesktopChecks(browser, baseUrl) {
       },
     ];
 
-    for (const target of seoPages) {
+    for (const target of seoThreatPages) {
       const res = await page.goto(`${baseUrl}${target.path}`, { waitUntil: 'networkidle' });
       assert.equal(res?.status(), 200, `Expected HTTP 200 for ${target.path}`);
       assert.equal(await page.title(), target.expectedTitle);
@@ -320,6 +339,10 @@ async function runDesktopChecks(browser, baseUrl) {
       await page.getByText(/Confirmed Malicious Campaign/i).waitFor();
       await page.getByText(/4-Step Containment & Removal Checklist/i).waitFor();
       await page.getByText(target.expectedVendor, { exact: false }).first().waitFor();
+
+      const ldText = await page.locator('script[type="application/ld+json"]').textContent();
+      const ld = JSON.parse(ldText || '{}');
+      assert.equal(ld['@type'], 'TechArticle');
 
       const seoLinks = page.locator(
         '[data-testid="defense-tools-seo"] a[rel="noopener noreferrer sponsored"]',
@@ -334,6 +357,52 @@ async function runDesktopChecks(browser, baseUrl) {
           assert.ok(href.includes('aff_sub=psw_seo'), `Expected aff_sub=psw_seo on ${toolKey}`);
         }
       }
+    }
+
+    const staticGuidePages = [
+      {
+        path: '/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
+        expectedTitle:
+          'Fake GTA 6 PC Port Mirrors After GitHub Takedowns (Leonida, Belobug, VIctory) | PortScamWatch',
+        expectedCanonical:
+          'https://portscamwatch.com/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
+      },
+      {
+        path: '/guides/how-to-check-large-gta-6-iso-without-virustotal/',
+        expectedTitle:
+          'How to Check a 100GB–200GB GTA 6 ISO or Exe Locally (VirusTotal 650MB Limit) | PortScamWatch',
+        expectedCanonical:
+          'https://portscamwatch.com/guides/how-to-check-large-gta-6-iso-without-virustotal/',
+      },
+      {
+        path: '/guides/gta-6-powershell-clickfix-recovery/',
+        expectedTitle:
+          'Ran a GTA 6 PowerShell Command or Fake Installer? 4-Step Recovery Guide | PortScamWatch',
+        expectedCanonical:
+          'https://portscamwatch.com/guides/gta-6-powershell-clickfix-recovery/',
+      },
+    ];
+
+    for (const guide of staticGuidePages) {
+      const res = await page.goto(`${baseUrl}${guide.path}`, { waitUntil: 'networkidle' });
+      assert.equal(res?.status(), 200, `Expected HTTP 200 for ${guide.path}`);
+      assert.equal(await page.title(), guide.expectedTitle);
+      assert.equal(
+        await page.locator('link[rel="canonical"]').getAttribute('href'),
+        guide.expectedCanonical,
+      );
+      await page.getByText('Frequently Asked Questions').waitFor();
+
+      const ldText = await page.locator('script[type="application/ld+json"]').textContent();
+      const ld = JSON.parse(ldText || '{}');
+      assert.ok(Array.isArray(ld['@graph']) && ld['@graph'].length === 2);
+      assert.equal(ld['@graph'][0]['@type'], 'Article');
+      assert.equal(ld['@graph'][1]['@type'], 'FAQPage');
+
+      const seoLinks = page.locator(
+        '[data-testid="defense-tools-seo"] a[rel="noopener noreferrer sponsored"]',
+      );
+      assert.ok((await seoLinks.count()) >= 3);
     }
 
     assert.deepEqual(telemetry.consoleErrors, [], `Console errors: ${telemetry.consoleErrors.join('; ')}`);
@@ -363,6 +432,9 @@ async function runMobileChecks(browser, baseUrl) {
       'threats/',
       'threat/gta6cloud-exe/',
       'threat/nkrnl-cfd/',
+      'guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
+      'guides/how-to-check-large-gta-6-iso-without-virustotal/',
+      'guides/gta-6-powershell-clickfix-recovery/',
     ]) {
       const res = await page.goto(`${baseUrl}/${route}`, { waitUntil: 'networkidle' });
       if (!route.startsWith('#')) {
@@ -422,7 +494,10 @@ async function main() {
     locs.includes('/') &&
       locs.includes('/threats/') &&
       locs.includes('/threat/rockstargames-exe/') &&
-      locs.length >= 16,
+      locs.includes('/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/') &&
+      locs.includes('/guides/how-to-check-large-gta-6-iso-without-virustotal/') &&
+      locs.includes('/guides/gta-6-powershell-clickfix-recovery/') &&
+      locs.length >= 19,
   );
   for (const locPath of locs) {
     const targetFile =

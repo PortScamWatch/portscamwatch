@@ -56,6 +56,108 @@ const SEO_TOOLS = [
   },
 ];
 
+export const STATIC_GUIDES = [
+  {
+    slug: 'fake-gta-6-pc-port-mirrors-leonida-belobug-victory',
+    badge: 'Mirror & Repo Safety',
+    shortTitle: 'Fake GTA 6 PC Port Mirrors After GitHub Takedowns (Leonida, Belobug, VIctory)',
+    title:
+      'Fake GTA 6 PC Port Mirrors After GitHub Takedowns (Leonida, Belobug, VIctory) | PortScamWatch',
+    description:
+      'Why GitHub DMCA/ToS takedowns (Leonida, Belobug) trigger impersonator repos and ClickFix lures, and how to verify against vendor-confirmed malware campaigns.',
+    hubSummary:
+      'How post-takedown copycat repos, fake "translation layers", Win+R ClickFix prompts, and Defender exclusion tricks hijack search traffic.',
+    primaryLookupQuery: 'nkrnl.cfd',
+    primaryLookupLabel: 'Check nkrnl[.]cfd in Lookup →',
+    relatedThreatIds: [
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'eset-gta-vi-malware-and-pre-order-scam-campaign-2026-11-13',
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'nordvpn-gta6-darkweb-scam-kit',
+    ],
+    faqs: [
+      {
+        q: 'Why do fake GTA 6 PC port repositories surge after GitHub DMCA or ToS takedowns?',
+        a: 'When high-profile reverse-engineering or port projects (such as the Leonida 3,000+ fork repository takedown or Belobug removal) vanish from search results, malicious actors spin up lookalike repositories claiming to be mirrors, "community translation layers," or "GTA 6 Recomp" releases to intercept users searching for the deleted names.',
+      },
+      {
+        q: 'Do community progress trackers like PortWatch provide safe GTA 6 PC port downloads?',
+        a: 'No. Community trackers like PortWatch only document build, research, or compatibility status—they are not official download hubs and do not make random third-party reuploads or mirror links safe. Official Grand Theft Auto VI releases exist solely on PlayStation 5 and Xbox Series X|S via rockstargames.com.',
+      },
+      {
+        q: 'What are the clearest signs a GitHub mirror is an impersonator malware trap?',
+        a: 'Red flags include brand-new maintainer accounts, disabled Issues tabs to suppress warnings, README instructions telling you to press Win+R or run administrator PowerShell "dependency fixes," requests to add Windows Security exclusions, or links to external ZIP/EXE installers.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-check-large-gta-6-iso-without-virustotal',
+    badge: 'Local Verification',
+    shortTitle: 'How to Check a 100GB–200GB GTA 6 ISO or Exe Locally (VirusTotal 650MB Limit)',
+    title:
+      'How to Check a 100GB–200GB GTA 6 ISO or Exe Locally (VirusTotal 650MB Limit) | PortScamWatch',
+    description:
+      'Why fake GTA 6 ISOs are zero-padded past 100 GB to bypass VirusTotal 650 MB uploads, and how to compute SHA-256 locally with Get-FileHash or shasum.',
+    hubSummary:
+      'Bypass VirusTotal’s 650 MB file cap safely by hashing padded multi-GB archives locally via PowerShell or shasum without executing payloads.',
+    primaryLookupQuery: 'rockstargames.exe',
+    primaryLookupLabel: 'Check rockstargames.exe IOC →',
+    relatedThreatIds: [
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'eset-gta6-early-access-leaks',
+      'bitdefender-gta6-clickfix-rust-stealer',
+      'cynet-gta6-warden-stealer',
+    ],
+    faqs: [
+      {
+        q: 'Why would a supposed GTA 6 ISO or archive be 100 GB to 200 GB?',
+        a: 'Huntress and ESET both documented attackers inflating small malware droppers with gigabytes of null/zero padding. Oversized 100+ GB ISOs exceed VirusTotal’s 650 MB upload cap and look convincingly large while hiding lightweight infostealers, RATs, or destructive wipers inside.',
+      },
+      {
+        q: 'How can I verify a 100+ GB ISO file without uploading it or crashing my browser?',
+        a: 'Compute its SHA-256 checksum natively in your terminal with Get-FileHash (Windows PowerShell) or shasum / sha256sum (macOS/Linux), then paste only the 64-character digest into PortScamWatch Lookup. For files under 256 MB, PortScamWatch also computes SHA-256 strictly in-browser with zero bytes uploaded.',
+      },
+      {
+        q: 'If my local SHA-256 hash is not found in VirusTotal or PortScamWatch, is the file safe?',
+        a: 'No. Zero matches never certify an unofficial GTA 6 PC installer or ISO as legitimate. Attackers re-pack and re-pad binaries frequently so hashes mutate across campaigns, and no official PC or mobile version of GTA 6 has been released.',
+      },
+    ],
+  },
+  {
+    slug: 'gta-6-powershell-clickfix-recovery',
+    badge: 'Incident Recovery',
+    shortTitle: 'Ran a GTA 6 PowerShell Command or Fake Installer? 4-Step Recovery Guide',
+    title:
+      'Ran a GTA 6 PowerShell Command or Fake Installer? 4-Step Recovery Guide | PortScamWatch',
+    description:
+      'Immediate 4-step offline recovery checklist if you pasted a GTA 6 ClickFix Win+R PowerShell lure or launched GTA6Cloud.exe, gta6_installer.exe, or rockstargames.exe.',
+    hubSummary:
+      'Why changing passwords on the infected PC fails (session-cookie theft) plus the 4-step offline recovery workflow and Windows paths to check.',
+    primaryLookupQuery: 'GTA6Cloud.exe',
+    primaryLookupLabel: 'Check GTA6Cloud.exe IOCs →',
+    relatedThreatIds: [
+      'bitdefender-gta6-clickfix-rust-stealer',
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'malwarebytes-gta6-vidar-infostealer',
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+    ],
+    faqs: [
+      {
+        q: 'Why isn’t changing my password on the same computer enough after running a ClickFix command?',
+        a: 'ClickFix PowerShell payloads, Vidar, and Rust infostealers copy live browser session cookies and tokens—allowing attackers to bypass passwords and 2FA—and can immediately capture any new password entered on the compromised machine.',
+      },
+      {
+        q: 'Which Windows folders or files should I inspect read-only after running a fake installer?',
+        a: 'Check vendor-documented indicators such as %LOCALAPPDATA%\\GTA6Cloud, %LOCALAPPDATA%\\Temp\\ls_trace.txt, %LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\IconCacheToDelete\\0a3f2c91, %TEMP%\\P3usMXh1h4.bat, C:\\Users\\Default\\Local Settings\\UserOOBEBroker.exe, and HKCU Run persistence entries.',
+      },
+      {
+        q: 'Why should I inspect Windows Security exclusions after running a fake PowerShell fix?',
+        a: 'Bitdefender documented GTA VI ClickFix pages instructing users to add Windows Security exclusions or running elevated PowerShell commands—leaving exclusions in place hides malware from subsequent scans.',
+      },
+    ],
+  },
+];
+
 export function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -72,6 +174,14 @@ export function escapeXml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+/**
+ * Serializes Schema.org JSON-LD safely for HTML embedding by escaping `<`
+ * so untrusted strings can never terminate `<script type="application/ld+json">`.
+ */
+export function serializeJsonLd(data) {
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
 }
 
 export function getSafeHttpsUrl(rawUrl) {
@@ -200,6 +310,7 @@ function renderFooter(siteDomain, disclaimers) {
       <span class="mono">${escapeHtml(siteDomain)}</span>
       <div class="footer-links mono">
         <a href="/">Interactive Lookup</a>
+        <a href="/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/">Fake Mirror Guide</a>
         <a href="/threats/">All Threat Guides</a>
         <a href="/#exports">Open IOC Exports</a>
         <a href="/#methodology">Methodology</a>
@@ -259,6 +370,7 @@ function renderHead({
   canonicalUrl,
   ogType,
   siteDomain,
+  jsonLd,
 }) {
   return `<head>
   <meta charset="UTF-8" />
@@ -282,6 +394,7 @@ function renderHead({
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="https://${escapeHtml(siteDomain)}/og-image.png" />
   <link rel="stylesheet" href="/threat-page.css" />
+${jsonLd ? `  <script type="application/ld+json">\n${serializeJsonLd(jsonLd)}\n  </script>` : ''}
 </head>`;
 }
 
@@ -304,6 +417,27 @@ export function renderThreatPageHtml({
   const severityClass = severityUpper === 'CRITICAL' ? 'badge-critical' : 'badge-high';
   const safeAdvisoryUrl = getSafeHttpsUrl(threat.advisoryUrl);
   const lookupHref = `/?q=${encodeURIComponent(normalized)}`;
+
+  const techArticleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${searchLabel} — Malware Removal & IOC Guide`,
+    alternativeHeadline: threat.title,
+    description,
+    datePublished: threat.advisoryDate,
+    dateModified: threat.advisoryDate,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'PortScamWatch',
+      url: `https://${siteDomain}/`,
+    },
+    about: threat.malwareFamily,
+    ...(safeAdvisoryUrl ? { citation: safeAdvisoryUrl } : {}),
+  };
 
   const indicatorRows = (threat.displayIndicators || [])
     .map((rawDisplay) => {
@@ -350,6 +484,7 @@ ${renderHead({
   canonicalUrl,
   ogType: 'article',
   siteDomain,
+  jsonLd: techArticleJsonLd,
 })}
 <body>
 ${renderHeader('threats')}
@@ -475,19 +610,322 @@ ${renderFooter(siteDomain, disclaimers)}
 `;
 }
 
-export function renderThreatsIndexHtml({
+function renderFaqSection(faqs) {
+  const itemsHtml = faqs
+    .map(
+      (faq) => `<div class="faq-item">
+        <h3 class="faq-q">${escapeHtml(faq.q)}</h3>
+        <p class="faq-a">${escapeHtml(faq.a)}</p>
+      </div>`,
+    )
+    .join('\n      ');
+
+  return `<section class="card" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        ${itemsHtml}
+      </div>
+    </section>`;
+}
+
+function renderGuideBody({ guide, threatById, slugMap }) {
+  const linkToThreat = (id, fallbackLabel) => {
+    const t = threatById.get(id);
+    const slug = slugMap.get(id);
+    if (!t || !slug) return '';
+    return `<a href="/threat/${escapeHtml(slug)}/">${escapeHtml(fallbackLabel || t.title)}</a>`;
+  };
+
+  if (guide.slug === 'fake-gta-6-pc-port-mirrors-leonida-belobug-victory') {
+    const bitdefenderLink = linkToThreat(
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'Bitdefender nkrnl[.]cfd ClickFix Advisory',
+    );
+    const esetLink = linkToThreat(
+      'eset-gta-vi-malware-and-pre-order-scam-campaign-2026-11-13',
+      'ESET CyberLeek & Fake Pre-Build Campaign',
+    );
+    const huntressLink = linkToThreat(
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'Huntress 100GB ISO / DCRAT & ACH Wiper Report',
+    );
+    const nordLink = linkToThreat(
+      'nordvpn-gta6-darkweb-scam-kit',
+      'NordVPN $200 Dark-Web Keygen Scam Kit',
+    );
+
+    return `<section class="card" aria-label="Why Takedowns Trigger Impersonator Waves">
+      <h2>Why GitHub Takedowns Trigger Impersonator Waves</h2>
+      <p class="prose-copy">High-profile reverse-engineering repositories and fan experiments frequently attract DMCA or Terms of Service removals—such as the Leonida 3,000+ fork takedown and Belobug’s removal. Immediately afterward, opportunistic threat actors register lookalike repositories and domains using search terms like &ldquo;Leonida&rdquo;, &ldquo;Belobug&rdquo;, &ldquo;VIctory&rdquo;, &ldquo;community translation layer&rdquo;, or &ldquo;GTA 6 Recomp&rdquo; to catch developers and gamers hunting for reuploads.</p>
+      <p class="prose-copy"><strong>Important distinction:</strong> Legitimate community progress trackers such as PortWatch strictly document technical status or timeline news—they do not host downloadable PC game builds, and their reporting never makes random third-party forks, mirrors, or reuploaded ZIP archives safe. Official Grand Theft Auto VI launches remain exclusive to PlayStation 5 and Xbox Series X|S via <code>rockstargames.com</code>.</p>
+    </section>
+
+    <section class="card" aria-label="How to Spot Impersonator Repositories">
+      <h2>How to Spot an Impersonator Repo Before Downloading</h2>
+      <ul class="detail-list">
+        <li><strong>Fresh account &amp; disabled Issues:</strong> Copycat repositories frequently disable the GitHub Issues tab or lock comments so affected users cannot warn others.</li>
+        <li><strong>Win + R or Admin PowerShell &ldquo;dependency fixes&rdquo;:</strong> Real source repositories never ask you to open Windows Run (<code>Win + R</code>) or paste an administrator PowerShell command. Bitdefender documented fake GitHub GTA VI repos fetching ClickFix payloads from <code>nkrnl[.]cfd</code> via clipboard commands (${bitdefenderLink}).</li>
+        <li><strong>Windows Security / Defender exclusions:</strong> Any README or installer telling you to exempt a folder in Microsoft Defender is disguising malware execution (${bitdefenderLink}).</li>
+        <li><strong>Opaque ZIP/EXE releases claiming cracked builds or pre-builds:</strong> Security vendors have observed fake CyberLeek pre-builds (${esetLink}), $200 dark-web keygen bundles (${nordLink}), and 100+ GB zero-padded ISO wipers (${huntressLink}) spread through fake repository mirrors.</li>
+      </ul>
+    </section>`;
+  }
+
+  if (guide.slug === 'how-to-check-large-gta-6-iso-without-virustotal') {
+    const huntressLink = linkToThreat(
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'Huntress 100GB ISO / DCRAT & ACH Wiper Guide',
+    );
+    const esetLink = linkToThreat(
+      'eset-gta6-early-access-leaks',
+      'ESET 100+ GB Leak Decoy Advisory',
+    );
+
+    return `<section class="card" aria-label="Why Attackers Pad Fake GTA 6 ISOs">
+      <h2>Why Attackers Zero-Pad Fake GTA 6 ISOs Past 100 GB</h2>
+      <p class="prose-copy">Online multi-engine scanners enforce strict file upload caps (for example, VirusTotal’s 650 MB web limit). In documented campaigns analyzed by Huntress (${huntressLink}) and ESET (${esetLink}), threat actors pad small loaders with tens or hundreds of gigabytes of zero bytes inside massive fake ISOs or archives.</p>
+      <p class="prose-copy">A padded archive avoids quick online uploads while appearing &ldquo;game-sized&rdquo; to victims. Inside Huntress’s documented 100+ GB ISO, <code>rockstargames.exe</code> drops <code>%TEMP%\\P3usMXh1h4.bat</code>, installs DCRAT as <code>UserOOBEBroker.exe</code>, displays a fake &ldquo;license not found&rdquo; prompt via <code>find.vbs</code>, and launches ACH wiper ransomware to overwrite files over 200 MB.</p>
+      <p class="prose-copy">PortScamWatch’s local browser hasher enforces a <strong>256 MB RAM safety guard</strong> so multi-GB files never lock up or crash your browser tab—hash oversized files natively using the terminal commands below and inspect only the resulting digest.</p>
+    </section>
+
+    <section class="card" aria-label="Local SHA-256 Hashing and Read-Only Inspection">
+      <h2>Local Verification Steps (Zero Uploads, Zero Execution)</h2>
+      <p class="prose-copy"><strong>1. Compute SHA-256 on Windows (PowerShell):</strong></p>
+      <pre class="code-block"><code>Get-FileHash -Algorithm SHA256 ".\path\to\suspicious-file.iso"</code></pre>
+      <p class="prose-copy"><strong>2. Compute SHA-256 on macOS or Linux:</strong></p>
+      <pre class="code-block"><code>shasum -a 256 "./path/to/suspicious-file.iso"
+# or on Linux:
+sha256sum "./path/to/suspicious-file.iso"</code></pre>
+      <p class="prose-copy"><strong>3. Inspect contents read-only without running executables:</strong> Turn on <em>File name extensions</em> in Windows Explorer, never double-click <code>.exe</code>, <code>.bat</code>, <code>.vbs</code>, <code>.cmd</code>, or <code>.lnk</code> files inside an unknown ISO, and view small text scripts strictly in Notepad or PowerShell <code>Get-Content</code> (never execute). Paste the resulting 64-character SHA-256 digest or suspicious filenames into <a href="/">PortScamWatch Lookup</a>.</p>
+    </section>`;
+  }
+
+  // gta-6-powershell-clickfix-recovery
+  const cloudLink = linkToThreat('bitdefender-gta6-clickfix-rust-stealer', 'GTA6Cloud.exe / PhotoCache Guide');
+  const vidarLink = linkToThreat('malwarebytes-gta6-vidar-infostealer', 'gta6_installer.exe (Vidar) Guide');
+  const nkrnlLink = linkToThreat('bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26', 'nkrnl[.]cfd ClickFix Guide');
+  const huntressLink = linkToThreat('huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09', 'rockstargames.exe (Huntress) Guide');
+
+  return `<section class="card" aria-label="Why Password Changes Alone Fail">
+      <h2>Why Changing Passwords on an Infected PC Is Not Enough</h2>
+      <p class="prose-copy">Modern ClickFix PowerShell loaders (${nkrnlLink}) and infostealers like Rust/PhotoCache (${cloudLink}) or Vidar (${vidarLink}) do more than log keystrokes—they copy live browser cookies, authentication tokens, Discord/Steam sessions, crypto wallets, and developer API keys. With a valid session cookie, an attacker can access accounts without knowing your new password or passing 2FA prompts, and changing passwords from the infected computer lets an active stealer harvest the updated credentials immediately.</p>
+    </section>
+
+    <section class="card" aria-label="4-Step Offline Recovery Checklist">
+      <h2>Exact 4-Step Offline Recovery Checklist</h2>
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num mono">1</span>
+          <div>
+            <p class="step-title">Disconnect the Suspected PC from All Networks</p>
+            <p class="step-desc">Unplug Ethernet cables and disable Wi-Fi right away to cut off outbound C2 channels and limit destructive follow-on payloads.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">2</span>
+          <div>
+            <p class="step-title">Use a Clean Device to Change Passwords &amp; Sign Out Everywhere</p>
+            <p class="step-desc">On an unaffected phone or secondary PC, rotate passwords starting with your primary email, Steam, Discord, Rockstar Social Club, banking, and API tokens—and trigger &ldquo;Sign out of all devices&rdquo; / revoke OAuth sessions to invalidate stolen cookies.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">3</span>
+          <div>
+            <p class="step-title">Run Microsoft Defender Offline &amp; Audit Exclusions</p>
+            <p class="step-desc">Boot Microsoft Defender Offline or run a dedicated full anti-malware scan, and check Windows Security exclusion settings for any folder or process exclusions added during ClickFix setup.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">4</span>
+          <div>
+            <p class="step-title">Check Documented Host Paths Read-Only</p>
+            <p class="step-desc">Verify documented Windows artifact paths without double-clicking executables, or copy our read-only PowerShell verification snippet on <a href="/#exports">Open Intel</a>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" aria-label="Documented Windows Host Artifacts to Check">
+      <h2>Concrete Windows Host Artifacts Documented in Vendor Advisories</h2>
+      <ul class="detail-list">
+        <li><code>%LOCALAPPDATA%\\GTA6Cloud</code> &amp; <code>%LOCALAPPDATA%\\GTA6Cloud\\GTA6Cloud.exe</code> (${cloudLink})</li>
+        <li><code>%LOCALAPPDATA%\\Temp\\ls_trace.txt</code> &amp; <code>%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\IconCacheToDelete\\0a3f2c91</code> (${cloudLink})</li>
+        <li><code>%TEMP%\\P3usMXh1h4.bat</code> &amp; <code>C:\\Users\\Default\\Local Settings\\UserOOBEBroker.exe</code> (${huntressLink})</li>
+        <li><code>HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run</code> persistence keys &amp; headless Chromium processes spawned by <code>gta6_installer.exe</code> (${vidarLink})</li>
+      </ul>
+    </section>`;
+}
+
+export function renderGuidePageHtml({
+  guide,
+  allGuides = STATIC_GUIDES,
   threats,
   slugMap,
   siteDomain,
   tools,
   disclaimers,
 }) {
+  const threatById = new Map(threats.map((t) => [t.id, t]));
+  const canonicalUrl = `https://${siteDomain}/guides/${guide.slug}/`;
+  const latestDate =
+    threats.map((t) => String(t.advisoryDate || '')).filter(Boolean).sort().pop() || '2026-11-29';
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: guide.shortTitle,
+        description: guide.description,
+        datePublished: latestDate,
+        dateModified: latestDate,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PortScamWatch',
+          url: `https://${siteDomain}/`,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: guide.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
+      },
+    ],
+  };
+
+  const relatedThreatCards = guide.relatedThreatIds
+    .map((id) => threatById.get(id))
+    .filter(Boolean)
+    .map((rel) => {
+      const relSlug = slugMap.get(rel.id);
+      const relLabels = resolvePrimaryIndicatorLabels(rel);
+      return `<article class="related-card">
+      <div>
+        <div class="related-meta mono">${escapeHtml(rel.vendorName)} · ${escapeHtml(rel.advisoryDate)} · ${escapeHtml(rel.lureType)}</div>
+        <h3 class="related-title">${escapeHtml(relLabels.searchLabel)} — ${escapeHtml(rel.title)}</h3>
+      </div>
+      <a href="/threat/${escapeHtml(relSlug)}/" class="related-link mono">Read Removal &amp; IOC Guide →</a>
+    </article>`;
+    })
+    .join('\n      ');
+
+  const siblingGuidesHtml = allGuides
+    .filter((g) => g.slug !== guide.slug)
+    .map(
+      (sib) => `<article class="related-card">
+      <div>
+        <div class="related-meta mono">${escapeHtml(sib.badge)}</div>
+        <h3 class="related-title">${escapeHtml(sib.shortTitle)}</h3>
+      </div>
+      <a href="/guides/${escapeHtml(sib.slug)}/" class="related-link mono">Read Safety Guide →</a>
+    </article>`,
+    )
+    .join('\n      ');
+
+  const lookupHref = `/?q=${encodeURIComponent(guide.primaryLookupQuery)}`;
+
+  return `<!doctype html>
+<html lang="en">
+${renderHead({
+  title: guide.title,
+  description: guide.description,
+  canonicalUrl,
+  ogType: 'article',
+  siteDomain,
+  jsonLd: structuredData,
+})}
+<body>
+${renderHeader('threats')}
+<main class="page-main">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb mono">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/threats/">Threat Guides</a>
+      <span aria-hidden="true">/</span>
+      <span>${escapeHtml(guide.badge)}</span>
+    </nav>
+
+    <section class="card" aria-label="Safety Guide Overview">
+      <div class="badge-row mono">
+        <span class="badge badge-cyan">${escapeHtml(guide.badge)}</span>
+        <span class="badge badge-neutral">Vendor-Verified Evidence</span>
+      </div>
+      <h1>${escapeHtml(guide.shortTitle)}</h1>
+      <p class="summary-copy">${escapeHtml(guide.description)}</p>
+      <div class="cta-row">
+        <a href="${escapeHtml(lookupHref)}" class="btn btn-primary mono">${escapeHtml(guide.primaryLookupLabel)}</a>
+        <a href="/#triage" class="btn btn-secondary mono">Run 60-Second Exposure Triage →</a>
+      </div>
+    </section>
+
+    ${renderGuideBody({ guide, threatById, slugMap })}
+
+    ${renderFaqSection(guide.faqs)}
+
+    ${renderProtectionStackSection(tools)}
+
+    <section class="card" aria-label="Referenced Threat Advisories">
+      <h2>Referenced Vendor Threat Guides</h2>
+      <div class="related-grid">
+        ${relatedThreatCards}
+      </div>
+    </section>
+
+    <section class="card" aria-label="More PortScamWatch Safety Guides">
+      <h2>More Safety &amp; Recovery Guides</h2>
+      <div class="related-grid">
+        ${siblingGuidesHtml}
+      </div>
+      <div class="cta-row">
+        <a href="/threats/" class="btn btn-secondary mono">Browse All Threat Guides (${threats.length} Advisories) →</a>
+      </div>
+    </section>
+  </div>
+</main>
+${renderFooter(siteDomain, disclaimers)}
+</body>
+</html>
+`;
+}
+
+export function renderThreatsIndexHtml({
+  threats,
+  slugMap,
+  siteDomain,
+  tools,
+  disclaimers,
+  guides = STATIC_GUIDES,
+}) {
   const sorted = [...threats].sort((a, b) =>
     String(b.advisoryDate).localeCompare(String(a.advisoryDate)),
   );
   const title = 'Verified GTA 6 Malware & ClickFix Threat Guides | PortScamWatch';
-  const description = `Static IOC removal guides across ${threats.length} vendor-verified GTA 6 fake-port, ClickFix, infostealer, and wallet drainer advisories.`;
+  const description = `Static IOC removal guides and incident recovery resources across ${threats.length} vendor-verified GTA 6 fake-port, ClickFix, infostealer, and wallet drainer advisories.`;
   const canonicalUrl = `https://${siteDomain}/threats/`;
+
+  const guidesHtml = guides
+    .map(
+      (guide) => `<article class="guide-card">
+      <div>
+        <span class="badge badge-cyan mono">${escapeHtml(guide.badge)}</span>
+        <h3 class="guide-card-title">${escapeHtml(guide.shortTitle)}</h3>
+        <p class="guide-card-desc">${escapeHtml(guide.hubSummary)}</p>
+      </div>
+      <a href="/guides/${escapeHtml(guide.slug)}/" class="related-link mono">Read Safety Guide →</a>
+    </article>`,
+    )
+    .join('\n    ');
 
   const cardsHtml = sorted
     .map((threat) => {
@@ -550,10 +988,17 @@ ${renderHeader('threats')}
         <span class="badge badge-neutral">${threats.length} Published Advisories</span>
       </div>
       <h1>Verified GTA 6 Fake-Port &amp; ClickFix Threat Guides</h1>
-      <p class="summary-copy">Static malware removal and defanged IOC reference pages generated directly from published cybersecurity vendor advisories. Official GTA 6 releases exist solely on PlayStation 5 and Xbox Series X|S via rockstargames.com.</p>
+      <p class="summary-copy">Static malware removal, verification, and defanged IOC reference pages generated directly from published cybersecurity vendor advisories. Official GTA 6 releases exist solely on PlayStation 5 and Xbox Series X|S via rockstargames.com.</p>
       <div class="cta-row">
         <a href="/" class="btn btn-primary mono">Search URL, File or SHA-256 →</a>
         <a href="/#triage" class="btn btn-secondary mono">60-Second Exposure Triage →</a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Safety Guides">
+      <h2>Safety &amp; Verification Guides</h2>
+      <div class="guide-grid">
+        ${guidesHtml}
       </div>
     </section>
 
@@ -570,7 +1015,13 @@ ${renderFooter(siteDomain, disclaimers)}
 `;
 }
 
-export function buildSitemapXml({ threats, slugMap, meta, siteDomain }) {
+export function buildSitemapXml({
+  threats,
+  slugMap,
+  meta,
+  siteDomain,
+  guides = STATIC_GUIDES,
+}) {
   const dates = threats.map((t) => String(t.advisoryDate || '')).filter(Boolean).sort();
   const latestDate =
     dates[dates.length - 1] ||
@@ -585,6 +1036,12 @@ export function buildSitemapXml({ threats, slugMap, meta, siteDomain }) {
       changefreq: 'daily',
       priority: '0.9',
     },
+    ...guides.map((guide) => ({
+      loc: `https://${siteDomain}/guides/${guide.slug}/`,
+      lastmod: latestDate,
+      changefreq: 'weekly',
+      priority: '0.85',
+    })),
     ...threats.map((threat) => ({
       loc: `https://${siteDomain}/threat/${slugMap.get(threat.id)}/`,
       lastmod: threat.advisoryDate || latestDate,
@@ -637,7 +1094,7 @@ export function generateSeoPages({
     fs.copyFileSync(srcCss, destCss);
   }
 
-  // Clean previous generated /threat/* folders before writing current snapshot.
+  // Clean previous generated /threat/* and /guides/* folders before writing current snapshot.
   const threatRoot = path.join(outDir, 'threat');
   fs.rmSync(threatRoot, { recursive: true, force: true });
   fs.mkdirSync(threatRoot, { recursive: true });
@@ -658,6 +1115,25 @@ export function generateSeoPages({
     fs.writeFileSync(path.join(pageDir, 'index.html'), html, 'utf-8');
   }
 
+  const guidesRoot = path.join(outDir, 'guides');
+  fs.rmSync(guidesRoot, { recursive: true, force: true });
+  fs.mkdirSync(guidesRoot, { recursive: true });
+
+  for (const guide of STATIC_GUIDES) {
+    const guideDir = path.join(guidesRoot, guide.slug);
+    fs.mkdirSync(guideDir, { recursive: true });
+    const html = renderGuidePageHtml({
+      guide,
+      allGuides: STATIC_GUIDES,
+      threats,
+      slugMap,
+      siteDomain,
+      tools,
+      disclaimers,
+    });
+    fs.writeFileSync(path.join(guideDir, 'index.html'), html, 'utf-8');
+  }
+
   const indexDir = path.join(outDir, 'threats');
   fs.mkdirSync(indexDir, { recursive: true });
   const indexHtml = renderThreatsIndexHtml({
@@ -666,6 +1142,7 @@ export function generateSeoPages({
     siteDomain,
     tools,
     disclaimers,
+    guides: STATIC_GUIDES,
   });
   fs.writeFileSync(path.join(indexDir, 'index.html'), indexHtml, 'utf-8');
 
@@ -674,13 +1151,16 @@ export function generateSeoPages({
     slugMap,
     meta: threatsData.meta,
     siteDomain,
+    guides: STATIC_GUIDES,
   });
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
   return {
     outDir,
     threatCount: threats.length,
+    guideCount: STATIC_GUIDES.length,
     slugs: threats.map((t) => slugMap.get(t.id)),
+    guideSlugs: STATIC_GUIDES.map((g) => g.slug),
     toolCount: tools.length,
   };
 }
@@ -707,6 +1187,6 @@ if (isDirectRun) {
   const outDir = customOut ? path.resolve(ROOT_DIR, customOut) : path.join(ROOT_DIR, 'dist');
   const summary = generateSeoPages({ outDir, env: process.env, rootDir: ROOT_DIR });
   console.log(
-    `[seo] Generated ${summary.threatCount} static /threat/<slug>/ pages, /threats/ index, and sitemap.xml in ${path.relative(ROOT_DIR, summary.outDir) || 'dist'} (${summary.toolCount} affiliate tool(s) active).`,
+    `[seo] Generated ${summary.threatCount} /threat/<slug>/ pages, ${summary.guideCount} /guides/<slug>/ guides, /threats/ index, and sitemap.xml in ${path.relative(ROOT_DIR, summary.outDir) || 'dist'} (${summary.toolCount} affiliate tool(s) active).`,
   );
 }

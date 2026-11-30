@@ -119,10 +119,13 @@ describe('React UI & Component Tests', () => {
     );
     expect(screen.getByTestId('defense-tools-compact-verdict')).toBeTruthy();
 
-    // Footer exposes static threat hub link on homepage
+    // Footer exposes static threat hub and safety guide links on homepage
     expect(
       screen.getByRole('link', { name: 'Browse Static Threat Guides' }).getAttribute('href'),
     ).toBe('/threats/');
+    expect(
+      screen.getByRole('link', { name: 'Fake Mirror Safety Guide' }).getAttribute('href'),
+    ).toBe('/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/');
 
     // "/" focuses input and "Escape" resets & blurs
     const searchInput = screen.getByLabelText(

@@ -271,6 +271,12 @@ export function App() {
               </p>
               <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
                 <a
+                  href="/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/"
+                  className="text-slate-300 underline hover:text-white"
+                >
+                  Fake Mirror Safety Guide
+                </a>
+                <a
                   href="/threats/"
                   className="text-slate-300 underline hover:text-white"
                 >

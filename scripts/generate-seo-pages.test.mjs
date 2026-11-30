@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
+  STATIC_GUIDES,
   buildSeoAffiliateUrl,
   buildSitemapXml,
   escapeHtml,
@@ -15,6 +16,20 @@ import { buildThreatSlugMap, toUrlSlug } from '../src/utils/threatSlug.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), '..');
+
+function assertNoExecutableScriptsOrInlineStyles(html) {
+  expect(html).not.toContain('<style');
+  expect(html).not.toMatch(/\sstyle="/i);
+  expect(html).not.toMatch(/<meta\s+name=["']keywords["']/i);
+  expect(html).toContain('<link rel="stylesheet" href="/threat-page.css" />');
+
+  const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (const [, attrs, body] of scriptTags) {
+    expect(attrs).toMatch(/type=["']application\/ld\+json["']/i);
+    expect(() => JSON.parse(body)).not.toThrow();
+  }
+  return scriptTags.map(([, , body]) => JSON.parse(body));
+}
 
 describe('build-time static SEO page & sitemap generator', () => {
   const threatsData = JSON.parse(
@@ -34,6 +49,9 @@ describe('build-time static SEO page & sitemap generator', () => {
     expect(slugMap.get('bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26')).toBe(
       'nkrnl-cfd',
     );
+    expect(slugMap.get('huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09')).toBe(
+      'rockstargames-exe',
+    );
 
     const uniqueSlugs = new Set(slugMap.values());
     expect(uniqueSlugs.size).toBe(threatsData.threats.length);
@@ -51,7 +69,7 @@ describe('build-time static SEO page & sitemap generator', () => {
     expect(toUrlSlug('velmontriq[.]net')).toBe('velmontriq-net');
   });
 
-  it('escapes HTML/XSS payloads strictly and omits inline <script>/<style> tags', () => {
+  it('escapes HTML/XSS payloads strictly and embeds safe TechArticle JSON-LD without executable scripts', () => {
     expect(escapeHtml(`<script>alert("x")</script> & 'test'`)).toBe(
       '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#39;test&#39;',
     );
@@ -60,7 +78,7 @@ describe('build-time static SEO page & sitemap generator', () => {
       id: 'hostile-xss-test',
       title: '"><script>alert(1)</script> Fake Port',
       severity: 'CRITICAL',
-      malwareFamily: 'Stealer <img src=x onerror=alert(1)>',
+      malwareFamily: 'Stealer </script><img src=x onerror=alert(1)>',
       lureType: 'ClickFix',
       displayIndicators: ['evil[.]test', '<svg onload=alert(1)>'],
       indicators: ['evil.test'],
@@ -82,12 +100,12 @@ describe('build-time static SEO page & sitemap generator', () => {
       disclaimers,
     });
 
-    expect(html).not.toContain('<script');
-    expect(html).not.toContain('<style');
-    expect(html).not.toMatch(/\sstyle="/i);
+    const jsonLdBlocks = assertNoExecutableScriptsOrInlineStyles(html);
+    expect(jsonLdBlocks).toHaveLength(1);
+    expect(jsonLdBlocks[0]['@type']).toBe('TechArticle');
+    expect(jsonLdBlocks[0].citation).toBeUndefined();
     expect(html).not.toContain('javascript:alert');
     expect(html).not.toContain('<img src=x');
-    expect(html).toContain('<link rel="stylesheet" href="/threat-page.css" />');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
   });
 
@@ -119,7 +137,7 @@ describe('build-time static SEO page & sitemap generator', () => {
     expect(active.map((t) => t.key)).toEqual(['bitdefender', 'nordpass', 'nordvpn', 'coveron']);
   });
 
-  it('writes valid sitemap.xml, /threats/ hub, and all /threat/<slug>/ HTML pages cleanly', () => {
+  it('writes valid sitemap.xml, /threats/ hub, /guides/<slug>/ guides with Article+FAQPage JSON-LD, and /threat/<slug>/ pages cleanly', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'portscamwatch-seo-test-'));
     try {
       const result = generateSeoPages({
@@ -129,17 +147,42 @@ describe('build-time static SEO page & sitemap generator', () => {
       });
 
       expect(result.threatCount).toBe(threatsData.threats.length);
+      expect(result.guideCount).toBe(STATIC_GUIDES.length);
       expect(result.toolCount).toBe(0);
       expect(fs.existsSync(path.join(tmpDir, 'threats/index.html'))).toBe(true);
       expect(fs.existsSync(path.join(tmpDir, 'threat-page.css'))).toBe(true);
+
+      const hubHtml = fs.readFileSync(path.join(tmpDir, 'threats/index.html'), 'utf-8');
+      assertNoExecutableScriptsOrInlineStyles(hubHtml);
+      for (const guide of STATIC_GUIDES) {
+        expect(hubHtml).toContain(`/guides/${guide.slug}/`);
+        const guideHtml = fs.readFileSync(
+          path.join(tmpDir, 'guides', guide.slug, 'index.html'),
+          'utf-8',
+        );
+        const guideJsonLd = assertNoExecutableScriptsOrInlineStyles(guideHtml);
+        expect(guideJsonLd).toHaveLength(1);
+        const graph = guideJsonLd[0]['@graph'];
+        expect(graph.map((n) => n['@type'])).toEqual(['Article', 'FAQPage']);
+        expect(graph[1].mainEntity).toHaveLength(guide.faqs.length);
+        for (const faq of guide.faqs) {
+          expect(guideHtml).toContain(escapeHtml(faq.q));
+        }
+        expect(guideHtml).toContain(
+          `<link rel="canonical" href="https://portscamwatch.com/guides/${guide.slug}/" />`,
+        );
+      }
 
       const gta6Html = fs.readFileSync(
         path.join(tmpDir, 'threat/gta6cloud-exe/index.html'),
         'utf-8',
       );
-      expect(gta6Html).toContain('<link rel="canonical" href="https://portscamwatch.com/threat/gta6cloud-exe/" />');
+      expect(gta6Html).toContain(
+        '<link rel="canonical" href="https://portscamwatch.com/threat/gta6cloud-exe/" />',
+      );
       expect(gta6Html).not.toContain('data-testid="defense-tools-seo"');
-      expect(gta6Html).not.toContain('<script');
+      const threatJsonLd = assertNoExecutableScriptsOrInlineStyles(gta6Html);
+      expect(threatJsonLd[0]['@type']).toBe('TechArticle');
 
       const xml = fs.readFileSync(path.join(tmpDir, 'sitemap.xml'), 'utf-8');
       expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
@@ -148,9 +191,12 @@ describe('build-time static SEO page & sitemap generator', () => {
       expect(xml).not.toContain('.pages.dev');
 
       const locMatches = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-      expect(locMatches).toHaveLength(threatsData.threats.length + 2);
+      expect(locMatches).toHaveLength(threatsData.threats.length + STATIC_GUIDES.length + 2);
       for (const slug of result.slugs) {
         expect(locMatches).toContain(`https://portscamwatch.com/threat/${slug}/`);
+      }
+      for (const guideSlug of result.guideSlugs) {
+        expect(locMatches).toContain(`https://portscamwatch.com/guides/${guideSlug}/`);
       }
 
       // Direct unit check on buildSitemapXml escaping
