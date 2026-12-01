@@ -1,10 +1,46 @@
 {
-  "updatedAt": "2026-12-01T13:59:26Z",
-  "lookalikeDomains7d": 34,
-  "lookalikeDomains30d": 54,
-  "urlscanSuspicious30d": 3,
+  "updatedAt": "2026-12-01T19:52:28Z",
+  "lookalikeDomains7d": 33,
+  "lookalikeDomains30d": 53,
+  "urlscanSuspicious30d": 2,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6[.]delivery",
+      "indicator": "gta6.delivery",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-01T18:24:05.277Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a232d9-6a09-7598-892d-469ed466dd40/"
+    },
+    {
+      "display": "gta6browser[.]online",
+      "indicator": "gta6browser.online",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-01T18:20:40.603Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a232d6-434e-772d-8b39-fdd33fedf064/"
+    },
+    {
+      "display": "gta6[.]com",
+      "indicator": "gta6.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-01T16:14:27.989Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a23262-97fa-70ac-aa51-5858ed585409/"
+    },
+    {
+      "display": "gta6-control-room[.]vercel[.]app",
+      "indicator": "gta6-control-room.vercel.app",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-01T15:14:41.808Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2322b-fbbe-741b-9cbc-2da0da9c4abc/"
+    },
     {
       "display": "gta6pcedition[.]com",
       "indicator": "gta6pcedition.com",
@@ -87,33 +123,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2308f-bb72-72aa-8e82-23c14c6da6a2/"
     },
     {
-      "display": "gta6-legends[.]com",
-      "indicator": "gta6-legends.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-01T05:25:34.850Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a23010-a79e-762a-8244-b215c8593bb8/"
-    },
-    {
-      "display": "gta6be[.]fun",
-      "indicator": "gta6be.fun",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-01T04:12:03.677Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a22fcc-fb79-7678-b0e6-8dc67a0201d9/"
-    },
-    {
-      "display": "gtavicemarket[.]fun",
-      "indicator": "gtavicemarket.fun",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-01T03:45:15.411Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a22fb4-d51d-76bd-97a3-e293987925e6/"
-    },
-    {
       "display": "gta6recomp[.]com",
       "indicator": "gta6recomp.com",
       "source": "urlscan.io",
@@ -130,32 +139,24 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a21e89-f306-730f-a735-54808eb9f3c4/"
-    },
-    {
-      "display": "gtavi-play[.]cfd",
-      "indicator": "gtavi-play.cfd",
-      "source": "urlscan.io",
-      "firstSeen": "2026-11-27T12:22:26.996Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a21cf4-cbd7-742d-8dec-4984939c1130/"
     }
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-01T13:59:26Z"
+      "fetchedAt": "2026-12-01T13:59:26Z",
+      "error": "This operation was aborted; This operation was aborted"
     },
     "urlscan": {
       "status": "ok",
-      "count": 54,
-      "fetchedAt": "2026-12-01T13:59:26Z"
+      "count": 53,
+      "fetchedAt": "2026-12-01T19:52:28Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-01T13:59:26Z"
+      "fetchedAt": "2026-12-01T19:52:28Z"
     }
   }
 }
