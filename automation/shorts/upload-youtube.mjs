@@ -112,11 +112,13 @@ export function recordPostedAdvisory(
   { advisoryId, youtubeVideoId, privacyStatus, title, postedAtUtc = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z') },
 ) {
   const existing = Array.isArray(postedData?.posted) ? postedData.posted : [];
+  const prior = existing.find((item) => item?.advisoryId === advisoryId) || {};
   const filtered = existing.filter((item) => item?.advisoryId !== advisoryId);
   return {
     posted: [
       ...filtered,
       {
+        ...prior,
         advisoryId,
         youtubeVideoId,
         youtubeUrl: `https://www.youtube.com/shorts/${youtubeVideoId}`,

@@ -56,8 +56,10 @@ jobs:
         id: mode
         env:
           HAS_YOUTUBE_CREDS: ${{ secrets.YOUTUBE_CLIENT_ID != '' && secrets.YOUTUBE_CLIENT_SECRET != '' && secrets.YOUTUBE_REFRESH_TOKEN != '' }}
+          HAS_BUFFER_TIKTOK_CREDS: ${{ secrets.BUFFER_API_KEY != '' && secrets.BUFFER_TIKTOK_CHANNEL_ID != '' && secrets.CLOUDINARY_CLOUD_NAME != '' && secrets.CLOUDINARY_UPLOAD_PRESET != '' }}
           SCHEDULE_PRIVACY: ${{ vars.SHORTS_PRIVACY_STATUS || 'public' }}
         run: |
+          echo "has_buffer_tiktok=${HAS_BUFFER_TIKTOK_CREDS:-false}" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "dry_run=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
             echo "privacy_status=${{ inputs.privacy_status }}" >> "$GITHUB_OUTPUT"
@@ -105,6 +107,20 @@ jobs:
             --video automation/shorts/out/short.mp4 \
             --meta automation/shorts/out/metadata.json \
             --privacy "${{ steps.mode.outputs.privacy_status }}"
+
+      - name: Cross-post Short to TikTok (via Buffer)
+        if: steps.mode.outputs.dry_run == 'false' && steps.mode.outputs.has_buffer_tiktok == 'true' && hashFiles('automation/shorts/out/short.mp4') != ''
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ secrets.BUFFER_TIKTOK_CHANNEL_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET: ${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+        run: |
+          node automation/shorts/upload-tiktok-buffer.mjs \
+            --video automation/shorts/out/short.mp4 \
+            --meta automation/shorts/out/metadata.json \
+            --mode addToQueue
 
       - name: Commit updated posted-shorts.json
         if: steps.mode.outputs.dry_run == 'false'
