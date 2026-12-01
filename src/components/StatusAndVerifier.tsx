@@ -100,13 +100,43 @@ export function StatusAndVerifier({
     [threats],
   );
 
+  const threatLevelSummary = useMemo(() => {
+    const criticalAdvisories = threats.filter(
+      (t) => String(t.severity).toUpperCase() === 'CRITICAL',
+    ).length;
+    const recentLookalikes = telemetry?.lookalikeDomains7d ?? 0;
+    const activePhishing = telemetry?.activePhishingMatches ?? 0;
+
+    if ((recentLookalikes >= 10 && criticalAdvisories > 0) || activePhishing > 0) {
+      return {
+        label: 'CRITICAL',
+        valueClass: 'text-red-400',
+        subtitle: 'Active ClickFix & fake-port stealer wave',
+      };
+    }
+
+    if (recentLookalikes >= 10 || criticalAdvisories > 0) {
+      return {
+        label: 'HIGH',
+        valueClass: 'text-amber-300',
+        subtitle: 'Elevated ClickFix & trojan lure volume',
+      };
+    }
+
+    return {
+      label: 'ELEVATED',
+      valueClass: 'text-amber-200',
+      subtitle: 'Ongoing fake PC port lure monitoring',
+    };
+  }, [threats, telemetry]);
+
   const sampleChips = useMemo(() => {
     const allDisplay = threats.flatMap((t) => t.displayIndicators);
     const allNorm = new Set(threats.flatMap((t) => t.indicators.map((i) => i.toLowerCase())));
     const candidates = [
       allDisplay.find((d) => d.toLowerCase() === 'gta6cloud.exe'),
       allDisplay.find((d) => d.toLowerCase().includes('velmontriq')),
-      allNorm.has('gta6download.club') ? 'gta6download.club' : undefined,
+      allNorm.has('gta6download.club') ? 'gta6download[.]club' : undefined,
       'rockstargames.com',
     ].filter((v): v is string => Boolean(v));
     return Array.from(new Set(candidates));
@@ -255,11 +285,13 @@ export function StatusAndVerifier({
       >
         <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Official PC Build
+            Scam Threat Level
           </p>
-          <p className="mt-1.5 font-mono text-xl font-bold text-red-400">0% — NONE</p>
+          <p className={`mt-1.5 font-mono text-xl font-bold ${threatLevelSummary.valueClass}`}>
+            {threatLevelSummary.label}
+          </p>
           <p className="mt-1 text-xs text-slate-400">
-            Console-only: PS5 &amp; Xbox Series X|S
+            {threatLevelSummary.subtitle}
           </p>
         </div>
 
@@ -284,12 +316,15 @@ export function StatusAndVerifier({
         </div>
 
         <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <div
+            data-testid="lookalike-card-header"
+            className="flex flex-nowrap items-center justify-between gap-1.5"
+          >
+            <p className="whitespace-nowrap font-mono text-[9.5px] font-semibold uppercase tracking-tight text-slate-400">
               Lookalike Domains (30d)
             </p>
             {telemetry && (
-              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+              <span className="shrink-0 whitespace-nowrap rounded border border-amber-500/40 bg-amber-500/10 px-1 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-amber-300">
                 +{telemetry.lookalikeDomains7d} in 7d
               </span>
             )}

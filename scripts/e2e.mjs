@@ -160,9 +160,25 @@ async function runDesktopChecks(browser, baseUrl) {
     const scoreboard = page.getByTestId('scam-pulse-scoreboard');
     await scoreboard.waitFor({ timeout: 5000 });
     const scoreboardText = (await scoreboard.textContent()) || '';
-    assert.ok(scoreboardText.includes('0% — NONE'), 'Expected Official PC Build 0% card');
+    assert.ok(scoreboardText.includes('Scam Threat Level'), 'Expected live Scam Threat Level card');
+    assert.ok(/CRITICAL|HIGH|ELEVATED/.test(scoreboardText), 'Expected computed threat level readout');
+    assert.ok(!scoreboardText.includes('0% — NONE'), 'Expected old 0% — NONE tile removed');
     assert.ok(/\+\d+ in 7d/.test(scoreboardText), 'Expected +N in 7d lookalike badge');
     assert.ok(!scoreboardText.includes('Lookalike Domains (30d)—'), 'Expected live numeric 30d count');
+
+    const cardHeaderBox = await page.getByTestId('lookalike-card-header').boundingBox();
+    const cardLabelBox = await page.getByTestId('lookalike-card-header').locator('p').boundingBox();
+    assert.ok(cardHeaderBox && cardHeaderBox.height <= 24, `Lookalike card header wrapped: ${cardHeaderBox?.height}px`);
+    assert.ok(cardLabelBox && cardLabelBox.height <= 18, `Lookalike card label wrapped: ${cardLabelBox?.height}px`);
+
+    const desktopOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert.ok(
+      desktopOverflow.scrollWidth <= desktopOverflow.innerWidth,
+      `Desktop overflow on homepage: ${desktopOverflow.scrollWidth} > ${desktopOverflow.innerWidth}`,
+    );
 
     const expectedTools = 3 + (process.env.VITE_BITDEFENDER_URL ? 1 : 0);
     const homeLinks = page.locator(
@@ -204,10 +220,16 @@ async function runDesktopChecks(browser, baseUrl) {
     assert.ok(coveronVerdictHref?.includes('aff_sub=psw_verdict'), 'Expected aff_sub=psw_verdict on Coveron');
     await page.getByRole('button', { name: /Copy verdict link/i }).waitFor();
 
-    // 3. Defanged malicious domain lookup (velmontriq[.]net)
+    // 3. Defanged malicious domain lookup (velmontriq[.]net) & defanged sample chip (gta6download[.]club)
     await input.fill('velmontriq[.]net');
     await submitBtn.click();
     await page.getByText('Normalized input →').waitFor({ timeout: 5000 });
+    await page.getByText('MATCHED IN VENDOR ADVISORIES').waitFor({ timeout: 5000 });
+
+    const defangedChip = page.getByRole('button', { name: 'gta6download[.]club' });
+    await defangedChip.waitFor({ timeout: 5000 });
+    await defangedChip.click();
+    assert.equal(await input.inputValue(), 'gta6download[.]club');
     await page.getByText('MATCHED IN VENDOR ADVISORIES').waitFor({ timeout: 5000 });
 
     // 4. Benign lookup (rockstargames.com) -> 0 affiliate links inside verdict
@@ -404,6 +426,13 @@ async function runDesktopChecks(browser, baseUrl) {
         expectedCanonical:
           'https://portscamwatch.com/guides/gta-6-powershell-clickfix-recovery/',
       },
+      {
+        path: '/guides/scarlettport-cgbj-fake-downloads/',
+        expectedTitle:
+          'Fake ScarlettPort, CGBJ & GTA 6 PC Port Repacks: How to Spot Infostealers & GitHub ClickFix Traps | PortScamWatch',
+        expectedCanonical:
+          'https://portscamwatch.com/guides/scarlettport-cgbj-fake-downloads/',
+      },
     ];
 
     for (const guide of staticGuidePages) {
@@ -458,6 +487,7 @@ async function runMobileChecks(browser, baseUrl) {
       'guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
       'guides/how-to-check-large-gta-6-iso-without-virustotal/',
       'guides/gta-6-powershell-clickfix-recovery/',
+      'guides/scarlettport-cgbj-fake-downloads/',
     ]) {
       const res = await page.goto(`${baseUrl}/${route}`, { waitUntil: 'networkidle' });
       if (!route.startsWith('#')) {
@@ -520,7 +550,8 @@ async function main() {
       locs.includes('/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/') &&
       locs.includes('/guides/how-to-check-large-gta-6-iso-without-virustotal/') &&
       locs.includes('/guides/gta-6-powershell-clickfix-recovery/') &&
-      locs.length >= 19,
+      locs.includes('/guides/scarlettport-cgbj-fake-downloads/') &&
+      locs.length >= 20,
   );
   for (const locPath of locs) {
     const targetFile =

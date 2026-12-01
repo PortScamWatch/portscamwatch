@@ -130,8 +130,11 @@ describe('React UI & Component Tests', () => {
     );
     expect(screen.getByTestId('defense-tools-compact-verdict')).toBeTruthy();
     const pulse = screen.getByTestId('scam-pulse-scoreboard');
-    expect(pulse.textContent).toContain('0% — NONE');
+    expect(pulse.textContent).toContain('Scam Threat Level');
+    expect(pulse.textContent).toMatch(/CRITICAL|HIGH|ELEVATED/);
+    expect(pulse.textContent).not.toContain('0% — NONE');
     expect(pulse.textContent).toContain(`+${telemetryData.lookalikeDomains7d} in 7d`);
+    expect(screen.getByRole('button', { name: 'gta6download[.]club' })).toBeTruthy();
 
     // Footer exposes static threat hub and safety guide links on homepage
     expect(

@@ -156,6 +156,40 @@ export const STATIC_GUIDES = [
       },
     ],
   },
+  {
+    slug: 'scarlettport-cgbj-fake-downloads',
+    badge: 'Port Repacks & GitHub Traps',
+    shortTitle:
+      'Fake ScarlettPort, CGBJ & GTA 6 PC Port Repacks: How to Spot Infostealers & GitHub ClickFix Traps',
+    title:
+      'Fake ScarlettPort, CGBJ & GTA 6 PC Port Repacks: How to Spot Infostealers & GitHub ClickFix Traps | PortScamWatch',
+    description:
+      'Why All-in-One ScarlettPort bundles, CGBJ torrent repacks, and fake GitHub translation-layer ClickFix commands (nkrnl[.]cfd) deliver infostealers even with 0/70 VirusTotal scans.',
+    hubSummary:
+      'Why bundled compatibility-layer torrents and fake GitHub port mirrors act as infostealer traps, why 0/70 AV results prove nothing, and how to verify locally.',
+    primaryLookupQuery: 'nkrnl.cfd',
+    primaryLookupLabel: 'Verify nkrnl[.]cfd Advisory →',
+    relatedThreatIds: [
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'bitdefender-gta6-clickfix-rust-stealer',
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'eset-gta-vi-malware-and-pre-order-scam-campaign-2026-11-13',
+    ],
+    faqs: [
+      {
+        q: 'Why are "All-in-One" ScarlettPort bundles and CGBJ torrent uploads dangerous malware traps?',
+        a: 'Real compatibility or translation layers never ship pre-bundled with proprietary Rockstar game files. Any torrent or file-host archive marketed as an "All-in-One" ScarlettPort pack or CGBJ GTA 6 repack is an unofficial redistribution channel heavily abused for trojanized loaders and zero-padded multi-GB ISOs hiding DCRat, Vidar, or wiper payloads.',
+      },
+      {
+        q: 'How do fake GitHub "translation layer" repositories compromise PCs?',
+        a: 'Threat actors stand up impersonated GitHub repositories claiming to offer an AI-assisted PC port or Windows translation layer. As Bitdefender documented on Nov 26, 2026, these pages trick visitors into pasting elevated PowerShell ClickFix commands (pulling payloads from nkrnl[.]cfd) and adding Windows Security folder exclusions.',
+      },
+      {
+        q: 'If an unsigned .exe or .zip loader scores 0/70 on VirusTotal, does that mean it is safe?',
+        a: 'No. Staged droppers delay payload retrieval until runtime, DLL sideloaders abuse signed Windows binaries, and zero-padded multi-GB archives or anti-VM checks routinely keep VirusTotal at 0/70 while infostealers run cleanly on residential hardware.',
+      },
+    ],
+  },
 ];
 
 export function escapeHtml(value) {
@@ -697,6 +731,49 @@ function renderGuideBody({ guide, threatById, slugMap }) {
 # or on Linux:
 sha256sum "./path/to/suspicious-file.iso"</code></pre>
       <p class="prose-copy"><strong>3. Inspect contents read-only without running executables:</strong> Turn on <em>File name extensions</em> in Windows Explorer, never double-click <code>.exe</code>, <code>.bat</code>, <code>.vbs</code>, <code>.cmd</code>, or <code>.lnk</code> files inside an unknown ISO, and view small text scripts strictly in Notepad or PowerShell <code>Get-Content</code> (never execute). Paste the resulting 64-character SHA-256 digest or suspicious filenames into <a href="/">PortScamWatch Lookup</a>.</p>
+    </section>`;
+  }
+
+  if (guide.slug === 'scarlettport-cgbj-fake-downloads') {
+    const nkrnlLink = linkToThreat('bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26', 'Bitdefender Nov 26, 2026 ClickFix advisory (nkrnl[.]cfd)');
+    const cloudLink = linkToThreat('bitdefender-gta6-clickfix-rust-stealer', 'Bitdefender GTA6Cloud.exe / DLL sideloading report');
+    const huntressLink = linkToThreat('huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09', 'Huntress 100 GB zero-padded ISO & ACH Wiper analysis');
+    const darktraceLink = linkToThreat('darktrace-gta6-installrex-vidar-telemetry', 'Darktrace InstallRex anti-analysis telemetry');
+
+    return `<section class="card" aria-label="All-in-One Repack and Torrent Traps">
+      <h2>1. Why &ldquo;All-in-One&rdquo; ScarlettPort Bundles &amp; CGBJ Torrents Are Malware Traps</h2>
+      <p class="prose-copy">Legitimate console translation or compatibility tools never distribute copyrighted Rockstar game assets inside a single installer. Any third-party torrent, Discord share, or file-host archive advertised as an &ldquo;All-in-One&rdquo; ScarlettPort bundle or CGBJ GTA 6 PC port repack should be treated as hostile.</p>
+      <ul class="bullet-list">
+        <li><strong>No Bundled Game Files:</strong> Genuine compatibility layers are standalone tools; packaging game assets together with an executable setup wrapper is an automatic red flag for trojanized repacks.</li>
+        <li><strong>Flooded Torrent Trackers:</strong> Threat actors hijack popular repack naming conventions and console leak hype to seed malicious <code>.exe</code>, <code>.bat</code>, and <code>.vbs</code> droppers, including zero-padded multi-GB decoys documented in the ${huntressLink}.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Fake GitHub ClickFix Repositories">
+      <h2>2. Fake GitHub &ldquo;Translation Layer&rdquo; Repos Pushing PowerShell ClickFix</h2>
+      <p class="prose-copy">As documented in the ${nkrnlLink}, attackers spin up fake GitHub repositories mimicking both a cracked GTA VI Windows build and an AI-assisted community PC port. Instead of compilable source code, the README or setup instructions coerce users into copying and pasting an administrator PowerShell command (ClickFix) that fetches and executes a likely infostealer payload from <code>nkrnl[.]cfd</code>—and even instructs victims to add a Windows Security exclusion so Defender stays blind.</p>
+      <p class="prose-copy">Never run copy-pasted PowerShell, <code>mshta</code>, or Win+R commands from a GitHub README to &ldquo;compile&rdquo; or &ldquo;unlock shaders,&rdquo; and read our <a href="/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/">Fake GTA 6 PC Port Mirrors guide</a> before trusting any repo claiming to re-host taken-down projects.</p>
+    </section>
+
+    <section class="card" aria-label="Why Clean VirusTotal Scans Prove Nothing">
+      <h2>3. Why a 0/70 VirusTotal Scan on an Unsigned Loader Does Not Prove Safety</h2>
+      <p class="prose-copy">Scammers routinely screenshot a clean VirusTotal page to claim an unsigned <code>.exe</code> or <code>.zip</code> loader is safe. Clean multi-engine detections on a freshly downloaded repack prove nothing for three verified technical reasons:</p>
+      <ul class="bullet-list">
+        <li><strong>Staged Remote Droppers:</strong> Minimal downloader stubs contain almost no static malware signatures until they pull the second-stage stealer at runtime from hosts like <code>nkrnl[.]cfd</code> (${nkrnlLink}).</li>
+        <li><strong>DLL Sideloading Inside Signed Tools:</strong> Decoys such as <code>GTA6Cloud.zip</code> in the ${cloudLink} hijack legitimate signed Windows utilities (<code>unlodctr.exe</code> loading a trojanized <code>loadperf.dll</code>) to slip past heuristic checks.</li>
+        <li><strong>VM/Sandbox Evasion &amp; Zero-Padding:</strong> As shown in ${darktraceLink} and ${huntressLink}, installers detect virtualized analysis sandboxes or bloat archives past web-scanner limits while deploying real payloads on residential PCs.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Non-Destructive Verification Steps">
+      <h2>4. Exact Non-Destructive Verification Steps</h2>
+      <p class="prose-copy">Inspect suspicious archives safely without ever double-clicking executables or adding Defender exclusions:</p>
+      <ol class="step-list">
+        <li><strong>Compute a Local SHA-256 Digest Without Executing:</strong> Follow our <a href="/guides/how-to-check-large-gta-6-iso-without-virustotal/">Large ISO &amp; Archive Verification guide</a> using PowerShell <code>Get-FileHash</code> or the in-browser verifier at <a href="/">PortScamWatch Lookup</a> (which hashes locally via Web Crypto API and uploads zero file bytes).</li>
+        <li><strong>Check Domain &amp; Host Indicators First:</strong> Search download URLs, Discord redirect domains, and extracted script hosts in <a href="/">PortScamWatch Lookup</a> before opening any archive.</li>
+        <li><strong>Inspect Suspicious Archives Read-Only:</strong> Enable file extensions in Windows Explorer and treat any <code>.exe</code>, <code>.bat</code>, <code>.vbs</code>, <code>.lnk</code>, or ClickFix PowerShell instruction inside a &ldquo;port&rdquo; download as compromised.</li>
+        <li><strong>Run Exposure Triage If Already Executed:</strong> If you pasted a command or ran an installer, disconnect from the internet immediately, complete our <a href="/#triage">60-Second Exposure Triage wizard</a>, and follow the offline steps in our <a href="/guides/gta-6-powershell-clickfix-recovery/">4-Step ClickFix Recovery Guide</a>.</li>
+      </ol>
     </section>`;
   }
 
