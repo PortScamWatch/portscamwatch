@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T18:59:16Z",
+  "updatedAt": "2026-12-05T01:10:19Z",
   "lookalikeDomains7d": 26,
   "lookalikeDomains30d": 53,
   "urlscanSuspicious30d": 4,
@@ -143,19 +143,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-04T18:59:16Z"
+      "fetchedAt": "2026-12-04T18:59:16Z",
+      "error": "This operation was aborted; This operation was aborted"
     },
     "urlscan": {
       "status": "ok",
       "count": 53,
-      "fetchedAt": "2026-12-04T18:59:16Z"
+      "fetchedAt": "2026-12-05T01:10:19Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-04T18:59:16Z"
+      "fetchedAt": "2026-12-05T01:10:19Z"
     }
   }
 }
