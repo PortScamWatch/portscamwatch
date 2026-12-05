@@ -1,10 +1,37 @@
 {
-  "updatedAt": "2026-12-05T12:54:50Z",
-  "lookalikeDomains7d": 27,
-  "lookalikeDomains30d": 54,
-  "urlscanSuspicious30d": 4,
+  "updatedAt": "2026-12-05T18:46:54Z",
+  "lookalikeDomains7d": 26,
+  "lookalikeDomains30d": 55,
+  "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gtavi[.]rest",
+      "indicator": "gtavi.rest",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-05T16:21:14.185Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a24702-4c14-7010-a73a-4d6abd052d8c/"
+    },
+    {
+      "display": "gta6world[.]world",
+      "indicator": "gta6world.world",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-05T13:18:34.319Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a2465b-0ced-75e6-9125-8d67ca364a30/"
+    },
+    {
+      "display": "gta6-pocket[.]com",
+      "indicator": "gta6-pocket.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-05T13:17:08.435Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a24659-d3c1-774f-bdf4-d8eeff7f4043/"
+    },
     {
       "display": "gta6[.]foo",
       "indicator": "gta6.foo",
@@ -78,15 +105,6 @@
       "referenceUrl": "https://urlscan.io/result/01a240bb-81ea-7329-97ad-e9c841f2d93b/"
     },
     {
-      "display": "gta6baike[.]com",
-      "indicator": "gta6baike.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-04T10:15:11.996Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2408c-d537-7605-9759-fbb1d975c062/"
-    },
-    {
       "display": "gta6playnowweb[.]sbs",
       "indicator": "gta6playnowweb.sbs",
       "source": "urlscan.io",
@@ -94,24 +112,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a24083-5594-7515-874a-eeef237cf3ac/"
-    },
-    {
-      "display": "gta6trucos[.]com",
-      "indicator": "gta6trucos.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-04T08:35:10.540Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24031-572b-7416-85bb-88fd60c6c8db/"
-    },
-    {
-      "display": "gta6bestmoneyglitch[.]com",
-      "indicator": "gta6bestmoneyglitch.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-04T07:43:02.438Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24001-9487-74df-bef0-0fc471296e99/"
     },
     {
       "display": "gta6recomp[.]com",
@@ -143,20 +143,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-04T18:59:16Z",
-      "error": "This operation was aborted; HTTP 502"
+      "fetchedAt": "2026-12-05T18:46:54Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 54,
-      "fetchedAt": "2026-12-05T12:54:50Z"
+      "count": 55,
+      "fetchedAt": "2026-12-05T18:46:54Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-05T12:54:50Z"
+      "fetchedAt": "2026-12-05T18:46:54Z"
     }
   }
 }
