@@ -1,10 +1,19 @@
 {
-  "updatedAt": "2026-12-06T12:53:18Z",
-  "lookalikeDomains7d": 27,
-  "lookalikeDomains30d": 48,
+  "updatedAt": "2026-12-06T18:44:01Z",
+  "lookalikeDomains7d": 24,
+  "lookalikeDomains30d": 47,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6databank[.]com",
+      "indicator": "gta6databank.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-06T18:31:00.856Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a24c9f-32c7-702d-8488-919ca9c6946c/"
+    },
     {
       "display": "gta6chapters[.]net",
       "indicator": "gta6chapters.net",
@@ -114,15 +123,6 @@
       "referenceUrl": "https://urlscan.io/result/01a24659-d3c1-774f-bdf4-d8eeff7f4043/"
     },
     {
-      "display": "gta6[.]foo",
-      "indicator": "gta6.foo",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-05T11:09:25.703Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a245e4-ca10-7789-abe2-5dccfdbb30e0/"
-    },
-    {
       "display": "gta6playnowweb[.]sbs",
       "indicator": "gta6playnowweb.sbs",
       "source": "urlscan.io",
@@ -145,17 +145,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T12:53:18Z"
+      "fetchedAt": "2026-12-06T18:44:01Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 48,
-      "fetchedAt": "2026-12-06T12:53:18Z"
+      "count": 47,
+      "fetchedAt": "2026-12-06T18:44:01Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T12:53:18Z"
+      "fetchedAt": "2026-12-06T18:44:01Z"
     }
   }
 }
