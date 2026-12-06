@@ -1,10 +1,19 @@
 {
-  "updatedAt": "2026-12-06T07:01:37Z",
-  "lookalikeDomains7d": 29,
-  "lookalikeDomains30d": 50,
+  "updatedAt": "2026-12-06T12:53:18Z",
+  "lookalikeDomains7d": 27,
+  "lookalikeDomains30d": 48,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6chapters[.]net",
+      "indicator": "gta6chapters.net",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-06T07:28:06.507Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a24a40-a8b4-72ab-8b3f-06d74246273b/"
+    },
     {
       "display": "gta6plynow[.]sbs",
       "indicator": "gta6plynow.sbs",
@@ -114,15 +123,6 @@
       "referenceUrl": "https://urlscan.io/result/01a245e4-ca10-7789-abe2-5dccfdbb30e0/"
     },
     {
-      "display": "gta6-leonida-bf7[.]pages[.]dev",
-      "indicator": "gta6-leonida-bf7.pages.dev",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-05T10:02:12.070Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a245a7-51a3-74b9-89a3-7ddd4ab7b015/"
-    },
-    {
       "display": "gta6playnowweb[.]sbs",
       "indicator": "gta6playnowweb.sbs",
       "source": "urlscan.io",
@@ -143,20 +143,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T00:57:28Z",
-      "error": "This operation was aborted; HTTP 502"
+      "fetchedAt": "2026-12-06T12:53:18Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 50,
-      "fetchedAt": "2026-12-06T07:01:37Z"
+      "count": 48,
+      "fetchedAt": "2026-12-06T12:53:18Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T07:01:37Z"
+      "fetchedAt": "2026-12-06T12:53:18Z"
     }
   }
 }
