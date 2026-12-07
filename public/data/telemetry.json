@@ -1,10 +1,19 @@
 {
-  "updatedAt": "2026-12-06T18:44:01Z",
-  "lookalikeDomains7d": 24,
-  "lookalikeDomains30d": 47,
+  "updatedAt": "2026-12-07T00:59:26Z",
+  "lookalikeDomains7d": 21,
+  "lookalikeDomains30d": 46,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6realm[.]com",
+      "indicator": "gta6realm.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-06T20:05:42.503Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a24cf6-334b-749c-9bd4-06892e28354f/"
+    },
     {
       "display": "gta6databank[.]com",
       "indicator": "gta6databank.com",
@@ -67,15 +76,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a247e2-afec-765e-963d-20998a095776/"
-    },
-    {
-      "display": "gta6realm[.]com",
-      "indicator": "gta6realm.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-05T20:06:08.403Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a247d0-34d0-70a8-86f3-c733321ae754/"
     },
     {
       "display": "gtaviwiki[.]net",
@@ -143,19 +143,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-06T18:44:01Z"
+      "fetchedAt": "2026-12-06T18:44:01Z",
+      "error": "HTTP 502; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 47,
-      "fetchedAt": "2026-12-06T18:44:01Z"
+      "count": 46,
+      "fetchedAt": "2026-12-07T00:59:26Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T18:44:01Z"
+      "fetchedAt": "2026-12-07T00:59:26Z"
     }
   }
 }
