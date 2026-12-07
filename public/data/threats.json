@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteDomain": "portscamwatch.com",
-    "lastVerifiedUtc": "2026-11-29T22:52:00Z",
+    "lastVerifiedUtc": "2026-12-07T19:02:17Z",
     "officialPcReleaseStatus": "UNRELEASED_CONSOLE_ONLY",
     "officialPlatforms": [
       "PlayStation 5",
@@ -551,6 +551,56 @@
       "vendorName": "Kaspersky",
       "advisoryDate": "2026-10-06",
       "advisoryUrl": "https://www.kaspersky.com/blog/gta-6-fake-leaks-malware-and-scams/56496/"
+    },
+    {
+      "id": "bleepingcomputer-grand-theft-access-gta-vi-cybercrime-ecosystem-",
+      "title": "Grand Theft Access: GTA VI Cybercrime Ecosystem & Malware Lures",
+      "severity": "CRITICAL",
+      "malwareFamily": "Blank Grabber, Vidar, XWorm, Meterpreter, Cobalt Strike, Credit Card Harvester",
+      "lureType": "Fake PC Demo",
+      "displayIndicators": [
+        "goyexa[.]com",
+        "giocagta[.]cloud",
+        "playgtaonpc[.]com",
+        "bestgta6[.]live",
+        "gtavibuy[.]store",
+        "gtavibuy[.]online",
+        "grand-theft-auto[.]xyz",
+        "gtavileaks-dpqjihyaqxwh.edgeone[.]dev",
+        "gtavileaks-dp6o5swwelcs.edgeone[.]dev",
+        "confused-plum-fdmcu66w-dpwzy6dnvgo8.edgeone[.]dev",
+        "0334E7FC2B81F49843BEE9AF383BFCFAF385C1F7DC41E7D1D6188D917A4764FC"
+      ],
+      "indicators": [
+        "goyexa.com",
+        "giocagta.cloud",
+        "playgtaonpc.com",
+        "bestgta6.live",
+        "gtavibuy.store",
+        "gtavibuy.online",
+        "grand-theft-auto.xyz",
+        "gtavileaks-dpqjihyaqxwh.edgeone.dev",
+        "gtavileaks-dp6o5swwelcs.edgeone.dev",
+        "confused-plum-fdmcu66w-dpwzy6dnvgo8.edgeone.dev",
+        "0334e7fc2b81f49843bee9af383bfcfaf385c1f7dc41e7d1d6188d917a4764fc"
+      ],
+      "targetedData": [
+        "credit card details",
+        "cryptocurrency",
+        "passwords",
+        "browser data",
+        "Microsoft 365 session cookies",
+        "Discord webhook data",
+        "PayPal credentials"
+      ],
+      "hostArtifacts": [
+        ".abra",
+        "leonida.sys"
+      ],
+      "summary": "Threat actors are extensively leveraging the launch of Grand Theft Auto VI as a lure across multiple cybercrime vectors, including fake cloud gaming subscription scams, credit card harvesters, cryptocurrency drainers, and malicious GitHub repositories distributing infostealers like Blank Grabber, Vidar, XWorm, Meterpreter, and Cobalt Strike.",
+      "vendorName": "BleepingComputer",
+      "advisoryDate": "2026-12-07",
+      "advisoryUrl": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/"
     }
   ]
 }
