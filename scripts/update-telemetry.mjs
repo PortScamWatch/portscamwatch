@@ -560,6 +560,9 @@ export function mergeTelemetryWithCache({
 
   return {
     updatedAt: nowIso,
+    ...(typeof prev.threatWaveContext === 'string' && prev.threatWaveContext.trim()
+      ? { threatWaveContext: prev.threatWaveContext.trim() }
+      : {}),
     lookalikeDomains7d,
     lookalikeDomains30d,
     urlscanSuspicious30d,
@@ -578,6 +581,7 @@ function stableComparablePayload(data) {
     ]),
   );
   return JSON.stringify({
+    threatWaveContext: data.threatWaveContext || '',
     lookalikeDomains7d: data.lookalikeDomains7d,
     lookalikeDomains30d: data.lookalikeDomains30d,
     urlscanSuspicious30d: data.urlscanSuspicious30d,

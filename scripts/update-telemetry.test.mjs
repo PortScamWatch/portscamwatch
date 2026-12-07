@@ -173,6 +173,7 @@ describe('live telemetry scout (crt.sh, urlscan.io, open phishing feeds)', () =>
 
     const previousData = {
       updatedAt: '2026-11-29T18:00:00Z',
+      threatWaveContext: 'Active 147.4 GB repack clones, setup.exe & ClickFix wave',
       lookalikeDomains7d: 14,
       lookalikeDomains30d: 42,
       urlscanSuspicious30d: 5,
@@ -202,6 +203,9 @@ describe('live telemetry scout (crt.sh, urlscan.io, open phishing feeds)', () =>
       nowIso: '2026-11-30T00:00:00Z',
     });
 
+    expect(merged.threatWaveContext).toBe(
+      'Active 147.4 GB repack clones, setup.exe & ClickFix wave',
+    );
     expect(merged.lookalikeDomains7d).toBe(14);
     expect(merged.lookalikeDomains30d).toBe(42);
     expect(merged.urlscanSuspicious30d).toBe(5);

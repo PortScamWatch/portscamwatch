@@ -162,9 +162,15 @@ async function runDesktopChecks(browser, baseUrl) {
     const scoreboardText = (await scoreboard.textContent()) || '';
     assert.ok(scoreboardText.includes('Scam Threat Level'), 'Expected live Scam Threat Level card');
     assert.ok(/CRITICAL|HIGH|ELEVATED/.test(scoreboardText), 'Expected computed threat level readout');
+    assert.ok(scoreboardText.includes('147.4 GB'), 'Expected 147.4 GB repack wave subtitle context');
     assert.ok(!scoreboardText.includes('0% — NONE'), 'Expected old 0% — NONE tile removed');
     assert.ok(/\+\d+ in 7d/.test(scoreboardText), 'Expected +N in 7d lookalike badge');
     assert.ok(!scoreboardText.includes('Lookalike Domains (30d)—'), 'Expected live numeric 30d count');
+
+    const repackHeroHref = await page
+      .getByRole('link', { name: /147 GB Repack & Setup\.exe Check Guide/i })
+      .getAttribute('href');
+    assert.equal(repackHeroHref, '/guides/gta-6-147gb-repack-torrent-malware/');
 
     const cardHeaderBox = await page.getByTestId('lookalike-card-header').boundingBox();
     const cardLabelBox = await page.getByTestId('lookalike-card-header').locator('p').boundingBox();
@@ -316,6 +322,10 @@ async function runDesktopChecks(browser, baseUrl) {
       .getByRole('link', { name: 'Browse Static Threat Guides' })
       .getAttribute('href');
     assert.equal(footerGuidesHref, '/threats/');
+    const footerRepackGuideHref = await page
+      .getByRole('link', { name: '147 GB Repack Safety Guide' })
+      .getAttribute('href');
+    assert.equal(footerRepackGuideHref, '/guides/gta-6-147gb-repack-torrent-malware/');
     const footerMirrorGuideHref = await page
       .getByRole('link', { name: 'Fake Mirror Safety Guide' })
       .getAttribute('href');
@@ -406,6 +416,13 @@ async function runDesktopChecks(browser, baseUrl) {
 
     const staticGuidePages = [
       {
+        path: '/guides/gta-6-147gb-repack-torrent-malware/',
+        expectedTitle:
+          '147 GB GTA 6 PC Port Torrent & Fake Repack Clones: How to Check Setup.exe & Launcher Malware | PortScamWatch',
+        expectedCanonical:
+          'https://portscamwatch.com/guides/gta-6-147gb-repack-torrent-malware/',
+      },
+      {
         path: '/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
         expectedTitle:
           'Fake GTA 6 PC Port Mirrors After GitHub Takedowns (Leonida, Belobug, VIctory) | PortScamWatch',
@@ -455,6 +472,15 @@ async function runDesktopChecks(browser, baseUrl) {
         '[data-testid="defense-tools-seo"] a[rel="noopener noreferrer sponsored"]',
       );
       assert.ok((await seoLinks.count()) >= 3);
+
+      const guideOverflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      assert.ok(
+        guideOverflow.scrollWidth <= guideOverflow.innerWidth,
+        `Desktop overflow on ${guide.path}: ${guideOverflow.scrollWidth} > ${guideOverflow.innerWidth}`,
+      );
     }
 
     assert.deepEqual(telemetry.consoleErrors, [], `Console errors: ${telemetry.consoleErrors.join('; ')}`);
@@ -484,6 +510,7 @@ async function runMobileChecks(browser, baseUrl) {
       'threats/',
       'threat/gta6cloud-exe/',
       'threat/nkrnl-cfd/',
+      'guides/gta-6-147gb-repack-torrent-malware/',
       'guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/',
       'guides/how-to-check-large-gta-6-iso-without-virustotal/',
       'guides/gta-6-powershell-clickfix-recovery/',
@@ -547,11 +574,12 @@ async function main() {
     locs.includes('/') &&
       locs.includes('/threats/') &&
       locs.includes('/threat/rockstargames-exe/') &&
+      locs.includes('/guides/gta-6-147gb-repack-torrent-malware/') &&
       locs.includes('/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/') &&
       locs.includes('/guides/how-to-check-large-gta-6-iso-without-virustotal/') &&
       locs.includes('/guides/gta-6-powershell-clickfix-recovery/') &&
       locs.includes('/guides/scarlettport-cgbj-fake-downloads/') &&
-      locs.length >= 20,
+      locs.length >= 21,
   );
   for (const locPath of locs) {
     const targetFile =

@@ -207,6 +207,36 @@ describe('build-time static SEO page & sitemap generator', () => {
         siteDomain: 'portscamwatch.com',
       });
       expect(customXml).toContain('<lastmod>2026-11-26</lastmod>');
+      // Verify new 147 GB repack guide renders partner CTAs with aff_sub=psw_seo when configured
+      const repackHtml = fs.readFileSync(
+        path.join(tmpDir, 'guides/gta-6-147gb-repack-torrent-malware/index.html'),
+        'utf-8',
+      );
+      expect(repackHtml).toContain('Take-Two');
+      expect(repackHtml).toContain('Americas Launcher');
+      expect(repackHtml).toContain('Is the 147 GB GTA 6 PC port torrent safe?');
+
+      const seoDir = fs.mkdtempSync(path.join(os.tmpdir(), 'portscamwatch-seo-tools-'));
+      try {
+        generateSeoPages({
+          outDir: seoDir,
+          env: {
+            VITE_BITDEFENDER_URL: 'https://www.bitdefender.com/en-us/consumer/',
+            VITE_NORDPASS_URL: 'https://go.nordpass.io/aff_c?offer_id=488&aff_id=162042&url_id=9356',
+            VITE_NORDVPN_URL: 'https://go.nordvpn.net/aff_c?offer_id=15&aff_id=162042&url_id=902',
+            VITE_COVERON_URL: 'https://go.coveron.net/aff_c?offer_id=77&aff_id=162042&url_id=555',
+          },
+          rootDir: ROOT,
+        });
+        const repackWithToolsHtml = fs.readFileSync(
+          path.join(seoDir, 'guides/gta-6-147gb-repack-torrent-malware/index.html'),
+          'utf-8',
+        );
+        expect(repackWithToolsHtml).toContain('data-testid="defense-tools-seo"');
+        expect(repackWithToolsHtml).toContain('aff_sub=psw_seo');
+      } finally {
+        fs.rmSync(seoDir, { recursive: true, force: true });
+      }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

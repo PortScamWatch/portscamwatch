@@ -284,6 +284,12 @@ export function App() {
               </p>
               <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
                 <a
+                  href="/guides/gta-6-147gb-repack-torrent-malware/"
+                  className="text-slate-300 underline hover:text-white"
+                >
+                  147 GB Repack Safety Guide
+                </a>
+                <a
                   href="/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/"
                   className="text-slate-300 underline hover:text-white"
                 >

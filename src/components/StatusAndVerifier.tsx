@@ -106,12 +106,16 @@ export function StatusAndVerifier({
     ).length;
     const recentLookalikes = telemetry?.lookalikeDomains7d ?? 0;
     const activePhishing = telemetry?.activePhishingMatches ?? 0;
+    const telemetryWaveContext =
+      typeof telemetry?.threatWaveContext === 'string' && telemetry.threatWaveContext.trim()
+        ? telemetry.threatWaveContext.trim()
+        : 'Active 147.4 GB repack clones, setup.exe & ClickFix wave';
 
     if ((recentLookalikes >= 10 && criticalAdvisories > 0) || activePhishing > 0) {
       return {
         label: 'CRITICAL',
         valueClass: 'text-red-400',
-        subtitle: 'Active ClickFix & fake-port stealer wave',
+        subtitle: telemetryWaveContext,
       };
     }
 
@@ -432,6 +436,20 @@ export function StatusAndVerifier({
               Clear
             </button>
           )}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs">
+          <span className="text-slate-300">
+            <strong className="font-mono text-amber-300">DEC 2026 ALERT:</strong> Downloaded or
+            seeing a 147.4 GB GTA 6 PC port torrent or{' '}
+            <code className="font-mono text-amber-200">setup.exe</code>?
+          </span>
+          <a
+            href="/guides/gta-6-147gb-repack-torrent-malware/"
+            className="font-mono font-semibold text-sky-400 underline hover:text-sky-300"
+          >
+            147 GB Repack &amp; Setup.exe Check Guide →
+          </a>
         </div>
 
         {/* Client-Side SHA-256 Local File Hasher */}

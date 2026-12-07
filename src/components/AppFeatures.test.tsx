@@ -132,14 +132,21 @@ describe('React UI & Component Tests', () => {
     const pulse = screen.getByTestId('scam-pulse-scoreboard');
     expect(pulse.textContent).toContain('Scam Threat Level');
     expect(pulse.textContent).toMatch(/CRITICAL|HIGH|ELEVATED/);
+    expect(pulse.textContent).toContain('147.4 GB');
     expect(pulse.textContent).not.toContain('0% — NONE');
     expect(pulse.textContent).toContain(`+${telemetryData.lookalikeDomains7d} in 7d`);
     expect(screen.getByRole('button', { name: 'gta6download[.]club' })).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: /147 GB Repack & Setup\.exe Check Guide/i }).getAttribute('href'),
+    ).toBe('/guides/gta-6-147gb-repack-torrent-malware/');
 
     // Footer exposes static threat hub and safety guide links on homepage
     expect(
       screen.getByRole('link', { name: 'Browse Static Threat Guides' }).getAttribute('href'),
     ).toBe('/threats/');
+    expect(
+      screen.getByRole('link', { name: '147 GB Repack Safety Guide' }).getAttribute('href'),
+    ).toBe('/guides/gta-6-147gb-repack-torrent-malware/');
     expect(
       screen.getByRole('link', { name: 'Fake Mirror Safety Guide' }).getAttribute('href'),
     ).toBe('/guides/fake-gta-6-pc-port-mirrors-leonida-belobug-victory/');

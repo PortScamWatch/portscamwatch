@@ -637,6 +637,10 @@ table.ioc-table {
   .guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .guide-grid:has(> .guide-card:last-child:nth-child(odd)) > .guide-card:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .guide-card {

@@ -102,6 +102,7 @@ export interface TelemetrySourceHealth {
 
 export interface TelemetryData {
   updatedAt: string;
+  threatWaveContext?: string;
   lookalikeDomains7d: number;
   lookalikeDomains30d: number;
   urlscanSuspicious30d: number;

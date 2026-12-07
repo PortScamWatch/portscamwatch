@@ -58,6 +58,40 @@ const SEO_TOOLS = [
 
 export const STATIC_GUIDES = [
   {
+    slug: 'gta-6-147gb-repack-torrent-malware',
+    badge: 'Repack & Torrent Alert',
+    shortTitle:
+      '147 GB GTA 6 PC Port Torrent & Fake Repack Clones: How to Check Setup.exe & Launcher Malware',
+    title:
+      '147 GB GTA 6 PC Port Torrent & Fake Repack Clones: How to Check Setup.exe & Launcher Malware | PortScamWatch',
+    description:
+      'Why Take-Two Dec 1 DMCA removals fueled fake .co/.cc/.to/.net repack clones pushing trojanized setup.exe and Americas Launcher infostealers in 147.4 GB torrents—and how to verify locally.',
+    hubSummary:
+      'Post-Dec 1 DMCA repack mirror clones (.co, .cc, .to, .net), trojanized setup.exe & Americas Launcher traps, Defender exclusion red flags, and non-destructive SHA-256 verification.',
+    primaryLookupQuery: 'rockstargames.exe',
+    primaryLookupLabel: 'Check Repack / ISO IOCs in Lookup →',
+    relatedThreatIds: [
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'eset-gta-vi-malware-and-pre-order-scam-campaign-2026-11-13',
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'malwarebytes-gta6-vidar-infostealer',
+    ],
+    faqs: [
+      {
+        q: 'Is the 147 GB GTA 6 PC port torrent safe?',
+        a: 'No. No official PC version of Grand Theft Auto VI exists—official releases are PlayStation 5 and Xbox Series X|S only. Following Take-Two’s December 1, 2026 GitHub DMCA sweep (~7,900 repositories removed) and the Leonida Legacy shutdown, fake repack clone domains (.co, .cc, .to, .net) and public torrent trackers have been flooded with padded multi-GB archives bundling trojanized setup.exe installers, infostealers, RATs, and wiper malware.',
+      },
+      {
+        q: 'Why did Windows Defender flag GTA 6 setup.exe?',
+        a: 'Unofficial setup.exe installers and fake "Americas Launcher" wrappers trigger Windows Defender because they unpack obfuscated loaders, execute PowerShell/batch stages, sideload DLLs, or attempt browser cookie and wallet theft. Any readme instructing you to disable Windows Defender or add folder exclusions is a signature infostealer red flag documented by Bitdefender and other security researchers.',
+      },
+      {
+        q: 'How can I inspect a 147.4 GB GTA 6 repack locally without uploading it to VirusTotal?',
+        a: 'Never double-click setup.exe or extracted scripts. Hash individual extracted executables or DLLs natively with PowerShell Get-FileHash (or use PortScamWatch’s local browser hasher up to 256 MB with zero bytes uploaded), verify mirror domains in PortScamWatch Lookup, and run our 60-second Exposure Triage wizard if an installer was already launched.',
+      },
+    ],
+  },
+  {
     slug: 'fake-gta-6-pc-port-mirrors-leonida-belobug-victory',
     badge: 'Mirror & Repo Safety',
     shortTitle: 'Fake GTA 6 PC Port Mirrors After GitHub Takedowns (Leonida, Belobug, VIctory)',
@@ -669,6 +703,105 @@ function renderGuideBody({ guide, threatById, slugMap }) {
     if (!t || !slug) return '';
     return `<a href="/threat/${escapeHtml(slug)}/">${escapeHtml(fallbackLabel || t.title)}</a>`;
   };
+
+  if (guide.slug === 'gta-6-147gb-repack-torrent-malware') {
+    const huntressLink = linkToThreat(
+      'huntress-gta6-zero-padded-iso-dcrat-ach-wiper-2026-09-09',
+      'Huntress 100GB zero-padded ISO & ACH Wiper report',
+    );
+    const esetLink = linkToThreat(
+      'eset-gta-vi-malware-and-pre-order-scam-campaign-2026-11-13',
+      'ESET CyberLeek & pre-build scam advisory',
+    );
+    const bitdefenderLink = linkToThreat(
+      'bitdefender-hotforsecurity-gta-vi-clickfix-nkrnl-2026-11-26',
+      'Bitdefender nkrnl[.]cfd ClickFix advisory',
+    );
+    const vidarLink = linkToThreat(
+      'malwarebytes-gta6-vidar-infostealer',
+      'Malwarebytes gta6_installer.exe (Vidar) analysis',
+    );
+
+    return `<section class="card" aria-label="Post-Takedown Search Vacuum and Fake Repack Clones">
+      <h2>1. Why Take-Two’s Dec 1 DMCA Sweep Triggered 147.4 GB Fake Repack Clones</h2>
+      <p class="prose-copy">On December 1, 2026, Take-Two Interactive executed a sweeping GitHub DMCA takedown removing roughly 7,900 repositories alongside the Leonida Legacy shutdown. Whenever major reverse-engineering projects disappear from search results, users hunt for fallback downloads—and threat actors rush to fill that search vacuum.</p>
+      <ul class="detail-list">
+        <li><strong>Lookalike Repack Mirror TLDs:</strong> Clone pages copying well-known repacker layouts frequently rotate across deceptive TLDs such as <code>.co</code>, <code>.cc</code>, <code>.to</code>, and <code>.net</code> (for example typosquatted mirror clones rather than canonical project channels) to rank for &ldquo;147.4 GB GTA 6 repack&rdquo; queries.</li>
+        <li><strong>Padded Multi-GB Archives:</strong> Just as documented in the ${huntressLink} and ${esetLink}, inflating an archive past 100–147 GB makes a torrent look like a genuine uncompressed console dump while preventing victims from uploading the full package to web scanners.</li>
+        <li><strong>Console-Only Fact:</strong> No official PC version of Grand Theft Auto VI has been released on Steam, Epic Games, Rockstar Launcher, or any repack channel (official platforms are PS5 and Xbox Series X|S via <code>rockstargames.com</code>).</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Trojanized Setup.exe and Americas Launcher Traps">
+      <h2>2. How Trojanized <code>setup.exe</code> &amp; &ldquo;Americas Launcher&rdquo; Wrappers Operate</h2>
+      <p class="prose-copy">Inside malicious repacks and fake &ldquo;Americas Launcher&rdquo; installers, tens of gigabytes of decoy data or trailer media sit alongside tiny native droppers engineered to harvest credentials cleanly in seconds—patterns documented across ${vidarLink} and ${bitdefenderLink}:</p>
+      <ul class="detail-list">
+        <li><strong>Infostealer Bundling Behind Decoy Installers:</strong> Modified <code>setup.exe</code> wrappers extract harmless placeholder assets to occupy disk space while silently spawning headless browsers or secondary droppers to dump saved logins, cookies, Discord/Steam tokens, and crypto wallets.</li>
+        <li><strong>Defender Exclusion &amp; AV-Disable Readmes:</strong> Any included <code>README.txt</code>, <code>NFO</code>, or torrent comment instructing you to disable Microsoft Defender, whitelist the extraction directory, or paste an admin PowerShell &ldquo;fix&rdquo; (${bitdefenderLink}) is an immediate infostealer indicator—real software installers never require manual exclusion rules to extract data.</li>
+        <li><strong>Dynamic Helper DLL Sideloading:</strong> Unsigned executables packaged next to copied helper DLLs can abuse legitimate Windows binaries or custom unpackers to evade naive signature checks.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Non-Destructive Verification Workflow">
+      <h2>3. Non-Destructive Verification Before Running Any Extracted <code>.exe</code> or <code>.dll</code></h2>
+      <p class="prose-copy">If a 147.4 GB torrent or archive is already on your drive, inspect its binaries strictly read-only without executing <code>setup.exe</code> or mounting executables:</p>
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num mono">1</span>
+          <div>
+            <p class="step-title">Hash Individual Extracted Binaries Locally (Do Not Upload 147 GB)</p>
+            <p class="step-desc">Compute the SHA-256 digest of <code>setup.exe</code>, launcher EXEs, or bundled DLLs locally in PowerShell via <code>Get-FileHash -Algorithm SHA256 ".\setup.exe"</code> (or <code>shasum -a 256</code> on macOS/Linux). For single executables or scripts under 256 MB, drop them into <a href="/">PortScamWatch’s in-browser SHA-256 verifier</a> (computed via Web Crypto API—zero bytes leave your PC). See our <a href="/guides/how-to-check-large-gta-6-iso-without-virustotal/">Large ISO &amp; Exe Verification Guide</a> and <a href="/guides/scarlettport-cgbj-fake-downloads/">Fake Repack &amp; ClickFix Traps Guide</a> for more checks.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">2</span>
+          <div>
+            <p class="step-title">Inspect the Source Mirror Domain &amp; Callback Hosts</p>
+            <p class="step-desc">Paste the exact mirror domain (whether ending in <code>.co</code>, <code>.cc</code>, <code>.to</code>, <code>.net</code>, or another recent TLD) or extracted host strings into <a href="/">PortScamWatch Lookup</a> to check published vendor advisories, newly scanned lookalikes, and live RDAP registration age.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">3</span>
+          <div>
+            <p class="step-title">Check Read-Only Strings &amp; File Extensions</p>
+            <p class="step-desc">Enable <em>File name extensions</em> in Windows Explorer and watch for double-extension executables, unrequested <code>.bat</code> / <code>.vbs</code> / <code>.ps1</code> scripts, or bloated zero-filled dummy archives.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" aria-label="Containment and Remediation Steps">
+      <h2>4. Immediate Containment &amp; Remediation If You Ran an Installer</h2>
+      <p class="prose-copy">If you already launched <code>setup.exe</code>, ran a fake launcher, or added a Windows Defender exclusion, treat browser session cookies and saved credentials as exposed:</p>
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num mono">1</span>
+          <div>
+            <p class="step-title">Complete Our 60-Second Exposure Triage</p>
+            <p class="step-desc">Use the <a href="/#triage">PortScamWatch Exposure Triage Wizard</a> to assess severity based on whether you ran an executable, pasted a PowerShell command, or added an AV exclusion.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">2</span>
+          <div>
+            <p class="step-title">Disconnect &amp; Rotate Sessions From a Clean Device</p>
+            <p class="step-desc">Take the Windows PC offline, follow every step in our <a href="/guides/gta-6-powershell-clickfix-recovery/">4-Step Offline Recovery Checklist</a>, and revoke Steam, Discord, Google, banking, and API tokens from an unaffected phone or secondary laptop.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num mono">3</span>
+          <div>
+            <p class="step-title">Run Full Infostealer Cleanup &amp; Breach Monitoring</p>
+            <p class="step-desc">Remove any manual Defender exclusions immediately, run an offline/full malware removal scan, move logins out of browser stores, and monitor identity exposure using the recommended remediation tools below.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="cta-row">
+        <a href="/#triage" class="btn btn-primary mono">Open 60-Second Exposure Triage →</a>
+        <a href="/guides/gta-6-powershell-clickfix-recovery/" class="btn btn-secondary mono">Read 4-Step Recovery Checklist →</a>
+      </div>
+    </section>`;
+  }
 
   if (guide.slug === 'fake-gta-6-pc-port-mirrors-leonida-belobug-victory') {
     const bitdefenderLink = linkToThreat(
