@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-08T01:02:08Z",
+  "updatedAt": "2026-12-08T07:09:37Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 17,
-  "lookalikeDomains30d": 46,
+  "lookalikeDomains7d": 15,
+  "lookalikeDomains30d": 44,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
@@ -10,10 +10,19 @@
       "display": "play-gta6[.]top",
       "indicator": "play-gta6.top",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-08T00:55:24.194Z",
+      "firstSeen": "2026-12-08T06:55:44.101Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a25325-d225-75e9-a96c-32ee6cc408ac/"
+      "referenceUrl": "https://urlscan.io/result/01a2546f-b5d1-7109-bfcd-88898a57b7fa/"
+    },
+    {
+      "display": "gta6pconline[.]com",
+      "indicator": "gta6pconline.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-08T01:06:19.103Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2532f-b477-728a-95f3-eab8eafdc6e7/"
     },
     {
       "display": "gta6[.]house",
@@ -97,15 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a25022-4f77-776c-872f-eb28e4b5f01f/"
     },
     {
-      "display": "gta6cyberleek[.]com",
-      "indicator": "gta6cyberleek.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-07T01:19:05.142Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24e14-d361-71eb-b034-5a839c3d897c/"
-    },
-    {
       "display": "gta6plynow[.]sbs",
       "indicator": "gta6plynow.sbs",
       "source": "urlscan.io",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-08T01:02:08Z"
+      "fetchedAt": "2026-12-08T07:09:37Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 46,
-      "fetchedAt": "2026-12-08T01:02:08Z"
+      "count": 44,
+      "fetchedAt": "2026-12-08T07:09:37Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-08T01:02:08Z"
+      "fetchedAt": "2026-12-08T07:09:37Z"
     }
   }
 }
