@@ -1,19 +1,55 @@
 {
-  "updatedAt": "2026-12-07T19:02:17Z",
+  "updatedAt": "2026-12-08T01:02:08Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 18,
-  "lookalikeDomains30d": 48,
-  "urlscanSuspicious30d": 7,
+  "lookalikeDomains7d": 17,
+  "lookalikeDomains30d": 46,
+  "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
     {
       "display": "play-gta6[.]top",
       "indicator": "play-gta6.top",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-07T18:23:18.305Z",
+      "firstSeen": "2026-12-08T00:55:24.194Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a251be-de2e-723c-b857-a89a0b497cc4/"
+      "referenceUrl": "https://urlscan.io/result/01a25325-d225-75e9-a96c-32ee6cc408ac/"
+    },
+    {
+      "display": "gta6[.]house",
+      "indicator": "gta6.house",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-07T23:17:19.195Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a252cb-df64-7618-ab7d-44965b647080/"
+    },
+    {
+      "display": "gta6world[.]world",
+      "indicator": "gta6world.world",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-07T19:42:59.416Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a25207-c9ef-7673-a2cf-39b6a9722e9c/"
+    },
+    {
+      "display": "gta6-tracker[.]org",
+      "indicator": "gta6-tracker.org",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-07T19:38:53.679Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a25203-ddf3-744b-91a4-fc44050f6fe2/"
+    },
+    {
+      "display": "vicecity6[.]click",
+      "indicator": "vicecity6.click",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-07T19:36:35.504Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a25201-7428-77fe-8f0a-6e0411d6f76b/"
     },
     {
       "display": "monkey-cpa[.]net",
@@ -70,33 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a24e14-d361-71eb-b034-5a839c3d897c/"
     },
     {
-      "display": "gta6realm[.]com",
-      "indicator": "gta6realm.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-06T20:05:42.503Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24cf6-334b-749c-9bd4-06892e28354f/"
-    },
-    {
-      "display": "gta6databank[.]com",
-      "indicator": "gta6databank.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-06T18:31:00.856Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24c9f-32c7-702d-8488-919ca9c6946c/"
-    },
-    {
-      "display": "gta6chapters[.]net",
-      "indicator": "gta6chapters.net",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-06T07:28:06.507Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a24a40-a8b4-72ab-8b3f-06d74246273b/"
-    },
-    {
       "display": "gta6plynow[.]sbs",
       "indicator": "gta6plynow.sbs",
       "source": "urlscan.io",
@@ -113,15 +122,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a247e2-afec-765e-963d-20998a095776/"
-    },
-    {
-      "display": "gta6world[.]world",
-      "indicator": "gta6world.world",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-05T13:18:34.319Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a2465b-0ced-75e6-9125-8d67ca364a30/"
     },
     {
       "display": "gta6playnowweb[.]sbs",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-06T18:44:01Z",
-      "error": "HTTP 502; HTTP 502"
+      "fetchedAt": "2026-12-08T01:02:08Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 48,
-      "fetchedAt": "2026-12-07T19:02:17Z"
+      "count": 46,
+      "fetchedAt": "2026-12-08T01:02:08Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-07T19:02:17Z"
+      "fetchedAt": "2026-12-08T01:02:08Z"
     }
   }
 }
