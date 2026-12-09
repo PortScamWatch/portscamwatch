@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-09T13:26:37Z",
+  "updatedAt": "2026-12-09T18:56:26Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 15,
+  "lookalikeDomains7d": 12,
   "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-09T07:39:35Z",
-      "error": "This operation was aborted; HTTP 404"
+      "error": "HTTP 404; HTTP 404"
     },
     "urlscan": {
       "status": "ok",
       "count": 40,
-      "fetchedAt": "2026-12-09T13:26:37Z"
+      "fetchedAt": "2026-12-09T18:56:26Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-09T13:26:37Z"
+      "fetchedAt": "2026-12-09T18:56:26Z"
     }
   }
 }
