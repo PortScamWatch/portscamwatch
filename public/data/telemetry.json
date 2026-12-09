@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-09T01:11:58Z",
+  "updatedAt": "2026-12-09T07:39:35Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 14,
-  "lookalikeDomains30d": 39,
+  "lookalikeDomains7d": 15,
+  "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-money[.]org",
+      "indicator": "gta6-money.org",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-09T05:40:45.750Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a25951-7299-769f-963f-48bd6381fe3a/"
+    },
     {
       "display": "gta6alerte[.]com",
       "indicator": "gta6alerte.com",
@@ -106,15 +115,6 @@
       "referenceUrl": "https://urlscan.io/result/01a251ba-01ee-7588-bf60-b8b5b97ec1fa/"
     },
     {
-      "display": "gtavilive[.]com",
-      "indicator": "gtavilive.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-07T14:35:36.971Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a250ee-45a2-7307-9943-23033d2aacf1/"
-    },
-    {
       "display": "gta6cloudplay[.]com",
       "indicator": "gta6cloudplay.com",
       "source": "urlscan.io",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-09T01:11:58Z"
+      "fetchedAt": "2026-12-09T07:39:35Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 39,
-      "fetchedAt": "2026-12-09T01:11:58Z"
+      "count": 40,
+      "fetchedAt": "2026-12-09T07:39:35Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-09T01:11:58Z"
+      "fetchedAt": "2026-12-09T07:39:35Z"
     }
   }
 }
