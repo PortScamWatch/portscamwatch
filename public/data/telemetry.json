@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-09T07:39:35Z",
+  "updatedAt": "2026-12-09T13:26:37Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 15,
   "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-money-buy[.]org",
+      "indicator": "gta6-money-buy.org",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-09T10:42:53.467Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a25a66-02dd-7156-b598-35a66fa484f7/"
+    },
     {
       "display": "gta6-money[.]org",
       "indicator": "gta6-money.org",
@@ -88,15 +97,6 @@
       "referenceUrl": "https://urlscan.io/result/01a25207-c9ef-7673-a2cf-39b6a9722e9c/"
     },
     {
-      "display": "gta6-tracker[.]org",
-      "indicator": "gta6-tracker.org",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-07T19:38:53.679Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a25203-ddf3-744b-91a4-fc44050f6fe2/"
-    },
-    {
       "display": "vicecity6[.]click",
       "indicator": "vicecity6.click",
       "source": "urlscan.io",
@@ -144,19 +144,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-09T07:39:35Z"
+      "fetchedAt": "2026-12-09T07:39:35Z",
+      "error": "This operation was aborted; HTTP 404"
     },
     "urlscan": {
       "status": "ok",
       "count": 40,
-      "fetchedAt": "2026-12-09T07:39:35Z"
+      "fetchedAt": "2026-12-09T13:26:37Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-09T07:39:35Z"
+      "fetchedAt": "2026-12-09T13:26:37Z"
     }
   }
 }
