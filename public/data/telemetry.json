@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-10T13:38:20Z",
+  "updatedAt": "2026-12-10T19:15:46Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 14,
-  "lookalikeDomains30d": 40,
+  "lookalikeDomains30d": 38,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
@@ -10,10 +10,10 @@
       "display": "play-gta6i[.]icu",
       "indicator": "play-gta6i.icu",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-10T08:49:02.716Z",
+      "firstSeen": "2026-12-10T14:49:34.181Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a25f23-b85a-76d8-8545-8276e2f5ac5a/"
+      "referenceUrl": "https://urlscan.io/result/01a2606e-3b22-74cd-a224-e6441f4f7a48/"
     },
     {
       "display": "gta6maps[.]live",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-10T07:48:21Z",
-      "error": "HTTP 404; This operation was aborted"
+      "fetchedAt": "2026-12-10T19:15:46Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 40,
-      "fetchedAt": "2026-12-10T13:38:20Z"
+      "count": 38,
+      "fetchedAt": "2026-12-10T19:15:46Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-10T13:38:20Z"
+      "fetchedAt": "2026-12-10T19:15:46Z"
     }
   }
 }
