@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-10T07:48:21Z",
+  "updatedAt": "2026-12-10T13:38:20Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 15,
-  "lookalikeDomains30d": 43,
-  "urlscanSuspicious30d": 9,
+  "lookalikeDomains7d": 14,
+  "lookalikeDomains30d": 40,
+  "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
     {
       "display": "play-gta6i[.]icu",
       "indicator": "play-gta6i.icu",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-10T07:47:12.439Z",
+      "firstSeen": "2026-12-10T08:49:02.716Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a25eeb-82ef-738a-95b6-4713d26add59/"
+      "referenceUrl": "https://urlscan.io/result/01a25f23-b85a-76d8-8545-8276e2f5ac5a/"
     },
     {
       "display": "gta6maps[.]live",
@@ -79,6 +79,15 @@
       "referenceUrl": "https://urlscan.io/result/01a255b9-f1a1-76dc-87ea-15cb0200c732/"
     },
     {
+      "display": "gta6alerte[.]fr",
+      "indicator": "gta6alerte.fr",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-08T11:08:53.685Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a25557-777a-747a-8bc2-6b71292942dc/"
+    },
+    {
       "display": "gta6plynow[.]sbs",
       "indicator": "gta6plynow.sbs",
       "source": "urlscan.io",
@@ -131,32 +140,24 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a24083-5594-7515-874a-eeef237cf3ac/"
-    },
-    {
-      "display": "gta6recomp[.]com",
-      "indicator": "gta6recomp.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-04T01:35:45.508Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a23eb1-4858-71c7-a7dc-ff21051b2502/"
     }
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-10T07:48:21Z"
+      "fetchedAt": "2026-12-10T07:48:21Z",
+      "error": "HTTP 404; This operation was aborted"
     },
     "urlscan": {
       "status": "ok",
-      "count": 43,
-      "fetchedAt": "2026-12-10T07:48:21Z"
+      "count": 40,
+      "fetchedAt": "2026-12-10T13:38:20Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-10T07:48:21Z"
+      "fetchedAt": "2026-12-10T13:38:20Z"
     }
   }
 }
