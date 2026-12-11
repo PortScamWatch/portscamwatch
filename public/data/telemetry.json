@@ -1,19 +1,37 @@
 {
-  "updatedAt": "2026-12-11T07:39:54Z",
+  "updatedAt": "2026-12-11T13:25:47Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 17,
-  "lookalikeDomains30d": 41,
-  "urlscanSuspicious30d": 9,
+  "lookalikeDomains7d": 18,
+  "lookalikeDomains30d": 40,
+  "urlscanSuspicious30d": 8,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6mods[.]org",
+      "indicator": "gta6mods.org",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-11T10:43:00.670Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a264b2-e0e2-77bd-bc74-3de18d0497d8/"
+    },
+    {
+      "display": "vicecity6[.]click",
+      "indicator": "vicecity6.click",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-11T09:16:59.375Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a26464-1ba6-724d-b641-a3e1487cfd3f/"
+    },
     {
       "display": "gta6justcasino[.]com",
       "indicator": "gta6justcasino.com",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-11T06:52:02.936Z",
+      "firstSeen": "2026-12-11T07:41:58.145Z",
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a263de-f75c-7129-8691-783ce5722b0a/"
+      "referenceUrl": "https://urlscan.io/result/01a2640c-f98a-757f-870e-3a5d5af8f4b5/"
     },
     {
       "display": "gta6-download[.]net",
@@ -115,15 +133,6 @@
       "referenceUrl": "https://urlscan.io/result/01a25207-c9ef-7673-a2cf-39b6a9722e9c/"
     },
     {
-      "display": "vicecity6[.]click",
-      "indicator": "vicecity6.click",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-07T19:36:35.504Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a25201-7428-77fe-8f0a-6e0411d6f76b/"
-    },
-    {
       "display": "monkey-cpa[.]net",
       "indicator": "monkey-cpa.net",
       "source": "urlscan.io",
@@ -131,15 +140,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a251ba-01ee-7588-bf60-b8b5b97ec1fa/"
-    },
-    {
-      "display": "gta6playnowweb[.]sbs",
-      "indicator": "gta6playnowweb.sbs",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-04T10:04:47.750Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a24083-5594-7515-874a-eeef237cf3ac/"
     }
   ],
   "sourceStatus": {
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-10T19:15:46Z",
-      "error": "This operation was aborted; HTTP 502"
+      "error": "HTTP 502; This operation was aborted"
     },
     "urlscan": {
       "status": "ok",
-      "count": 41,
-      "fetchedAt": "2026-12-11T07:39:54Z"
+      "count": 40,
+      "fetchedAt": "2026-12-11T13:25:47Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-11T07:39:54Z"
+      "fetchedAt": "2026-12-11T13:25:47Z"
     }
   }
 }
