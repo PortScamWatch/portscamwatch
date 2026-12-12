@@ -1,11 +1,47 @@
 {
-  "updatedAt": "2026-12-12T07:23:19Z",
+  "updatedAt": "2026-12-12T13:06:53Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 22,
-  "lookalikeDomains30d": 38,
-  "urlscanSuspicious30d": 9,
+  "lookalikeDomains30d": 35,
+  "urlscanSuspicious30d": 10,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "play-gta6[.]top",
+      "indicator": "play-gta6.top",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-12T12:51:10.159Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a26a4e-356e-70ec-b902-4acf35ea07f9/"
+    },
+    {
+      "display": "play-gta6i[.]icu",
+      "indicator": "play-gta6i.icu",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-12T10:21:00.314Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a269c5-13a6-725d-baa9-6f958b1cd7a1/"
+    },
+    {
+      "display": "gta6indonesia[.]pages[.]dev",
+      "indicator": "gta6indonesia.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-12T08:06:07.291Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a26949-998e-701f-a4f1-b47d83887d37/"
+    },
+    {
+      "display": "gta6[.]foo",
+      "indicator": "gta6.foo",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-12T07:48:43.339Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a26939-a0f8-7586-9848-2729499f8a39/"
+    },
     {
       "display": "gta6playonline[.]click",
       "indicator": "gta6playonline.click",
@@ -52,24 +88,6 @@
       "referenceUrl": "https://urlscan.io/result/01a265f1-5fbb-73e8-ae8d-7ab095474d39/"
     },
     {
-      "display": "play-gta6i[.]icu",
-      "indicator": "play-gta6i.icu",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-11T14:51:28.653Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a26596-371c-7769-98f0-0d551a51c25d/"
-    },
-    {
-      "display": "gta6mods[.]org",
-      "indicator": "gta6mods.org",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-11T10:43:00.670Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a264b2-e0e2-77bd-bc74-3de18d0497d8/"
-    },
-    {
       "display": "vicecity6[.]click",
       "indicator": "vicecity6.click",
       "source": "urlscan.io",
@@ -77,15 +95,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a26464-1ba6-724d-b641-a3e1487cfd3f/"
-    },
-    {
-      "display": "gta6justcasino[.]com",
-      "indicator": "gta6justcasino.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-11T07:41:58.145Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2640c-f98a-757f-870e-3a5d5af8f4b5/"
     },
     {
       "display": "gta6-download[.]net",
@@ -104,15 +113,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a262b0-118a-73d7-8bb0-ea3e2dcbd955/"
-    },
-    {
-      "display": "play-gta6[.]top",
-      "indicator": "play-gta6.top",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-08T12:56:27.523Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a255b9-f1a1-76dc-87ea-15cb0200c732/"
     },
     {
       "display": "gta6plynow[.]sbs",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-10T19:15:46Z",
-      "error": "HTTP 502; HTTP 502"
+      "fetchedAt": "2026-12-12T13:06:53Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 38,
-      "fetchedAt": "2026-12-12T07:23:19Z"
+      "count": 35,
+      "fetchedAt": "2026-12-12T13:06:53Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-12T07:23:19Z"
+      "fetchedAt": "2026-12-12T13:06:53Z"
     }
   }
 }
