@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-11T19:12:05Z",
+  "updatedAt": "2026-12-12T01:21:13Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 23,
-  "lookalikeDomains30d": 39,
+  "lookalikeDomains30d": 38,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 0,
   "recentSightings": [
@@ -10,10 +10,10 @@
       "display": "gta6playonline[.]click",
       "indicator": "gta6playonline.click",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-11T19:09:07.643Z",
+      "firstSeen": "2026-12-12T00:08:07.397Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a26682-3898-773e-9f22-dda2fae34441/"
+      "referenceUrl": "https://urlscan.io/result/01a26793-e5c3-72d8-a399-5f50ea38d6a3/"
     },
     {
       "display": "gta6-supporter[.]pages[.]dev",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-10T19:15:46Z",
-      "error": "HTTP 502; HTTP 502"
+      "error": "This operation was aborted; HTTP 404"
     },
     "urlscan": {
       "status": "ok",
-      "count": 39,
-      "fetchedAt": "2026-12-11T19:12:05Z"
+      "count": 38,
+      "fetchedAt": "2026-12-12T01:21:13Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-11T19:12:05Z"
+      "fetchedAt": "2026-12-12T01:21:13Z"
     }
   }
 }
