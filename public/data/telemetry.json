@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:06:53Z",
+  "updatedAt": "2026-12-12T18:59:27Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 22,
   "lookalikeDomains30d": 35,
@@ -10,10 +10,10 @@
       "display": "play-gta6[.]top",
       "indicator": "play-gta6.top",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-12T12:51:10.159Z",
+      "firstSeen": "2026-12-12T16:03:17.454Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a26a4e-356e-70ec-b902-4acf35ea07f9/"
+      "referenceUrl": "https://urlscan.io/result/01a26afe-19de-714b-abec-6559c7ad6aaa/"
     },
     {
       "display": "play-gta6i[.]icu",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-12T13:06:53Z"
+      "fetchedAt": "2026-12-12T18:59:27Z"
     },
     "urlscan": {
       "status": "ok",
       "count": 35,
-      "fetchedAt": "2026-12-12T13:06:53Z"
+      "fetchedAt": "2026-12-12T18:59:27Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-12T13:06:53Z"
+      "fetchedAt": "2026-12-12T18:59:27Z"
     }
   }
 }
