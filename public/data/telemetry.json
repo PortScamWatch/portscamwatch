@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-13T01:31:31Z",
+  "updatedAt": "2026-12-13T07:51:40Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 21,
-  "lookalikeDomains30d": 38,
+  "lookalikeDomains7d": 20,
+  "lookalikeDomains30d": 39,
   "urlscanSuspicious30d": 10,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6[.]delivery",
+      "indicator": "gta6.delivery",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-13T06:14:47.500Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a26e0a-09e1-7248-b26a-9406d5e86171/"
+    },
     {
       "display": "gta6total[.]com",
       "indicator": "gta6total.com",
@@ -79,15 +88,6 @@
       "referenceUrl": "https://urlscan.io/result/01a26793-e5c3-72d8-a399-5f50ea38d6a3/"
     },
     {
-      "display": "gta6-supporter[.]pages[.]dev",
-      "indicator": "gta6-supporter.pages.dev",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-11T18:34:46.294Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26662-c951-77ea-811f-aacc9b168b87/"
-    },
-    {
       "display": "vicecity6[.]click",
       "indicator": "vicecity6.click",
       "source": "urlscan.io",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-12T18:59:27Z",
-      "error": "This operation was aborted; HTTP 502"
+      "error": "fetch failed; fetch failed"
     },
     "urlscan": {
       "status": "ok",
-      "count": 38,
-      "fetchedAt": "2026-12-13T01:31:31Z"
+      "count": 39,
+      "fetchedAt": "2026-12-13T07:51:40Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-13T01:31:31Z"
+      "fetchedAt": "2026-12-13T07:51:40Z"
     }
   }
 }
