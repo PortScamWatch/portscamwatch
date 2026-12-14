@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-13T13:08:44Z",
+  "updatedAt": "2026-12-14T01:25:36Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 22,
   "lookalikeDomains30d": 39,
-  "urlscanSuspicious30d": 10,
+  "urlscanSuspicious30d": 11,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-life[.]ru",
+      "indicator": "gta6-life.ru",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-13T22:17:21.669Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a2717a-e8eb-71a9-84a1-8c1138e48b72/"
+    },
     {
       "display": "gtavicecityfullteklinkindir[.]blogspot[.]com",
       "indicator": "gtavicecityfullteklinkindir.blogspot.com",
@@ -41,15 +50,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a26cd3-e4d9-7018-9c82-391e02e76a18/"
-    },
-    {
-      "display": "gta6hype[.]com",
-      "indicator": "gta6hype.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-12T22:06:02.958Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26c4a-940f-7081-b14e-165055cee0ec/"
     },
     {
       "display": "play-gta6[.]top",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-12T18:59:27Z",
-      "error": "HTTP 502; HTTP 502"
+      "error": "This operation was aborted; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
       "count": 39,
-      "fetchedAt": "2026-12-13T13:08:44Z"
+      "fetchedAt": "2026-12-14T01:25:36Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-13T13:08:44Z"
+      "fetchedAt": "2026-12-14T01:25:36Z"
     }
   }
 }
