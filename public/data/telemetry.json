@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-14T08:08:41Z",
+  "updatedAt": "2026-12-14T13:48:24Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 23,
-  "lookalikeDomains30d": 41,
+  "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 11,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6moneycalculator[.]com",
+      "indicator": "gta6moneycalculator.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-14T09:05:36.165Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a273cc-c9f7-751d-9af8-0db5d414a4d4/"
+    },
     {
       "display": "gta6pc[.]xin",
       "indicator": "gta6pc.xin",
@@ -41,15 +50,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a272c6-1901-77c0-8d8e-c16681e176a6/"
-    },
-    {
-      "display": "gtavicecityfullteklinkindir[.]blogspot[.]com",
-      "indicator": "gtavicecityfullteklinkindir.blogspot.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-13T12:35:03.740Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26f65-e2e4-707f-83d0-6538384dfae5/"
     },
     {
       "display": "play-gta6[.]top",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-14T08:08:41Z"
+      "fetchedAt": "2026-12-14T13:48:24Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 41,
-      "fetchedAt": "2026-12-14T08:08:41Z"
+      "count": 42,
+      "fetchedAt": "2026-12-14T13:48:24Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-14T08:08:41Z"
+      "fetchedAt": "2026-12-14T13:48:24Z"
     }
   }
 }
