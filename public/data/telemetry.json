@@ -1,19 +1,46 @@
 {
-  "updatedAt": "2026-12-14T01:25:36Z",
+  "updatedAt": "2026-12-14T08:08:41Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 22,
-  "lookalikeDomains30d": 39,
+  "lookalikeDomains7d": 23,
+  "lookalikeDomains30d": 41,
   "urlscanSuspicious30d": 11,
   "activePhishingMatches": 0,
   "recentSightings": [
     {
+      "display": "gta6pc[.]xin",
+      "indicator": "gta6pc.xin",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-14T07:29:53.296Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a27375-2204-7759-a86c-ae61a26acff4/"
+    },
+    {
+      "display": "gta6profitcalc[.]com",
+      "indicator": "gta6profitcalc.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-14T05:20:07.883Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a272fe-5b76-7529-b001-6b62dd6e9fbf/"
+    },
+    {
+      "display": "gtavi[.]delivery",
+      "indicator": "gtavi.delivery",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-14T04:58:29.175Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a272ea-896d-715a-a067-61b140b77c42/"
+    },
+    {
       "display": "gta6-life[.]ru",
       "indicator": "gta6-life.ru",
       "source": "urlscan.io",
-      "firstSeen": "2026-12-13T22:17:21.669Z",
+      "firstSeen": "2026-12-14T04:19:06.244Z",
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a2717a-e8eb-71a9-84a1-8c1138e48b72/"
+      "referenceUrl": "https://urlscan.io/result/01a272c6-1901-77c0-8d8e-c16681e176a6/"
     },
     {
       "display": "gtavicecityfullteklinkindir[.]blogspot[.]com",
@@ -23,33 +50,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a26f65-e2e4-707f-83d0-6538384dfae5/"
-    },
-    {
-      "display": "gtaviguide[.]online",
-      "indicator": "gtaviguide.online",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-13T10:28:20.835Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26ef2-3014-779c-a6cb-8dc248cccae3/"
-    },
-    {
-      "display": "gta6[.]delivery",
-      "indicator": "gta6.delivery",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-13T06:14:47.500Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26e0a-09e1-7248-b26a-9406d5e86171/"
-    },
-    {
-      "display": "gta6total[.]com",
-      "indicator": "gta6total.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-13T00:36:02.821Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a26cd3-e4d9-7018-9c82-391e02e76a18/"
     },
     {
       "display": "play-gta6[.]top",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-12T18:59:27Z",
-      "error": "This operation was aborted; HTTP 502"
+      "fetchedAt": "2026-12-14T08:08:41Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 39,
-      "fetchedAt": "2026-12-14T01:25:36Z"
+      "count": 41,
+      "fetchedAt": "2026-12-14T08:08:41Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-14T01:25:36Z"
+      "fetchedAt": "2026-12-14T08:08:41Z"
     }
   }
 }
