@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-16T01:01:49Z",
+  "updatedAt": "2026-12-16T06:48:19Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 17,
-  "lookalikeDomains30d": 42,
+  "lookalikeDomains7d": 16,
+  "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 10,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-discord[.]fr",
+      "indicator": "gta6-discord.fr",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-16T05:38:59.810Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a27d5c-554e-747a-a6e5-803f025d4e1e/"
+    },
+    {
+      "display": "game-gtavi[.]icu",
+      "indicator": "game-gtavi.icu",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-16T02:57:18.362Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a27cc8-238a-77b9-bcd5-e77ccfba240b/"
+    },
     {
       "display": "gta6map[.]io",
       "indicator": "gta6map.io",
@@ -50,24 +68,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a277ed-45ed-728f-a929-febe1e4267f0/"
-    },
-    {
-      "display": "game-gtavi[.]icu",
-      "indicator": "game-gtavi.icu",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-15T02:56:24.694Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a277a1-0efb-758a-8170-4b4a30f6a122/"
-    },
-    {
-      "display": "gtavihdrsettings[.]xyz",
-      "indicator": "gtavihdrsettings.xyz",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-14T23:12:07.226Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a276d3-ba9b-74bb-a6ee-230425acde5a/"
     },
     {
       "display": "play-gta6[.]top",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-15T07:45:56Z",
-      "error": "HTTP 502; HTTP 502"
+      "error": "HTTP 404; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2026-12-16T01:01:49Z"
+      "count": 40,
+      "fetchedAt": "2026-12-16T06:48:19Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-16T01:01:49Z"
+      "fetchedAt": "2026-12-16T06:48:19Z"
     }
   }
 }
