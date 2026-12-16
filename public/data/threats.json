@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteDomain": "portscamwatch.com",
-    "lastVerifiedUtc": "2026-12-07T19:02:17Z",
+    "lastVerifiedUtc": "2026-12-16T01:01:49Z",
     "officialPcReleaseStatus": "UNRELEASED_CONSOLE_ONLY",
     "officialPlatforms": [
       "PlayStation 5",
@@ -601,6 +601,50 @@
       "vendorName": "BleepingComputer",
       "advisoryDate": "2026-12-07",
       "advisoryUrl": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/"
+    },
+    {
+      "id": "bitdefender-fake-gta-vi-pc-port-repository-distributes-backdoor-",
+      "title": "Fake GTA VI PC Port Repository Distributes Backdoor",
+      "severity": "CRITICAL",
+      "malwareFamily": "Backdoor",
+      "lureType": "Fake PC Demo",
+      "displayIndicators": [
+        "gitapp[.]shop",
+        "gta6port.zip",
+        "3BC2779E62E311BF5E8962085866AF14FCE62D3D432D3A7DAD345AB3D81A3E2D",
+        "libcurl.dll",
+        "53ECF7B97638A7AEBC43A22A549487FCEE299BFB6033564DD6A0330AA5EC64D0",
+        "DA50A120C820A10C231E7822E625B7ACE26E98B0D0299A62208F8C18E2533939",
+        "moooooooooooops[.]cv",
+        "intelij[.]cv",
+        "msicenterservice[.]com",
+        "mops[.]to"
+      ],
+      "indicators": [
+        "gitapp.shop",
+        "gta6port.zip",
+        "3bc2779e62e311bf5e8962085866af14fce62d3d432d3a7dad345ab3d81a3e2d",
+        "libcurl.dll",
+        "53ecf7b97638a7aebc43a22a549487fcee299bfb6033564dd6a0330aa5ec64d0",
+        "da50a120c820a10c231e7822e625b7ace26e98b0d0299a62208f8c18e2533939",
+        "moooooooooooops.cv",
+        "intelij.cv",
+        "msicenterservice.com",
+        "mops.to"
+      ],
+      "targetedData": [
+        "email credentials",
+        "gaming accounts",
+        "banking credentials",
+        "crypto accounts"
+      ],
+      "hostArtifacts": [
+        "C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe"
+      ],
+      "summary": "Attackers are distributing a password-protected ZIP archive via a fake GitHub research repository for an unofficial GTA VI PC port. The archive contains a DLL side-loading mechanism that deploys a backdoor utilizing scheduled tasks for persistence and communicating with multiple command-and-control servers.",
+      "vendorName": "Bitdefender",
+      "advisoryDate": "2026-12-15",
+      "advisoryUrl": "https://www.bitdefender.com/en-us/blog/hotforsecurity/gta-vi-pc-port-github-malware"
     }
   ]
 }
