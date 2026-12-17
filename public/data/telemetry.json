@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-17T12:42:47Z",
+  "updatedAt": "2026-12-17T18:37:00Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 16,
-  "lookalikeDomains30d": 45,
+  "lookalikeDomains7d": 17,
+  "lookalikeDomains30d": 44,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gtavi-mods[.]net",
+      "indicator": "gtavi-mods.net",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-17T17:07:00.622Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a284f8-91ce-76db-a568-f3834e1a445e/"
+    },
+    {
+      "display": "gta6-completion-tracker[.]pages[.]dev",
+      "indicator": "gta6-completion-tracker.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-17T15:51:21.592Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a284b3-4a51-743e-ae7a-ae0f4ad8aff5/"
+    },
     {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
@@ -41,24 +59,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a28249-c840-722a-946c-dbe76861950a/"
-    },
-    {
-      "display": "gta6exclusiveclips[.]info",
-      "indicator": "gta6exclusiveclips.info",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-16T21:11:11.817Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a280b1-c716-7201-8f15-a2a31bda0aad/"
-    },
-    {
-      "display": "gta6monitor[.]observer",
-      "indicator": "gta6monitor.observer",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-16T21:11:08.077Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a280b1-b9f6-757c-9fb9-c5db06cf80ee/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-17T12:42:47Z"
+      "fetchedAt": "2026-12-17T18:37:00Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 45,
-      "fetchedAt": "2026-12-17T12:42:47Z"
+      "count": 44,
+      "fetchedAt": "2026-12-17T18:37:00Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-17T12:42:47Z"
+      "fetchedAt": "2026-12-17T18:37:00Z"
     }
   }
 }
