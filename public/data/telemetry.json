@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-17T00:49:08Z",
+  "updatedAt": "2026-12-17T06:49:05Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 16,
-  "lookalikeDomains30d": 46,
+  "lookalikeDomains30d": 45,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-money-map[.]pages[.]dev",
+      "indicator": "gta6-money-map.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-17T04:36:51.548Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a28249-c840-722a-946c-dbe76861950a/"
+    },
     {
       "display": "gta6exclusiveclips[.]info",
       "indicator": "gta6exclusiveclips.info",
@@ -50,15 +59,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a28048-b2f3-70d8-b81d-f045eace4c85/"
-    },
-    {
-      "display": "gta6wiki[.]eu",
-      "indicator": "gta6wiki.eu",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-16T11:35:44.822Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a27ea2-c77e-7679-be44-e23dc6208a36/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-17T00:49:08Z"
+      "fetchedAt": "2026-12-17T06:49:05Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 46,
-      "fetchedAt": "2026-12-17T00:49:08Z"
+      "count": 45,
+      "fetchedAt": "2026-12-17T06:49:05Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-17T00:49:08Z"
+      "fetchedAt": "2026-12-17T06:49:05Z"
     }
   }
 }
