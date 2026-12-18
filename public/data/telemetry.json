@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T12:43:19Z",
+  "updatedAt": "2026-12-18T18:38:59Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 15,
+  "lookalikeDomains7d": 10,
   "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 1,
@@ -10,9 +10,18 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-18T12:43:19.180Z",
+      "firstSeen": "2026-12-18T18:38:59.482Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gta6rumour[.]com",
+      "indicator": "gta6rumour.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-18T17:31:54.677Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a28a35-ab61-70e8-a859-7598cd54466d/"
     },
     {
       "display": "gta6smash[.]com",
@@ -58,15 +67,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a284b3-4a51-743e-ae7a-ae0f4ad8aff5/"
-    },
-    {
-      "display": "gta6-mods[.]fr",
-      "indicator": "gta6-mods.fr",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-17T12:21:29.465Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a283f3-0ed6-747f-b24b-ae97689a179c/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -152,19 +152,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-18T12:43:19Z"
+      "fetchedAt": "2026-12-18T12:43:19Z",
+      "error": "This operation was aborted; HTTP 404"
     },
     "urlscan": {
       "status": "ok",
       "count": 42,
-      "fetchedAt": "2026-12-18T12:43:19Z"
+      "fetchedAt": "2026-12-18T18:38:59Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-18T12:43:19Z"
+      "fetchedAt": "2026-12-18T18:38:59Z"
     }
   }
 }
