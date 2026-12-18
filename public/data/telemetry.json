@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T06:48:18Z",
+  "updatedAt": "2026-12-18T12:43:19Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 16,
+  "lookalikeDomains7d": 15,
   "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 1,
@@ -10,9 +10,18 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-18T06:48:18.818Z",
+      "firstSeen": "2026-12-18T12:43:19.180Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gta6smash[.]com",
+      "indicator": "gta6smash.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-18T07:05:54.874Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a287f8-9da6-77e8-a755-407dc601a5b1/"
     },
     {
       "display": "gta66[.]ru",
@@ -58,15 +67,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a283f3-0ed6-747f-b24b-ae97689a179c/"
-    },
-    {
-      "display": "gta6pc[.]buzz",
-      "indicator": "gta6pc.buzz",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-17T10:05:53.541Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28377-0774-750f-bd99-dbe97a6fb9c7/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -154,17 +154,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-18T06:48:18Z"
+      "fetchedAt": "2026-12-18T12:43:19Z"
     },
     "urlscan": {
       "status": "ok",
       "count": 42,
-      "fetchedAt": "2026-12-18T06:48:18Z"
+      "fetchedAt": "2026-12-18T12:43:19Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-18T06:48:18Z"
+      "fetchedAt": "2026-12-18T12:43:19Z"
     }
   }
 }
