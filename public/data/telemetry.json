@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T18:38:59Z",
+  "updatedAt": "2026-12-19T00:46:24Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 10,
-  "lookalikeDomains30d": 42,
+  "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 1,
   "recentSightings": [
@@ -10,9 +10,18 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-18T18:38:59.482Z",
+      "firstSeen": "2026-12-19T00:46:24.399Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gtavi[.]best",
+      "indicator": "gtavi.best",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-19T00:01:27.015Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a28b9a-5f9a-7576-9a8b-8ef5fa6922b2/"
     },
     {
       "display": "gta6rumour[.]com",
@@ -58,15 +67,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a284f8-91ce-76db-a568-f3834e1a445e/"
-    },
-    {
-      "display": "gta6-completion-tracker[.]pages[.]dev",
-      "indicator": "gta6-completion-tracker.pages.dev",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-17T15:51:21.592Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a284b3-4a51-743e-ae7a-ae0f4ad8aff5/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -155,17 +155,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-18T12:43:19Z",
-      "error": "This operation was aborted; HTTP 404"
+      "error": "HTTP 502; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2026-12-18T18:38:59Z"
+      "count": 40,
+      "fetchedAt": "2026-12-19T00:46:24Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-18T18:38:59Z"
+      "fetchedAt": "2026-12-19T00:46:24Z"
     }
   }
 }
