@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19T06:41:40Z",
+  "updatedAt": "2026-12-19T12:38:32Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 11,
-  "lookalikeDomains30d": 44,
+  "lookalikeDomains7d": 10,
+  "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 9,
   "activePhishingMatches": 1,
   "recentSightings": [
@@ -10,9 +10,27 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-19T06:41:40.417Z",
+      "firstSeen": "2026-12-19T12:38:32.809Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gtavi[.]delivery",
+      "indicator": "gtavi.delivery",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-19T08:32:37.648Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a28d6e-6594-7039-b0cb-830109a71dd7/"
+    },
+    {
+      "display": "gta6pc[.]app",
+      "indicator": "gta6pc.app",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-19T08:07:51.823Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a28d57-4897-7756-ba3d-9baa5a3b11d6/"
     },
     {
       "display": "gtaviheistsboosting[.]com",
@@ -58,15 +76,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a28bda-cf69-74bb-b824-aa3b30746c14/"
-    },
-    {
-      "display": "gtavi[.]best",
-      "indicator": "gtavi.best",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-19T00:01:27.015Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28b9a-5f9a-7576-9a8b-8ef5fa6922b2/"
     },
     {
       "display": "game-gtavi[.]icu",
@@ -139,33 +148,23 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a263a4-0108-7043-bdc0-79bcdb8d64fc/"
-    },
-    {
-      "display": "gta6cloudplay[.]com",
-      "indicator": "gta6cloudplay.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-11T01:20:51.350Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a262b0-118a-73d7-8bb0-ea3e2dcbd955/"
     }
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-18T12:43:19Z",
-      "error": "This operation was aborted; This operation was aborted"
+      "fetchedAt": "2026-12-19T12:38:32Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 44,
-      "fetchedAt": "2026-12-19T06:41:40Z"
+      "count": 42,
+      "fetchedAt": "2026-12-19T12:38:32Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-19T06:41:40Z"
+      "fetchedAt": "2026-12-19T12:38:32Z"
     }
   }
 }
