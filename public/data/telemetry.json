@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-20T12:40:52Z",
+  "updatedAt": "2026-12-20T18:42:22Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 10,
-  "lookalikeDomains30d": 37,
+  "lookalikeDomains30d": 38,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 1,
   "recentSightings": [
@@ -10,9 +10,27 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-20T12:40:52.783Z",
+      "firstSeen": "2026-12-20T18:42:22.802Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gta6sec[.]com",
+      "indicator": "gta6sec.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-20T18:29:57.057Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a294b7-9d9e-714a-9373-2f30593d51a8/"
+    },
+    {
+      "display": "gta6-guide-and-companion[.]blogspot[.]com",
+      "indicator": "gta6-guide-and-companion.blogspot.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-20T13:41:18.389Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a293af-5665-741c-9a08-d3b6a52f40ec/"
     },
     {
       "display": "gta6-mods[.]pages[.]dev",
@@ -78,15 +96,6 @@
       "referenceUrl": "https://urlscan.io/result/01a28ed6-85e3-719f-b9ff-3fd5aadeaaa2/"
     },
     {
-      "display": "gtavi[.]delivery",
-      "indicator": "gtavi.delivery",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-19T08:32:37.648Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28d6e-6594-7039-b0cb-830109a71dd7/"
-    },
-    {
       "display": "gta6pc[.]app",
       "indicator": "gta6pc.app",
       "source": "urlscan.io",
@@ -94,15 +103,6 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a28d57-4897-7756-ba3d-9baa5a3b11d6/"
-    },
-    {
-      "display": "gtaviheistsboosting[.]com",
-      "indicator": "gtaviheistsboosting.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-19T04:59:13.815Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28cab-04e9-7339-99fe-c62d155b45da/"
     },
     {
       "display": "gta6-life[.]ru",
@@ -152,20 +152,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-19T12:38:32Z",
-      "error": "HTTP 502; HTTP 502"
+      "fetchedAt": "2026-12-20T18:42:22Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 37,
-      "fetchedAt": "2026-12-20T12:40:52Z"
+      "count": 38,
+      "fetchedAt": "2026-12-20T18:42:22Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-20T12:40:52Z"
+      "fetchedAt": "2026-12-20T18:42:22Z"
     }
   }
 }
