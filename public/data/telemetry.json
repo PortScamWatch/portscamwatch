@@ -1,18 +1,27 @@
 {
-  "updatedAt": "2026-12-19T18:30:55Z",
+  "updatedAt": "2026-12-20T00:40:13Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 12,
-  "lookalikeDomains30d": 41,
-  "urlscanSuspicious30d": 7,
+  "lookalikeDomains7d": 11,
+  "lookalikeDomains30d": 38,
+  "urlscanSuspicious30d": 8,
   "activePhishingMatches": 1,
   "recentSightings": [
     {
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-19T18:30:55.759Z",
+      "firstSeen": "2026-12-20T00:40:13.979Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gta6download[.]club",
+      "indicator": "gta6download.club",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-19T22:50:58.601Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a29080-330a-772c-8573-8858579a1ccf/"
     },
     {
       "display": "gta6kr[.]com",
@@ -96,15 +105,6 @@
       "referenceUrl": "https://urlscan.io/result/01a28c0c-6e1c-72be-8b07-8819c3c9b1f5/"
     },
     {
-      "display": "gta6clan[.]de",
-      "indicator": "gta6clan.de",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-19T01:42:31.784Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28bf6-90f0-705b-964f-f288f57810b4/"
-    },
-    {
       "display": "gta6-life[.]ru",
       "indicator": "gta6-life.ru",
       "source": "urlscan.io",
@@ -159,13 +159,13 @@
     },
     "urlscan": {
       "status": "ok",
-      "count": 41,
-      "fetchedAt": "2026-12-19T18:30:55Z"
+      "count": 38,
+      "fetchedAt": "2026-12-20T00:40:13Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-19T18:30:55Z"
+      "fetchedAt": "2026-12-20T00:40:13Z"
     }
   }
 }
