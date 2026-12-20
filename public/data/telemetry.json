@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-20T06:43:50Z",
+  "updatedAt": "2026-12-20T12:40:52Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 11,
+  "lookalikeDomains7d": 10,
   "lookalikeDomains30d": 37,
   "urlscanSuspicious30d": 8,
   "activePhishingMatches": 1,
@@ -10,9 +10,18 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-20T06:43:50.395Z",
+      "firstSeen": "2026-12-20T12:40:52.783Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
+    },
+    {
+      "display": "gta6-mods[.]pages[.]dev",
+      "indicator": "gta6-mods.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-20T09:50:24.067Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a292db-ec0f-709a-9782-f7cbb3135321/"
     },
     {
       "display": "gta6download[.]club",
@@ -96,15 +105,6 @@
       "referenceUrl": "https://urlscan.io/result/01a28cab-04e9-7339-99fe-c62d155b45da/"
     },
     {
-      "display": "gta6pc[.]ink",
-      "indicator": "gta6pc.ink",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-19T02:06:00.997Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a28c0c-6e1c-72be-8b07-8819c3c9b1f5/"
-    },
-    {
       "display": "gta6-life[.]ru",
       "indicator": "gta6-life.ru",
       "source": "urlscan.io",
@@ -155,17 +155,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-19T12:38:32Z",
-      "error": "HTTP 502; This operation was aborted"
+      "error": "HTTP 502; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
       "count": 37,
-      "fetchedAt": "2026-12-20T06:43:50Z"
+      "fetchedAt": "2026-12-20T12:40:52Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-20T06:43:50Z"
+      "fetchedAt": "2026-12-20T12:40:52Z"
     }
   }
 }
