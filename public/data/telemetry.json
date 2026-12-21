@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:50:44Z",
+  "updatedAt": "2026-12-21T18:41:13Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 11,
   "lookalikeDomains30d": 36,
@@ -10,7 +10,7 @@
       "display": "gta6-play[.]ru",
       "indicator": "gta6-play.ru",
       "source": "phishing-db",
-      "firstSeen": "2026-12-21T12:50:44.528Z",
+      "firstSeen": "2026-12-21T18:41:13.759Z",
       "riskTag": "Active Phishing Feed",
       "isSuspicious": true
     },
@@ -158,14 +158,15 @@
       "error": "This operation was aborted; HTTP 502"
     },
     "urlscan": {
-      "status": "ok",
+      "status": "cached",
       "count": 36,
-      "fetchedAt": "2026-12-21T12:50:44Z"
+      "fetchedAt": "2026-12-21T12:50:44Z",
+      "error": "This operation was aborted"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 1,
-      "fetchedAt": "2026-12-21T12:50:44Z"
+      "fetchedAt": "2026-12-21T18:41:13Z"
     }
   }
 }
