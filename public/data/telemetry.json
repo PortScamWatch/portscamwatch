@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-22T18:42:25Z",
+  "updatedAt": "2026-12-23T00:48:52Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 14,
-  "lookalikeDomains30d": 36,
+  "lookalikeDomains7d": 13,
+  "lookalikeDomains30d": 35,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6portradar[.]app",
+      "indicator": "gta6portradar.app",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-23T00:44:56.241Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a05b-a0a6-7196-a99d-8303a362cc84/"
+    },
+    {
+      "display": "gta6-universe[.]com",
+      "indicator": "gta6-universe.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-22T20:35:29.790Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a29f77-3684-76bf-970c-2cae09b81a7e/"
+    },
     {
       "display": "gta66[.]ru",
       "indicator": "gta66.ru",
@@ -79,24 +97,6 @@
       "referenceUrl": "https://urlscan.io/result/01a29c08-d16b-708b-b3ec-2c0a4cd9ed5b/"
     },
     {
-      "display": "gta6mainweb[.]com",
-      "indicator": "gta6mainweb.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-22T04:15:12.034Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a29bf5-6b35-7188-96ff-475d46ecd7ba/"
-    },
-    {
-      "display": "gta6mobile[.]pages[.]dev",
-      "indicator": "gta6mobile.pages.dev",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-22T00:34:32.150Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a29b2b-bf9f-776e-a39e-6ad8200c952a/"
-    },
-    {
       "display": "gtavi[.]to",
       "indicator": "gtavi.to",
       "source": "urlscan.io",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-22T12:49:00Z",
-      "error": "HTTP 404; HTTP 404"
+      "fetchedAt": "2026-12-23T00:48:52Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 36,
-      "fetchedAt": "2026-12-22T18:42:25Z"
+      "count": 35,
+      "fetchedAt": "2026-12-23T00:48:52Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-22T18:42:25Z"
+      "fetchedAt": "2026-12-23T00:48:52Z"
     }
   }
 }
