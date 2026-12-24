@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-24T00:47:50Z",
+  "updatedAt": "2026-12-24T06:54:30Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 17,
-  "lookalikeDomains30d": 37,
-  "urlscanSuspicious30d": 4,
+  "lookalikeDomains7d": 16,
+  "lookalikeDomains30d": 35,
+  "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-mods[.]fr",
+      "indicator": "gta6-mods.fr",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T04:32:14.096Z",
+      "riskTag": "High-Risk Lure Path",
+      "isSuspicious": true,
+      "referenceUrl": "https://urlscan.io/result/01a2a651-f8a3-7017-8948-2e6fd872784b/"
+    },
+    {
+      "display": "gta6bestmoneyglitch[.]com",
+      "indicator": "gta6bestmoneyglitch.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T01:21:41.269Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a5a3-3e1b-71d4-adbf-c6f2d701c36d/"
+    },
     {
       "display": "gta6thapk[.]com",
       "indicator": "gta6thapk.com",
@@ -88,24 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2a0c7-ed81-748a-a39b-2bf4be4784b9/"
     },
     {
-      "display": "gta6bonuses[.]com",
-      "indicator": "gta6bonuses.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T02:03:12.510Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a0a3-3649-7489-9571-fe3678b274f2/"
-    },
-    {
-      "display": "gta6portradar[.]app",
-      "indicator": "gta6portradar.app",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T00:44:56.241Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a05b-a0a6-7196-a99d-8303a362cc84/"
-    },
-    {
       "display": "gtavi[.]to",
       "indicator": "gtavi.to",
       "source": "urlscan.io",
@@ -144,19 +144,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-24T00:47:50Z"
+      "fetchedAt": "2026-12-24T00:47:50Z",
+      "error": "This operation was aborted; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 37,
-      "fetchedAt": "2026-12-24T00:47:50Z"
+      "count": 35,
+      "fetchedAt": "2026-12-24T06:54:30Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-24T00:47:50Z"
+      "fetchedAt": "2026-12-24T06:54:30Z"
     }
   }
 }
