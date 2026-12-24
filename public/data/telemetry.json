@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-24T06:54:30Z",
+  "updatedAt": "2026-12-24T12:48:27Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 16,
-  "lookalikeDomains30d": 35,
+  "lookalikeDomains7d": 15,
+  "lookalikeDomains30d": 34,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gtavipoliceroleplay[.]com",
+      "indicator": "gtavipoliceroleplay.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T09:58:40.811Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a77c-e474-7682-8a4f-fbca08008a07/"
+    },
     {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
@@ -97,15 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2a19b-50d4-719a-b6a8-f22333f1d880/"
     },
     {
-      "display": "gta6universe-site[.]pages[.]dev",
-      "indicator": "gta6universe-site.pages.dev",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T02:43:13.706Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a0c7-ed81-748a-a39b-2bf4be4784b9/"
-    },
-    {
       "display": "gtavi[.]to",
       "indicator": "gtavi.to",
       "source": "urlscan.io",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-24T00:47:50Z",
-      "error": "This operation was aborted; HTTP 502"
+      "error": "HTTP 502; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 35,
-      "fetchedAt": "2026-12-24T06:54:30Z"
+      "count": 34,
+      "fetchedAt": "2026-12-24T12:48:27Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-24T06:54:30Z"
+      "fetchedAt": "2026-12-24T12:48:27Z"
     }
   }
 }
