@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-23T18:43:03Z",
+  "updatedAt": "2026-12-24T00:47:50Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 17,
-  "lookalikeDomains30d": 38,
-  "urlscanSuspicious30d": 5,
+  "lookalikeDomains30d": 37,
+  "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6thapk[.]com",
+      "indicator": "gta6thapk.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T00:29:21.108Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a573-b436-75c8-9220-c0600925f317/"
+    },
+    {
+      "display": "gta6xnatuurkunde[.]nl",
+      "indicator": "gta6xnatuurkunde.nl",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-23T20:43:20.208Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a4a4-ac10-715f-bc6c-f5d95c7ba878/"
+    },
     {
       "display": "gtavihdrsettings[.]xyz",
       "indicator": "gtavihdrsettings.xyz",
@@ -88,15 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2a05b-a0a6-7196-a99d-8303a362cc84/"
     },
     {
-      "display": "gta6-universe[.]com",
-      "indicator": "gta6-universe.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-22T20:35:29.790Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a29f77-3684-76bf-970c-2cae09b81a7e/"
-    },
-    {
       "display": "gtavi[.]to",
       "indicator": "gtavi.to",
       "source": "urlscan.io",
@@ -131,33 +140,23 @@
       "riskTag": "High-Risk Lure Path",
       "isSuspicious": true,
       "referenceUrl": "https://urlscan.io/result/01a28d57-4897-7756-ba3d-9baa5a3b11d6/"
-    },
-    {
-      "display": "gta6-life[.]ru",
-      "indicator": "gta6-life.ru",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-15T04:20:02.034Z",
-      "riskTag": "High-Risk Lure Path",
-      "isSuspicious": true,
-      "referenceUrl": "https://urlscan.io/result/01a277ed-45ed-728f-a929-febe1e4267f0/"
     }
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-23T12:49:21Z",
-      "error": "HTTP 404; HTTP 502"
+      "fetchedAt": "2026-12-24T00:47:50Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 38,
-      "fetchedAt": "2026-12-23T18:43:03Z"
+      "count": 37,
+      "fetchedAt": "2026-12-24T00:47:50Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-23T18:43:03Z"
+      "fetchedAt": "2026-12-24T00:47:50Z"
     }
   }
 }
