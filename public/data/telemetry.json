@@ -1,11 +1,38 @@
 {
-  "updatedAt": "2026-12-25T12:44:06Z",
+  "updatedAt": "2026-12-25T18:39:43Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 14,
-  "lookalikeDomains30d": 34,
+  "lookalikeDomains7d": 16,
+  "lookalikeDomains30d": 37,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6tipsntricks[.]com",
+      "indicator": "gta6tipsntricks.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-25T17:03:45.542Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2ae28-7ab8-7616-a070-a55113fa3586/"
+    },
+    {
+      "display": "gta6updates[.]com",
+      "indicator": "gta6updates.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-25T13:46:59.115Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2ad74-4fb2-74d2-9953-57017b00057f/"
+    },
+    {
+      "display": "gta6apk3[.]com",
+      "indicator": "gta6apk3.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-25T13:06:37.510Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2ad4e-fc33-73a9-a44b-8e4a4ace8823/"
+    },
     {
       "display": "gta6onrh[.]xyz",
       "indicator": "gta6onrh.xyz",
@@ -79,33 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2a651-f8a3-7017-8948-2e6fd872784b/"
     },
     {
-      "display": "gta6bestmoneyglitch[.]com",
-      "indicator": "gta6bestmoneyglitch.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-24T01:21:41.269Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a5a3-3e1b-71d4-adbf-c6f2d701c36d/"
-    },
-    {
-      "display": "gta6thapk[.]com",
-      "indicator": "gta6thapk.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-24T00:29:21.108Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a573-b436-75c8-9220-c0600925f317/"
-    },
-    {
-      "display": "gta6xnatuurkunde[.]nl",
-      "indicator": "gta6xnatuurkunde.nl",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T20:43:20.208Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a4a4-ac10-715f-bc6c-f5d95c7ba878/"
-    },
-    {
       "display": "gtavi[.]to",
       "indicator": "gtavi.to",
       "source": "urlscan.io",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-24T00:47:50Z",
-      "error": "HTTP 502; HTTP 502"
+      "fetchedAt": "2026-12-25T18:39:43Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 34,
-      "fetchedAt": "2026-12-25T12:44:06Z"
+      "count": 37,
+      "fetchedAt": "2026-12-25T18:39:43Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-25T12:44:06Z"
+      "fetchedAt": "2026-12-25T18:39:43Z"
     }
   }
 }
