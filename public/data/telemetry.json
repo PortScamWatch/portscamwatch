@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-24T18:39:03Z",
+  "updatedAt": "2026-12-25T00:48:04Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 15,
-  "lookalikeDomains30d": 34,
+  "lookalikeDomains7d": 13,
+  "lookalikeDomains30d": 33,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-games[.]wiki",
+      "indicator": "gta6-games.wiki",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T21:31:21.783Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a9f7-23cd-72ce-acba-9be101330285/"
+    },
+    {
+      "display": "gtavihdrsettings[.]xyz",
+      "indicator": "gtavihdrsettings.xyz",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-24T20:35:55.192Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2a9c4-60dc-72da-ac91-ad4442a3e2a9/"
+    },
     {
       "display": "gta6alert[.]com",
       "indicator": "gta6alert.com",
@@ -70,15 +88,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2a4a4-ac10-715f-bc6c-f5d95c7ba878/"
     },
     {
-      "display": "gtavihdrsettings[.]xyz",
-      "indicator": "gtavihdrsettings.xyz",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T15:41:12.359Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a390-0782-750f-8e1a-027f5125d3b4/"
-    },
-    {
       "display": "gta6emu[.]fyi",
       "indicator": "gta6emu.fyi",
       "source": "urlscan.io",
@@ -95,15 +104,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a2a307-9078-761b-b3ce-22d53b99e410/"
-    },
-    {
-      "display": "gta6playertracker[.]com",
-      "indicator": "gta6playertracker.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-23T09:35:30.319Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2a241-06b8-751e-82c5-271991e5f594/"
     },
     {
       "display": "gtavi[.]to",
@@ -151,13 +151,13 @@
     },
     "urlscan": {
       "status": "ok",
-      "count": 34,
-      "fetchedAt": "2026-12-24T18:39:03Z"
+      "count": 33,
+      "fetchedAt": "2026-12-25T00:48:04Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-24T18:39:03Z"
+      "fetchedAt": "2026-12-25T00:48:04Z"
     }
   }
 }
