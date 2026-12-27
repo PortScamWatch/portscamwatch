@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-27T12:52:24Z",
+  "updatedAt": "2026-12-27T21:58:49Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 16,
-  "lookalikeDomains30d": 42,
+  "lookalikeDomains30d": 41,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6[.]house",
+      "indicator": "gta6.house",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-27T18:35:42.883Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2b8c9-52c1-7335-8c8e-e6f4be05ddfb/"
+    },
+    {
+      "display": "gtavifrance[.]com",
+      "indicator": "gtavifrance.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-27T14:35:41.112Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2b7ed-9ca8-76f3-8fd2-2e738e9cefa3/"
+    },
     {
       "display": "gta6tracking[.]com",
       "indicator": "gta6tracking.com",
@@ -79,24 +97,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2aecb-8966-768e-b4cb-03be1cc6ffc2/"
     },
     {
-      "display": "gta6tipsntricks[.]com",
-      "indicator": "gta6tipsntricks.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-25T17:03:45.542Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2ae28-7ab8-7616-a070-a55113fa3586/"
-    },
-    {
-      "display": "gta6updates[.]com",
-      "indicator": "gta6updates.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-25T13:46:59.115Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2ad74-4fb2-74d2-9953-57017b00057f/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-27T04:57:38Z",
-      "error": "This operation was aborted; This operation was aborted"
+      "fetchedAt": "2026-12-27T21:58:49Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2026-12-27T12:52:24Z"
+      "count": 41,
+      "fetchedAt": "2026-12-27T21:58:49Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-27T12:52:24Z"
+      "fetchedAt": "2026-12-27T21:58:49Z"
     }
   }
 }
