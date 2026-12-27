@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-27T04:57:38Z",
+  "updatedAt": "2026-12-27T12:52:24Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 15,
-  "lookalikeDomains30d": 40,
+  "lookalikeDomains7d": 16,
+  "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 5,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6tracking[.]com",
+      "indicator": "gta6tracking.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-27T10:04:29.533Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2b6f5-39fe-742f-b046-651df10de6b8/"
+    },
+    {
+      "display": "gta6-safe-codes[.]pages[.]dev",
+      "indicator": "gta6-safe-codes.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-27T09:09:19.651Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2b6c2-d709-776f-ad83-db0e8794e45e/"
+    },
     {
       "display": "gta6contador[.]top",
       "indicator": "gta6contador.top",
@@ -79,24 +97,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2ad74-4fb2-74d2-9953-57017b00057f/"
     },
     {
-      "display": "gta6apk3[.]com",
-      "indicator": "gta6apk3.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-25T13:06:37.510Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2ad4e-fc33-73a9-a44b-8e4a4ace8823/"
-    },
-    {
-      "display": "gta6onrh[.]xyz",
-      "indicator": "gta6onrh.xyz",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-25T11:11:59.774Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2ace6-6910-71fb-b985-48175dba4bb4/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -144,19 +144,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-27T04:57:38Z"
+      "fetchedAt": "2026-12-27T04:57:38Z",
+      "error": "This operation was aborted; This operation was aborted"
     },
     "urlscan": {
       "status": "ok",
-      "count": 40,
-      "fetchedAt": "2026-12-27T04:57:38Z"
+      "count": 42,
+      "fetchedAt": "2026-12-27T12:52:24Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-27T04:57:38Z"
+      "fetchedAt": "2026-12-27T12:52:24Z"
     }
   }
 }
