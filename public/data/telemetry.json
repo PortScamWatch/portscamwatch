@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2026-12-29T23:16:15Z",
+  "updatedAt": "2026-12-30T05:37:42Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 19,
+  "lookalikeDomains7d": 20,
   "lookalikeDomains30d": 39,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gtavi-vice[.]com",
+      "indicator": "gtavi-vice.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-29T23:37:05.882Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c429-6c79-7246-8283-5f89aa453f62/"
+    },
     {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
@@ -124,15 +133,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2bc93-62c0-73e9-985e-eb13fb750c8f/"
     },
     {
-      "display": "gta6unlockedguides[.]com",
-      "indicator": "gta6unlockedguides.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-28T10:39:32.013Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2bc3b-c9db-7791-90ef-28a5dbc4059a/"
-    },
-    {
       "display": "gtavi-mods[.]net",
       "indicator": "gtavi-mods.net",
       "source": "urlscan.io",
@@ -144,20 +144,19 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-29T14:44:49Z",
-      "error": "HTTP 502; HTTP 502"
+      "fetchedAt": "2026-12-30T05:37:42Z"
     },
     "urlscan": {
       "status": "ok",
       "count": 39,
-      "fetchedAt": "2026-12-29T23:16:15Z"
+      "fetchedAt": "2026-12-30T05:37:42Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-29T23:16:15Z"
+      "fetchedAt": "2026-12-30T05:37:42Z"
     }
   }
 }
