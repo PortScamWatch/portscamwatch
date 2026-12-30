@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2026-12-30T05:37:42Z",
+  "updatedAt": "2026-12-30T13:52:55Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 20,
-  "lookalikeDomains30d": 39,
+  "lookalikeDomains7d": 15,
+  "lookalikeDomains30d": 38,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6cyberleek[.]com",
+      "indicator": "gta6cyberleek.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-30T13:03:56.726Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c70c-63e8-736a-9090-b998abf46b8b/"
+    },
+    {
+      "display": "gta6wikia[.]app",
+      "indicator": "gta6wikia.app",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-30T07:49:40.945Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c5ec-d180-768b-af00-76fdf7425791/"
+    },
     {
       "display": "gtavi-vice[.]com",
       "indicator": "gtavi-vice.com",
@@ -115,24 +133,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2bf4a-c5b7-704c-9377-f91fb49f78ae/"
     },
     {
-      "display": "gta6updates[.]net",
-      "indicator": "gta6updates.net",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-28T18:53:01.444Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2bdff-46bc-77d1-8b51-f5bc2f2a9b2e/"
-    },
-    {
-      "display": "gta6pcport[.]wiki",
-      "indicator": "gta6pcport.wiki",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-28T12:15:18.224Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2bc93-62c0-73e9-985e-eb13fb750c8f/"
-    },
-    {
       "display": "gtavi-mods[.]net",
       "indicator": "gtavi-mods.net",
       "source": "urlscan.io",
@@ -144,19 +144,20 @@
   ],
   "sourceStatus": {
     "crtsh": {
-      "status": "ok",
+      "status": "cached",
       "count": 0,
-      "fetchedAt": "2026-12-30T05:37:42Z"
+      "fetchedAt": "2026-12-30T05:37:42Z",
+      "error": "This operation was aborted; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 39,
-      "fetchedAt": "2026-12-30T05:37:42Z"
+      "count": 38,
+      "fetchedAt": "2026-12-30T13:52:55Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-30T05:37:42Z"
+      "fetchedAt": "2026-12-30T13:52:55Z"
     }
   }
 }
