@@ -1,11 +1,47 @@
 {
-  "updatedAt": "2026-12-30T23:24:54Z",
+  "updatedAt": "2026-12-31T05:38:56Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 19,
-  "lookalikeDomains30d": 40,
+  "lookalikeDomains7d": 23,
+  "lookalikeDomains30d": 43,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gtavi-windows[.]info",
+      "indicator": "gtavi-windows.info",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-31T05:23:07.006Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2ca8d-3550-715e-90d7-21d732cb6f35/"
+    },
+    {
+      "display": "gta6mobile[.]com",
+      "indicator": "gta6mobile.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-31T00:51:23.574Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c994-612d-73a2-9897-33e58c5079f9/"
+    },
+    {
+      "display": "gta6mainweb[.]com",
+      "indicator": "gta6mainweb.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-31T00:28:27.905Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c97f-72ce-7327-abc2-e0612eef69b0/"
+    },
+    {
+      "display": "gta6-mobile[.]com",
+      "indicator": "gta6-mobile.com",
+      "source": "urlscan.io",
+      "firstSeen": "2026-12-30T23:58:10.813Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2c963-5193-74ed-b9d0-ed7e39bcf812/"
+    },
     {
       "display": "gtavimoney[.]com[.]au",
       "indicator": "gtavimoney.com.au",
@@ -70,42 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2c797-ee30-72ef-af35-4252f7fa2fc5/"
     },
     {
-      "display": "gta6data[.]org",
-      "indicator": "gta6data.org",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T15:06:22.217Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c77c-cb3c-72ec-8877-a81bf04bbb8f/"
-    },
-    {
-      "display": "gta6mp[.]ro",
-      "indicator": "gta6mp.ro",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T14:02:15.335Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c742-2013-7136-8a48-8d54c96a7992/"
-    },
-    {
-      "display": "gta6cyberleek[.]com",
-      "indicator": "gta6cyberleek.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T13:03:56.726Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c70c-63e8-736a-9090-b998abf46b8b/"
-    },
-    {
-      "display": "gta6wikia[.]app",
-      "indicator": "gta6wikia.app",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T07:49:40.945Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c5ec-d180-768b-af00-76fdf7425791/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -147,17 +147,17 @@
       "status": "cached",
       "count": 0,
       "fetchedAt": "2026-12-30T05:37:42Z",
-      "error": "HTTP 502; This operation was aborted"
+      "error": "HTTP 502; HTTP 502"
     },
     "urlscan": {
       "status": "ok",
-      "count": 40,
-      "fetchedAt": "2026-12-30T23:24:54Z"
+      "count": 43,
+      "fetchedAt": "2026-12-31T05:38:56Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-30T23:24:54Z"
+      "fetchedAt": "2026-12-31T05:38:56Z"
     }
   }
 }
