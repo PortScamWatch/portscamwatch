@@ -1,11 +1,29 @@
 {
-  "updatedAt": "2027-01-01T14:50:20Z",
+  "updatedAt": "2027-01-01T23:24:11Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 22,
-  "lookalikeDomains30d": 41,
+  "lookalikeDomains7d": 20,
+  "lookalikeDomains30d": 42,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6-guida-definitiva[.]vercel[.]app",
+      "indicator": "gta6-guida-definitiva.vercel.app",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T23:06:15.687Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d380-bf0f-767a-8428-cc20cce40995/"
+    },
+    {
+      "display": "gta6smash[.]com",
+      "indicator": "gta6smash.com",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T19:36:05.696Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d2c0-77d6-716c-b429-45597444498f/"
+    },
     {
       "display": "gta6tequilla[.]netlify[.]app",
       "indicator": "gta6tequilla.netlify.app",
@@ -41,15 +59,6 @@
       "riskTag": "Newly Scanned Lookalike",
       "isSuspicious": false,
       "referenceUrl": "https://urlscan.io/result/01a2cfe8-0a36-72ea-ae4f-720228747f1b/"
-    },
-    {
-      "display": "gta6-guida-definitiva[.]vercel[.]app",
-      "indicator": "gta6-guida-definitiva.vercel.app",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-31T23:06:04.396Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2ce5a-5085-733e-8cf8-951b0ad93dcc/"
     },
     {
       "display": "gtavi[.]delivery",
@@ -97,15 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2c994-612d-73a2-9897-33e58c5079f9/"
     },
     {
-      "display": "gta6mainweb[.]com",
-      "indicator": "gta6mainweb.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-31T00:28:27.905Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c97f-72ce-7327-abc2-e0612eef69b0/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T14:50:20Z"
+      "fetchedAt": "2027-01-01T23:24:11Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 41,
-      "fetchedAt": "2027-01-01T14:50:20Z"
+      "count": 42,
+      "fetchedAt": "2027-01-01T23:24:11Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T14:50:20Z"
+      "fetchedAt": "2027-01-01T23:24:11Z"
     }
   }
 }
