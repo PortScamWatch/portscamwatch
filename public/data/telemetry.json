@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T23:17:37Z",
+  "updatedAt": "2027-01-01T05:57:52Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 23,
+  "lookalikeDomains7d": 22,
   "lookalikeDomains30d": 40,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-31T23:17:37Z"
+      "fetchedAt": "2027-01-01T05:57:52Z"
     },
     "urlscan": {
       "status": "ok",
       "count": 40,
-      "fetchedAt": "2026-12-31T23:17:37Z"
+      "fetchedAt": "2027-01-01T05:57:52Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2026-12-31T23:17:37Z"
+      "fetchedAt": "2027-01-01T05:57:52Z"
     }
   }
 }
