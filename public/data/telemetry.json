@@ -1,11 +1,47 @@
 {
-  "updatedAt": "2027-01-01T05:57:52Z",
+  "updatedAt": "2027-01-01T14:50:20Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
   "lookalikeDomains7d": 22,
-  "lookalikeDomains30d": 40,
+  "lookalikeDomains30d": 41,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6tequilla[.]netlify[.]app",
+      "indicator": "gta6tequilla.netlify.app",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T13:18:24.442Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d166-a8fb-71f5-b9b9-4ca8b8c04ba9/"
+    },
+    {
+      "display": "gtavimoney[.]com[.]au",
+      "indicator": "gtavimoney.com.au",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T09:41:06.429Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d09f-b8cc-76fe-a663-f70fa7e453db/"
+    },
+    {
+      "display": "gta6-hub[.]com",
+      "indicator": "gta6-hub.com",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T07:40:06.527Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d030-faf2-7502-a6d2-6a9c0045d934/"
+    },
+    {
+      "display": "gta6-loot-tracker[.]pages[.]dev",
+      "indicator": "gta6-loot-tracker.pages.dev",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-01T06:20:27.703Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2cfe8-0a36-72ea-ae4f-720228747f1b/"
+    },
     {
       "display": "gta6-guida-definitiva[.]vercel[.]app",
       "indicator": "gta6-guida-definitiva.vercel.app",
@@ -70,42 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2c97f-72ce-7327-abc2-e0612eef69b0/"
     },
     {
-      "display": "gta6-mobile[.]com",
-      "indicator": "gta6-mobile.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T23:58:10.813Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c963-5193-74ed-b9d0-ed7e39bcf812/"
-    },
-    {
-      "display": "gtavimoney[.]com[.]au",
-      "indicator": "gtavimoney.com.au",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T23:11:23.362Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c938-de3b-768b-98b7-69c7a71ca209/"
-    },
-    {
-      "display": "gta6money[.]com[.]au",
-      "indicator": "gta6money.com.au",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T22:43:42.320Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c91f-8169-77bb-b277-dec1d1e0d2ef/"
-    },
-    {
-      "display": "gta6cuentaatras[.]com",
-      "indicator": "gta6cuentaatras.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-30T20:07:06.210Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c88f-db8d-75c1-b781-1e3ac8da2512/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T05:57:52Z"
+      "fetchedAt": "2027-01-01T14:50:20Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 40,
-      "fetchedAt": "2027-01-01T05:57:52Z"
+      "count": 41,
+      "fetchedAt": "2027-01-01T14:50:20Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T05:57:52Z"
+      "fetchedAt": "2027-01-01T14:50:20Z"
     }
   }
 }
