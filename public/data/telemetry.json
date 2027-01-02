@@ -1,11 +1,20 @@
 {
-  "updatedAt": "2027-01-01T23:24:11Z",
+  "updatedAt": "2027-01-02T05:28:01Z",
   "threatWaveContext": "Active 147.4 GB repack clones, setup.exe & ClickFix wave",
-  "lookalikeDomains7d": 20,
-  "lookalikeDomains30d": 42,
+  "lookalikeDomains7d": 21,
+  "lookalikeDomains30d": 43,
   "urlscanSuspicious30d": 4,
   "activePhishingMatches": 0,
   "recentSightings": [
+    {
+      "display": "gta6tracks[.]com",
+      "indicator": "gta6tracks.com",
+      "source": "urlscan.io",
+      "firstSeen": "2027-01-02T01:04:39.200Z",
+      "riskTag": "Newly Scanned Lookalike",
+      "isSuspicious": false,
+      "referenceUrl": "https://urlscan.io/result/01a2d3ed-0308-7568-bfb5-9725e6495924/"
+    },
     {
       "display": "gta6-guida-definitiva[.]vercel[.]app",
       "indicator": "gta6-guida-definitiva.vercel.app",
@@ -97,15 +106,6 @@
       "referenceUrl": "https://urlscan.io/result/01a2ca8d-3550-715e-90d7-21d732cb6f35/"
     },
     {
-      "display": "gta6mobile[.]com",
-      "indicator": "gta6mobile.com",
-      "source": "urlscan.io",
-      "firstSeen": "2026-12-31T00:51:23.574Z",
-      "riskTag": "Newly Scanned Lookalike",
-      "isSuspicious": false,
-      "referenceUrl": "https://urlscan.io/result/01a2c994-612d-73a2-9897-33e58c5079f9/"
-    },
-    {
       "display": "gta6-mods[.]fr",
       "indicator": "gta6-mods.fr",
       "source": "urlscan.io",
@@ -146,17 +146,17 @@
     "crtsh": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T23:24:11Z"
+      "fetchedAt": "2027-01-02T05:28:01Z"
     },
     "urlscan": {
       "status": "ok",
-      "count": 42,
-      "fetchedAt": "2027-01-01T23:24:11Z"
+      "count": 43,
+      "fetchedAt": "2027-01-02T05:28:01Z"
     },
     "phishingFeeds": {
       "status": "ok",
       "count": 0,
-      "fetchedAt": "2027-01-01T23:24:11Z"
+      "fetchedAt": "2027-01-02T05:28:01Z"
     }
   }
 }
